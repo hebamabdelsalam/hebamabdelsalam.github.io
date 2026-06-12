@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خريطة التاريخ | Triangle History Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700&family=Libre+Baskerville:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0A6060;--teal2:#0D8080;--amber:#B8700A;--amber2:#E8A020;--night:#0D1628;--parch:#F5EFE0;--parch2:#EDE3CC;--ink:#1A1610;--ink2:#4A4232;--r:10px;--rl:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo','Inter',sans-serif;background:var(--parch);color:var(--ink)}
+.lang-bar{background:var(--night);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:2px solid var(--amber)}
+.lb-brand{font-size:13px;color:rgba(255,255,255,.5);font-family:'Libre Baskerville',serif}
+.lang-btns{display:flex;gap:6px}
+.lb{padding:5px 13px;border-radius:99px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.6);font-size:12px;cursor:pointer;font-family:'Cairo','Inter',sans-serif;transition:all .2s}
+.lb.active{background:var(--amber2);border-color:var(--amber2);color:#fff;font-weight:600}
+.back-bar{padding:12px 24px;border-bottom:1px solid var(--parch2);display:flex;align-items:center;justify-content:space-between}
+.back-link{font-size:13px;color:var(--teal);text-decoration:none}
+.hero{background:var(--night);padding:36px 24px 28px;text-align:center;border-bottom:2px solid var(--amber)}
+.hero h1{font-family:'Libre Baskerville',serif;font-size:clamp(24px,4vw,42px);color:#fff;margin-bottom:8px}
+.hero h1 em{color:var(--amber2);font-style:normal}
+.hero p{font-family:'Cairo',sans-serif;font-size:14px;color:rgba(255,255,255,.6);direction:rtl}
+.filter-row{display:flex;gap:8px;overflow-x:auto;padding:16px 20px;flex-wrap:wrap;justify-content:center;max-width:900px;margin:0 auto}
+.filter-btn{padding:7px 16px;border-radius:99px;border:1.5px solid var(--parch2);background:#fff;color:var(--ink2);font-size:12px;cursor:pointer;font-family:'Cairo','Inter',sans-serif;transition:all .2s;white-space:nowrap;font-weight:500}
+.filter-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.layout{display:grid;grid-template-columns:1fr 340px;min-height:70vh}
+@media(max-width:700px){.layout{grid-template-columns:1fr}#site-panel{border-top:2px solid var(--parch2)}}
+.map-container{padding:20px;position:relative}
+.map-svg-wrap{border-radius:var(--rl);overflow:hidden;border:2px solid var(--parch2);background:#d8eaf8;cursor:default}
+.map-svg-wrap svg{display:block;width:100%}
+.site-panel{padding:20px;border-right:1px solid var(--parch2);overflow-y:auto;max-height:75vh}
+.panel-placeholder{text-align:center;padding:40px 20px;color:var(--ink2)}
+.panel-placeholder svg{display:block;margin:0 auto 16px;opacity:.3}
+.panel-placeholder p{font-family:'Cairo',sans-serif;font-size:14px;direction:rtl;line-height:1.7}
+.site-detail{display:none}
+.site-detail.active{display:block}
+.site-detail-img{width:100%;border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.site-detail-img svg{display:block;width:100%}
+.site-era-badge{display:inline-block;font-size:10px;padding:3px 10px;border-radius:4px;margin-bottom:10px;font-weight:600}
+.site-city-tag{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.site-name{font-family:'Libre Baskerville',serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.site-name-ar{font-family:'Cairo',sans-serif;font-size:15px;color:var(--ink2);direction:rtl;margin-bottom:10px}
+.site-desc{font-family:'Cairo',sans-serif;font-size:13px;color:var(--ink2);direction:rtl;line-height:1.7;margin-bottom:14px}
+.site-facts{background:var(--parch2);border-radius:var(--r);padding:12px 14px}
+.fact-row{display:flex;gap:8px;align-items:baseline;margin-bottom:6px}
+.fact-label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);min-width:60px}
+.fact-val{font-family:'Cairo',sans-serif;font-size:12px;color:var(--ink);direction:rtl}
+.sites-list{margin-top:20px}
+.site-list-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--parch2);cursor:pointer;transition:opacity .15s}
+.site-list-item:hover{opacity:.7}
+.site-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.site-list-name{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px;font-family:'Cairo',sans-serif}
+.site-list-city{font-size:11px;color:var(--ink2);font-family:'Cairo',sans-serif}
+.en-i,.ar-i,.ps-i{display:none}
+body.en .en-i{display:inline}body.ar .ar-i{display:inline}body.ps .ps-i{display:inline}
+</style>
+</head>
+<body class="ar">
+<nav class="lang-bar">
+  <span class="lb-brand">Triangle Time Machine</span>
+  <div class="lang-btns">
+    <button class="lb" id="btn-en" onclick="setLang('en')">English</button>
+    <button class="lb active" id="btn-ar" onclick="setLang('ar')">عربي</button>
+    <button class="lb" id="btn-ps" onclick="setLang('ps')">پښتو</button>
+  </div>
+</nav>
+<div class="back-bar">
+  <a href="index.html" class="back-link">&#8592; <span class="ar-i">الرئيسية</span><span class="en-i">Home</span><span class="ps-i">کور</span></a>
+  <span style="font-size:12px;color:var(--ink2)"><span class="ar-i">٢٠+ موقع تاريخي</span><span class="en-i">20+ historical sites</span><span class="ps-i">۲۰+ تاریخي ځایونه</span></span>
+</div>
+<div class="hero">
+  <h1><em><span class="ar-i">خريطة التاريخ</span><span class="en-i">History Map</span><span class="ps-i">د تاریخ نقشه</span></em></h1>
+  <p><span class="ar-i">استكشف المواقع التاريخية الحقيقية في رالي ودورهام وتشابل هيل وكاري</span><span class="en-i">Explore real historical sites across Raleigh, Durham, Chapel Hill and Cary</span><span class="ps-i">د رالي، دورهام، چیپل هیل او کاري د تاریخي ځایونو کشف وکړئ</span></p>
+</div>
+<div class="filter-row">
+  <button class="filter-btn active" onclick="filterSites('all',this)"><span class="ar-i">الكل</span><span class="en-i">All</span><span class="ps-i">ټول</span></button>
+  <button class="filter-btn" onclick="filterSites('native',this)"><span class="ar-i">الشعوب الأصلية</span><span class="en-i">Native peoples</span><span class="ps-i">اصلي خلک</span></button>
+  <button class="filter-btn" onclick="filterSites('colonial',this)"><span class="ar-i">الاستعمار</span><span class="en-i">Colonial</span><span class="ps-i">استعماري</span></button>
+  <button class="filter-btn" onclick="filterSites('civil',this)"><span class="ar-i">حقوق الإنسان</span><span class="en-i">Civil Rights</span><span class="ps-i">مدني حقونه</span></button>
+  <button class="filter-btn" onclick="filterSites('university',this)"><span class="ar-i">جامعي</span><span class="en-i">University</span><span class="ps-i">پوهنتون</span></button>
+  <button class="filter-btn" onclick="filterSites('rtp',this)"><span class="ar-i">RTP</span><span class="en-i">RTP</span><span class="ps-i">RTP</span></button>
+</div>
+<div class="layout">
+  <div class="map-container">
+    <div class="map-svg-wrap">
+      <svg id="map-svg" viewBox="0 0 680 520" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background -->
+        <rect width="680" height="520" fill="#d8eaf8"/>
+        <!-- Roads -->
+        <line x1="0" y1="260" x2="680" y2="260" stroke="#c8c0a8" stroke-width="6" opacity=".5"/>
+        <line x1="340" y1="0" x2="340" y2="520" stroke="#c8c0a8" stroke-width="6" opacity=".5"/>
+        <path d="M0,180 Q170,200 340,180 Q510,160 680,180" fill="none" stroke="#c8c0a8" stroke-width="4" opacity=".4"/>
+        <path d="M0,380 Q200,360 400,380 Q560,395 680,370" fill="none" stroke="#c8c0a8" stroke-width="4" opacity=".4"/>
+        <path d="M120,0 Q140,260 160,520" fill="none" stroke="#c8c0a8" stroke-width="3" opacity=".3"/>
+        <path d="M520,0 Q540,260 560,520" fill="none" stroke="#c8c0a8" stroke-width="3" opacity=".3"/>
+        <!-- Eno River -->
+        <path d="M0,200 Q80,185 160,195 Q240,205 320,192 Q400,178 480,188 Q560,198 680,180" fill="none" stroke="#4a9fd4" stroke-width="5" opacity=".6"/>
+        <path d="M0,208 Q80,193 160,203 Q240,213 320,200" fill="none" stroke="#4a9fd4" stroke-width="2" opacity=".3"/>
+        <!-- Green areas -->
+        <ellipse cx="160" cy="200" rx="60" ry="40" fill="#90c870" opacity=".3"/>
+        <ellipse cx="480" cy="350" rx="50" ry="35" fill="#90c870" opacity=".25"/>
+        <!-- City labels -->
+        <text x="120" y="290" text-anchor="middle" font-family="'Inter',sans-serif" font-size="13" fill="#1a2a3a" font-weight="700" opacity=".6">DURHAM</text>
+        <text x="480" y="200" text-anchor="middle" font-family="'Inter',sans-serif" font-size="13" fill="#1a2a3a" font-weight="700" opacity=".6">RALEIGH</text>
+        <text x="200" y="410" text-anchor="middle" font-family="'Inter',sans-serif" font-size="11" fill="#1a2a3a" font-weight="700" opacity=".5">CHAPEL HILL</text>
+        <text x="520" y="410" text-anchor="middle" font-family="'Inter',sans-serif" font-size="11" fill="#1a2a3a" font-weight="700" opacity=".5">CARY</text>
+        <!-- Eno River label -->
+        <text x="280" y="178" font-family="'Inter',sans-serif" font-size="10" fill="#2a6a9a" opacity=".8" font-style="italic">Eno River</text>
+        <!-- Map pins - will be rendered by JS -->
+        <g id="pins"></g>
+        <!-- Compass -->
+        <circle cx="630" cy="460" r="30" fill="#fff" stroke="#c8c0a8" stroke-width="1.5" opacity=".9"/>
+        <text x="630" y="445" text-anchor="middle" font-family="'Libre Baskerville',serif" font-size="11" fill="#1a2a3a" font-weight="700">N</text>
+        <line x1="630" y1="448" x2="630" y2="470" stroke="#1a2a3a" stroke-width="1.5" opacity=".5"/>
+        <line x1="618" y1="460" x2="642" y2="460" stroke="#1a2a3a" stroke-width="1.5" opacity=".5"/>
+        <text x="630" y="478" text-anchor="middle" font-family="'Libre Baskerville',serif" font-size="9" fill="#1a2a3a" opacity=".5">S</text>
+      </svg>
+    </div>
+    <div class="sites-list" id="sites-list"></div>
+  </div>
+  <div class="site-panel" id="site-panel">
+    <div class="panel-placeholder" id="panel-placeholder">
+      <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="none" stroke="#c8c0a8" stroke-width="2"/><circle cx="30" cy="25" r="10" fill="none" stroke="#c8c0a8" stroke-width="2"/><line x1="30" y1="35" x2="30" y2="48" stroke="#c8c0a8" stroke-width="2"/></svg>
+      <p><span class="ar-i">اضغط على أي دبوس على الخريطة أو اسم من القائمة لرؤية التفاصيل</span><span class="en-i">Click any pin on the map or a name in the list to see details</span><span class="ps-i">د جزیاتو د لیدلو لپاره د نقشې کومه دانه یا د لیست نوم کلیک کړئ</span></p>
+    </div>
+    <div id="site-detail" class="site-detail"></div>
+  </div>
+</div>
+
+<script>
+const sites=[
+  {id:'eno',x:145,y:192,era:'native',color:'#2A5A18',eraBg:'#EAF3DE',eraText:'#2A5A18',
+   city:{ar:'دورهام',en:'Durham',ps:'دورهام'},
+   eraLabel:{ar:'الشعوب الأصلية',en:'Native peoples',ps:'اصلي خلک'},
+   name:{ar:'حديقة نهر إينو الحكومية',en:'Eno River State Park',ps:'د اینو سیند ایالتي پارک'},
+   desc:{ar:'كان شعب الأوكاناتشي يعيش على ضفاف نهر إينو لأكثر من ١٠٠٠٠ سنة. يمكنك اليوم زيارة موقع قريتهم الأصلية والتنزه عبر الغابات التي كانت أرضهم.',en:'The Occaneechi people lived on the banks of the Eno River for over 10,000 years. Today you can visit the site of their original village and hike through the forests that were their homeland.',ps:'د اوکاناچي خلکو د ۱۰۰۰۰ کلونو لپاره د اینو سیند د غاړو سره ژوند وکاوه. نن تاسو کولی شئ د دوی اصلي کلي ځای وګورئ.'},
+   year:'10,000 BCE+',addr:{ar:'6101 Cole Mill Rd, Durham, NC',en:'6101 Cole Mill Rd, Durham, NC',ps:'6101 Cole Mill Rd, Durham, NC'},
+   illColor:['#1a3a5c','#1a3a18','#2a5a88']},
+  {id:'stagville',x:185,y:240,era:'colonial',color:'#7a4808',eraBg:'#FAEEDA',eraText:'#7a4808',
+   city:{ar:'دورهام',en:'Durham',ps:'دورهام'},
+   eraLabel:{ar:'الحقبة الاستعمارية',en:'Colonial era',ps:'استعماري دور'},
+   name:{ar:'مزرعة ستاغفيل التاريخية',en:'Historic Stagville',ps:'تاریخي ستاګویل'},
+   desc:{ar:'كانت واحدة من أكبر مزارع التبغ في كارولينا الشمالية. عاش هنا ما يزيد على ٩٠٠ شخص مستعبَد — وهي شهادة على الألم والصمود في تاريخ المنطقة.',en:'One of the largest tobacco plantations in North Carolina. Over 900 enslaved people lived here — a testimony to the pain and resilience in the region\'s history.',ps:'د شمالي کارولاینا د تنباکو تر ټولو لویو فارمونو نه یو. له ۹۰۰ نه زیاتو غلامو دلته ژوند وکاوه.'},
+   year:'1787',addr:{ar:'5828 Old Oxford Hwy, Durham, NC',en:'5828 Old Oxford Hwy, Durham, NC',ps:'5828 Old Oxford Hwy, Durham, NC'},
+   illColor:['#87CEEB','#7a6040','#c4a874']},
+  {id:'woolworth',x:130,y:305,era:'civil',color:'#8C2818',eraBg:'#FBEAF0',eraText:'#8C2818',
+   city:{ar:'دورهام',en:'Durham',ps:'دورهام'},
+   eraLabel:{ar:'حقوق الإنسان',en:'Civil Rights',ps:'مدني حقونه'},
+   name:{ar:'موقع احتجاجات رويال آيس كريم',en:'Royal Ice Cream Sit-in Site',ps:'د رویل آیس کریم د احتجاج ځای'},
+   desc:{ar:'في عام ١٩٥٧م، احتجّ طلاب سود بالجلوس في مطعم رويال آيس كريم الأبيض في دورهام — قبل ثلاث سنوات من احتجاجات غرينسبورو الشهيرة. كان هذا فعلاً من أوائل الاحتجاجات من نوعه في الجنوب الأمريكي.',en:'In 1957, Black students staged a sit-in at the white-only Royal Ice Cream parlor in Durham — three years before the famous Greensboro protests. This was one of the earliest such protests in the American South.',ps:'د ۱۹۵۷ کال کې، تورو زده‌کونکو د دورهام د رویل آیس کریم کې احتجاج وکړ — د مشهور ګرینزبورو احتجاجونو نه دری کاله وړاندې.'},
+   year:'1957',addr:{ar:'904 N Roxboro St, Durham, NC',en:'904 N Roxboro St, Durham, NC',ps:'904 N Roxboro St, Durham, NC'},
+   illColor:['#1a1a2a','#2a2a40','#c82828']},
+  {id:'nccu',x:110,y:338,era:'civil',color:'#8C2818',eraBg:'#FBEAF0',eraText:'#8C2818',
+   city:{ar:'دورهام',en:'Durham',ps:'دورهام'},
+   eraLabel:{ar:'حقوق الإنسان',en:'Civil Rights',ps:'مدني حقونه'},
+   name:{ar:'جامعة NC سنترال',en:'NC Central University',ps:'NC سنترال پوهنتون'},
+   desc:{ar:'تأسست عام ١٩١٠م لتعليم الأمريكيين من أصول أفريقية. خرّجت أجيالاً من المحامين والعلماء والقادة الذين قادوا حركة الحقوق المدنية. لا تزال قائمة كمؤسسة تعليمية مرموقة.',en:'Founded in 1910 to educate African Americans. It graduated generations of lawyers, scholars, and leaders who led the Civil Rights movement. It remains a prestigious educational institution today.',ps:'د ۱۹۱۰ کال کې د افریقایي امریکایانو لپاره جوړ شو. د مدني حقونو د غورځنګ د مشرانو نسلونه یې وروزل.'},
+   year:'1910',addr:{ar:'1801 Fayetteville St, Durham, NC',en:'1801 Fayetteville St, Durham, NC',ps:'1801 Fayetteville St, Durham, NC'},
+   illColor:['#0d1828','#1e2838','#1a3a6a']},
+  {id:'duke',x:160,y:270,era:'university',color:'#3a1a6a',eraBg:'#EEEDFE',eraText:'#3a1a6a',
+   city:{ar:'دورهام',en:'Durham',ps:'دورهام'},
+   eraLabel:{ar:'جامعي',en:'University',ps:'پوهنتون'},
+   name:{ar:'جامعة ديوك — كنيسة ديوك',en:'Duke University — Duke Chapel',ps:'ډیوک پوهنتون — ډیوک چپل'},
+   desc:{ar:'تأسست جامعة ديوك عام ١٨٣٨م. كنيسة ديوك الشهيرة بطرازها القوطي تعدّ من أجمل المباني في الولايات المتحدة، وقد أسهمت الجامعة في تأسيس حديقة أبحاث المثلث.',en:'Duke University was founded in 1838. The famous Gothic-style Duke Chapel is considered one of the most beautiful buildings in the United States, and the university helped found Research Triangle Park.',ps:'ډیوک پوهنتون د ۱۸۳۸ کال کې بنسټ کېښودل شو. مشهور ګوتیک ډیوک چپل د امریکا تر ټولو ښو جوړښتونو نه یو بلل کیږي.'},
+   year:'1838',addr:{ar:'Chapel Drive, Durham, NC 27708',en:'Chapel Drive, Durham, NC 27708',ps:'Chapel Drive, Durham, NC 27708'},
+   illColor:['#1a2030','#243040','#4a7090']},
+  {id:'capitol',x:490,y:195,era:'colonial',color:'#7a4808',eraBg:'#FAEEDA',eraText:'#7a4808',
+   city:{ar:'رالي',en:'Raleigh',ps:'رالي'},
+   eraLabel:{ar:'تاريخي',en:'Historic',ps:'تاریخي'},
+   name:{ar:'مبنى كابيتول كارولينا الشمالية',en:'NC State Capitol Building',ps:'د NC ایالت کاپیتول'},
+   desc:{ar:'مبنى كابيتول الفعلي أُنجز عام ١٨٤٠م ولا يزال يُستخدم كمقر للحاكم والجمعية العامة. يقع في وسط مدينة رالي ويعكس الطراز اليوناني الكلاسيكي.',en:'The current Capitol building was completed in 1840 and is still used as the seat of government. Located in downtown Raleigh, it reflects classical Greek Revival architecture.',ps:'اوسنی کاپیتول ودانۍ د ۱۸۴۰ کال کې بشپړه شوه او لا هم د حکومت مرکز دی.'},
+   year:'1840',addr:{ar:'One Capitol Square, Raleigh, NC',en:'One Capitol Square, Raleigh, NC',ps:'One Capitol Square, Raleigh, NC'},
+   illColor:['#87CEEB','#e8e0d0','#c8c0a8']},
+  {id:'marbles',x:480,y:230,era:'modern',color:'#0A4A80',eraBg:'#E6F1FB',eraText:'#0A4A80',
+   city:{ar:'رالي',en:'Raleigh',ps:'رالي'},
+   eraLabel:{ar:'عصري',en:'Modern',ps:'اوسنی'},
+   name:{ar:'متحف الأطفال (ماربلز)',en:'Marbles Kids Museum',ps:'د ماشومانو میوزیم'},
+   desc:{ar:'مركز تعليمي تفاعلي للأطفال في قلب رالي. يقع بجانب مبنى مور سكوير التاريخي ويقدم تجارب علمية وفنية وثقافية لجميع الأعمار.',en:'An interactive educational center for children in the heart of Raleigh. Located next to the historic Moore Square building, it offers science, art, and cultural experiences for all ages.',ps:'د رالي زړه کې د ماشومانو تعاملي تعلیمي مرکز. د ټولو عمرونو لپاره علمي، هنري، او کلتوري تجربې وړاندې کوي.'},
+   year:'2007',addr:{ar:'201 E Hargett St, Raleigh, NC',en:'201 E Hargett St, Raleigh, NC',ps:'201 E Hargett St, Raleigh, NC'},
+   illColor:['#87CEEB','#e8f0f8','#a8d8f0']},
+  {id:'unc',x:210,y:400,era:'university',color:'#3a1a6a',eraBg:'#EEEDFE',eraText:'#3a1a6a',
+   city:{ar:'تشابل هيل',en:'Chapel Hill',ps:'چیپل هیل'},
+   eraLabel:{ar:'جامعي',en:'University',ps:'پوهنتون'},
+   name:{ar:'جامعة كارولينا الشمالية — برج الصوت',en:'UNC Chapel Hill — Bell Tower',ps:'UNC چیپل هیل — د ناقوس برج'},
+   desc:{ar:'أُسست UNC عام ١٧٨٩م لتكون أول جامعة حكومية في الولايات المتحدة تقبل طلاباً. برج الصوت المميز رمز للجامعة وللمدينة. ساهمت في تأسيس حديقة أبحاث المثلث عام ١٩٥٩م.',en:'UNC was founded in 1789 as the first public university in the United States to admit students. The distinctive Bell Tower is a symbol of both the university and the city. It helped found Research Triangle Park in 1959.',ps:'UNC د ۱۷۸۹ کال کې د امریکا لومړی عامه پوهنتون و چې زده‌کونکي یې ومنل. د ناقوس برج د پوهنتون او ښار سمبول دی.'},
+   year:'1789',addr:{ar:'Chapel Hill, NC 27599',en:'Chapel Hill, NC 27599',ps:'Chapel Hill, NC 27599'},
+   illColor:['#1a2838','#1e3028','#4a9070']},
+  {id:'rtp',x:400,y:310,era:'rtp',color:'#0A4A80',eraBg:'#E6F1FB',eraText:'#0A4A80',
+   city:{ar:'مثلث الأبحاث',en:'Research Triangle',ps:'ریسرچ ټرایانګل'},
+   eraLabel:{ar:'RTP',en:'RTP',ps:'RTP'},
+   name:{ar:'حديقة أبحاث مثلث كارولينا الشمالية',en:'Research Triangle Park (RTP)',ps:'د ریسرچ ټرایانګل پارک'},
+   desc:{ar:'تأسست عام ١٩٥٩م وهي الآن من أكبر مراكز الأبحاث في العالم. تضم شركات مثل IBM وسيسكو وغيرها. جاء إليها علماء وتقنيون من كل أنحاء العالم، بمن فيهم عائلات من الشرق الأوسط.',en:'Founded in 1959, now one of the largest research centers in the world. Home to companies like IBM and Cisco. Scientists and technologists from around the world came here, including families from the Middle East.',ps:'د ۱۹۵۹ کال کې بنسټ کېښودل شو، اوس د نړۍ د تحقیقاتو تر ټولو لویو مرکزونو نه یو. IBM او سیسکو لکه شرکتونه دلته دي.'},
+   year:'1959',addr:{ar:'منطقة RTP، كارولينا الشمالية',en:'RTP Area, NC',ps:'د RTP سیمه، NC'},
+   illColor:['#c8dff0','#7ab070','#0A6060']},
+  {id:'cary',x:500,y:380,era:'modern',color:'#0A4A80',eraBg:'#E6F1FB',eraText:'#0A4A80',
+   city:{ar:'كاري',en:'Cary',ps:'کاري'},
+   eraLabel:{ar:'مجتمع',en:'Community',ps:'ټولنه'},
+   name:{ar:'مركز كاري الثقافي',en:'Cary Arts Center',ps:'د کاري هنري مرکز'},
+   desc:{ar:'تعدّ كاري من أسرع المدن نمواً في الولايات المتحدة. يقطنها كثير من العائلات من الشرق الأوسط وجنوب آسيا وأفريقيا. المركز الثقافي يحتضن فعاليات متنوعة تعكس ثراء المجتمع.',en:'Cary is one of the fastest growing cities in the United States. Many families from the Middle East, South Asia, and Africa call it home. The Arts Center hosts diverse events reflecting the richness of the community.',ps:'کاري د امریکا تر ټولو ګړندي وده کوونکو ښارونو نه یو. د منځني ختیځ، سویلي آسیا، او افریقا کورنۍ دلته اوسیږي.'},
+   year:'Modern',addr:{ar:'101 Dry Ave, Cary, NC',en:'101 Dry Ave, Cary, NC',ps:'101 Dry Ave, Cary, NC'},
+   illColor:['#87CEEB','#7ab070','#0A6060']}
+];
+
+let activeFilter='all';
+let activeSite=null;
+
+function renderPins(){
+  const svg=document.getElementById('pins');
+  svg.innerHTML='';
+  const lang=document.body.className||'ar';
+  sites.filter(s=>activeFilter==='all'||s.era===activeFilter).forEach(s=>{
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('cursor','pointer');
+    g.onclick=()=>showSite(s.id);
+    const glow=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    glow.setAttribute('cx',s.x);glow.setAttribute('cy',s.y);glow.setAttribute('r','16');
+    glow.setAttribute('fill',s.color);glow.setAttribute('opacity','0.15');
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',s.x);c.setAttribute('cy',s.y);c.setAttribute('r','9');
+    c.setAttribute('fill',s.color);c.setAttribute('opacity','0.9');
+    const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('cx',s.x);dot.setAttribute('cy',s.y);dot.setAttribute('r','3.5');
+    dot.setAttribute('fill','#fff');
+    g.appendChild(glow);g.appendChild(c);g.appendChild(dot);
+    if(activeSite===s.id){
+      const ring=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      ring.setAttribute('cx',s.x);ring.setAttribute('cy',s.y);ring.setAttribute('r','13');
+      ring.setAttribute('fill','none');ring.setAttribute('stroke',s.color);ring.setAttribute('stroke-width','2.5');
+      g.appendChild(ring);
+    }
+    svg.appendChild(g);
+  });
+}
+
+function renderList(){
+  const lang=document.body.className||'ar';
+  const el=document.getElementById('sites-list');
+  const filtered=sites.filter(s=>activeFilter==='all'||s.era===activeFilter);
+  el.innerHTML='<p style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px;font-family:\'Cairo\',\'Inter\',sans-serif">'+(lang==='ar'?'المواقع على الخريطة':lang==='ps'?'د نقشې ځایونه':'Sites on map')+'</p>';
+  filtered.forEach(s=>{
+    const d=document.createElement('div');
+    d.className='site-list-item';
+    d.onclick=()=>showSite(s.id);
+    d.innerHTML=`<div class="site-dot" style="background:${s.color}"></div><div><p class="site-list-name">${s.name[lang]||s.name.en}</p><p class="site-list-city">${s.city[lang]||s.city.en} · ${s.eraLabel[lang]||s.eraLabel.en}</p></div>`;
+    el.appendChild(d);
+  });
+}
+
+function getIllustration(s){
+  const c=s.illColor;
+  if(s.era==='native')return`<rect width="280" height="140" fill="${c[0]}"/><rect y="85" width="280" height="55" fill="${c[1]}"/><path d="M0,110 Q70,100 140,105 Q210,110 280,102 L280,140 L0,140Z" fill="${c[2]}" opacity=".8"/><rect x="10" y="45" width="8" height="55" fill="#1e3a10"/><ellipse cx="14" cy="38" rx="20" ry="26" fill="#1a5010"/><rect x="240" y="48" width="8" height="52" fill="#1e3a10"/><ellipse cx="244" cy="41" rx="18" ry="24" fill="#254a18"/><polygon points="110,85 128,58 146,85" fill="#8a4a20"/><rect x="116" y="85" width="34" height="22" fill="#c4854a" opacity=".8"/><circle cx="180" cy="98" r="6" fill="#e8832a" opacity=".8"/>`;
+  if(s.era==='civil')return`<rect width="280" height="140" fill="${c[0]}"/><rect y="105" width="280" height="35" fill="${c[1]}"/><rect x="40" y="40" width="90" height="80" fill="${c[2]}" opacity=".9"/><rect x="48" y="50" width="22" height="24" fill="#F5E8A0" opacity=".7"/><rect x="76" y="50" width="22" height="24" fill="#F5E8A0" opacity=".5"/><rect x="40" y="38" width="90" height="10" fill="#c82828"/><circle cx="18" cy="60" r="5" fill="#F5C842" opacity=".4"/><circle cx="260" cy="56" r="5" fill="#F5C842" opacity=".4"/>`;
+  if(s.era==='university')return`<rect width="280" height="140" fill="${c[0]}"/><rect y="100" width="280" height="40" fill="#1a3018"/><rect x="90" y="30" width="100" height="95" fill="${c[1]}"/><rect x="100" y="42" width="22" height="26" fill="${c[2]}" opacity=".6"/><rect x="128" y="42" width="22" height="26" fill="${c[2]}" opacity=".5"/><rect x="100" y="76" width="22" height="22" fill="${c[2]}" opacity=".5"/><rect x="128" y="76" width="22" height="22" fill="${c[2]}" opacity=".4"/><path d="M85,32 Q140,10 195,32" fill="#1e2838"/><rect x="136" y="5" width="8" height="30" fill="#2a3040"/><circle cx="140" cy="2" r="5" fill="#F5C842" opacity=".9"/>`;
+  if(s.era==='rtp')return`<rect width="280" height="140" fill="${c[0]}"/><rect y="95" width="280" height="45" fill="${c[1]}"/><rect x="20" y="48" width="70" height="60" fill="#e8f0d8" stroke="#a0c870" stroke-width="1"/><text x="55" y="72" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#3a8a50" font-weight="700">UNC</text><rect x="105" y="38" width="70" height="70" fill="#f0eaf8" stroke="#9070b0" stroke-width="1"/><text x="140" y="68" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#5a3a8a" font-weight="700">DUKE</text><rect x="190" y="48" width="70" height="60" fill="#f8f0e8" stroke="#c08040" stroke-width="1"/><text x="225" y="72" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#6a2a08" font-weight="700">NCSTATE</text><circle cx="140" cy="110" r="18" fill="${c[2]}" opacity=".9"/><text x="140" y="107" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#fff" font-weight="700">RTP</text><text x="140" y="118" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,.7)">1959</text>`;
+  return`<rect width="280" height="140" fill="${c[0]}"/><rect y="90" width="280" height="50" fill="${c[1]}"/><ellipse cx="80" cy="35" rx="50" ry="20" fill="#fff" opacity=".7"/><rect x="90" y="45" width="100" height="70" fill="${c[2]}" opacity=".5"/><circle cx="200" cy="80" r="20" fill="${c[2]}" opacity=".3"/>`;
+}
+
+function showSite(id){
+  activeSite=id;
+  renderPins();
+  const s=sites.find(x=>x.id===id);
+  if(!s)return;
+  const lang=document.body.className||'ar';
+  document.getElementById('panel-placeholder').style.display='none';
+  const detail=document.getElementById('site-detail');
+  detail.className='site-detail active';
+  detail.innerHTML=`
+    <svg class="site-detail-img" viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${getIllustration(s)}</svg>
+    <p class="site-city-tag">${s.city[lang]||s.city.en}</p>
+    <span class="site-era-badge" style="background:${s.eraBg};color:${s.eraText}">${s.eraLabel[lang]||s.eraLabel.en}</span>
+    <h2 class="site-name">${s.name[lang]||s.name.en}</h2>
+    <p class="site-desc">${s.desc[lang]||s.desc.en}</p>
+    <div class="site-facts">
+      <div class="fact-row"><span class="fact-label">${lang==='ar'?'التاريخ':lang==='ps'?'کال':'Year'}</span><span class="fact-val">${s.year}</span></div>
+      <div class="fact-row"><span class="fact-label">${lang==='ar'?'العنوان':lang==='ps'?'پته':'Address'}</span><span class="fact-val">${s.addr[lang]||s.addr.en}</span></div>
+    </div>
+  `;
+}
+
+function filterSites(era,btn){
+  activeFilter=era;
+  activeSite=null;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPins();renderList();
+  document.getElementById('panel-placeholder').style.display='block';
+  document.getElementById('site-detail').className='site-detail';
+}
+
+function setLang(lang){
+  document.body.className=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  ['en','ar','ps'].forEach(l=>{const b=document.getElementById('btn-'+l);if(b)b.classList.toggle('active',l===lang);});
+  localStorage.setItem('ttm-lang',lang);
+  renderPins();renderList();
+  if(activeSite)showSite(activeSite);
+}
+
+const saved=localStorage.getItem('ttm-lang');
+setLang(saved||'ar');
+</script>
+</body>
+</html>

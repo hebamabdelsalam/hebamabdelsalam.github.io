@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسابقة المثلث | Triangle Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&family=Libre+Baskerville:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0A6060;--teal2:#0D8080;--teal3:#E0F4F4;--amber:#B8700A;--amber2:#E8A020;--night:#0D1628;--night2:#162040;--parch:#F5EFE0;--parch2:#EDE3CC;--ink:#1A1610;--ink2:#4A4232;--red:#8C2818;--green:#2A5A18;--r:10px;--rl:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo','Inter',sans-serif;background:var(--parch);color:var(--ink);min-height:100vh}
+.lang-bar{background:var(--night);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--amber)}
+.lb-brand{font-size:13px;color:rgba(255,255,255,.5);font-family:'Libre Baskerville',serif}
+.lang-btns{display:flex;gap:6px}
+.lb{padding:5px 13px;border-radius:99px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.6);font-size:12px;cursor:pointer;font-family:'Cairo','Inter',sans-serif;transition:all .2s}
+.lb:hover{background:rgba(255,255,255,.08);color:#fff}
+.lb.active{background:var(--amber2);border-color:var(--amber2);color:#fff;font-weight:600}
+.back-bar{padding:12px 24px;border-bottom:1px solid var(--parch2)}
+.back-link{font-size:13px;color:var(--teal);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.back-link:hover{color:var(--teal2)}
+
+/* Hero */
+.quiz-hero{background:var(--night);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.quiz-hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:.15}
+.quiz-hero-content{position:relative;z-index:2}
+.quiz-hero h1{font-family:'Libre Baskerville',serif;font-size:clamp(28px,5vw,52px);color:#fff;margin-bottom:8px}
+.quiz-hero h1 em{color:var(--amber2);font-style:normal}
+.quiz-hero p{font-family:'Cairo',sans-serif;font-size:15px;color:rgba(255,255,255,.6);direction:rtl;margin-bottom:24px}
+.score-bar{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.score-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--r);padding:12px 20px;text-align:center}
+.score-num{font-family:'Libre Baskerville',serif;font-size:28px;font-weight:700;color:var(--amber2);display:block}
+.score-label{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.06em;text-transform:uppercase}
+
+/* Era select */
+.era-tabs{display:flex;gap:8px;overflow-x:auto;padding:20px 24px 0;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto}
+.era-tab{padding:8px 18px;border-radius:99px;border:1.5px solid var(--parch2);background:#fff;color:var(--ink2);font-size:12px;cursor:pointer;white-space:nowrap;font-family:'Cairo','Inter',sans-serif;transition:all .2s;font-weight:500}
+.era-tab:hover{border-color:var(--teal);color:var(--teal)}
+.era-tab.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* Quiz area */
+.quiz-wrap{max-width:720px;margin:0 auto;padding:32px 20px 80px}
+
+/* Question card */
+.q-card{background:#fff;border-radius:var(--rl);border:2px solid var(--parch2);padding:28px;margin-bottom:20px;position:relative;overflow:hidden}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--teal)}
+.q-num{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.q-era-badge{display:inline-block;font-size:10px;padding:3px 10px;border-radius:4px;margin-bottom:14px;font-weight:500}
+.q-illustration{width:100%;margin-bottom:18px;border-radius:var(--r);overflow:hidden;display:block}
+.q-text{font-family:'Cairo',sans-serif;font-size:clamp(16px,2.5vw,20px);line-height:1.6;color:var(--ink);direction:rtl;margin-bottom:6px;font-weight:600}
+.q-text-en{font-size:13px;color:var(--ink2);margin-bottom:20px;line-height:1.5}
+
+/* Answer options */
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+@media(max-width:500px){.options{grid-template-columns:1fr}}
+.opt{border:2px solid var(--parch2);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:all .2s;background:#fff;text-align:right;font-family:'Cairo',sans-serif;font-size:14px;color:var(--ink);position:relative;overflow:hidden}
+.opt:hover:not(.disabled){border-color:var(--teal);background:var(--teal3)}
+.opt.correct{border-color:var(--green);background:#EAF3DE;color:var(--green)}
+.opt.wrong{border-color:var(--red);background:#FCEBEB;color:var(--red)}
+.opt.disabled{cursor:default}
+.opt-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;opacity:0;transition:opacity .2s}
+.opt.correct .opt-icon,.opt.wrong .opt-icon{opacity:1}
+
+/* Feedback */
+.feedback{border-radius:var(--r);padding:16px 18px;margin-bottom:20px;font-family:'Cairo',sans-serif;font-size:14px;line-height:1.6;direction:rtl;display:none}
+.feedback.show{display:block}
+.feedback.correct{background:#EAF3DE;border:1px solid #97C459;color:var(--green)}
+.feedback.wrong{background:#FCEBEB;border:1px solid #F09595;color:var(--red)}
+
+/* Progress */
+.progress-bar-bg{height:6px;background:var(--parch2);border-radius:3px;margin-bottom:20px;overflow:hidden}
+.progress-bar{height:100%;background:var(--teal);border-radius:3px;transition:width .4s ease}
+
+/* Nav buttons */
+.q-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-next{background:var(--teal);color:#fff;border:none;padding:13px 28px;border-radius:var(--r);font-size:14px;font-weight:500;cursor:pointer;font-family:'Cairo','Inter',sans-serif;transition:all .2s}
+.btn-next:hover{background:#094E4E;transform:translateY(-1px)}
+.btn-next:disabled{background:var(--parch2);color:var(--ink2);cursor:default;transform:none}
+.btn-skip{background:transparent;color:var(--ink2);border:1.5px solid var(--parch2);padding:13px 22px;border-radius:var(--r);font-size:14px;cursor:pointer;font-family:'Cairo','Inter',sans-serif;transition:all .2s}
+.btn-skip:hover{border-color:var(--ink2)}
+
+/* Results */
+.results-card{background:#fff;border-radius:var(--rl);border:2px solid var(--parch2);padding:36px;text-align:center;display:none}
+.results-card.show{display:block}
+.results-icon{font-size:52px;margin-bottom:16px;display:block}
+.results-score{font-family:'Libre Baskerville',serif;font-size:56px;font-weight:700;color:var(--teal);margin-bottom:6px}
+.results-title{font-family:'Cairo',sans-serif;font-size:22px;color:var(--ink);margin-bottom:8px;direction:rtl}
+.results-sub{font-family:'Cairo',sans-serif;font-size:14px;color:var(--ink2);direction:rtl;margin-bottom:28px;line-height:1.7}
+.badge-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.badge{border-radius:var(--r);padding:10px 16px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;direction:rtl}
+.btn-restart{background:var(--teal);color:#fff;border:none;padding:14px 32px;border-radius:var(--r);font-size:15px;cursor:pointer;font-family:'Cairo','Inter',sans-serif;transition:all .2s;margin:0 6px}
+.btn-restart:hover{background:#094E4E}
+
+/* Language classes */
+.en-i,.ar-i,.ps-i{display:none}
+body.en .en-i{display:inline}body.ar .ar-i{display:inline}body.ps .ps-i{display:inline}
+.en-b,.ar-b,.ps-b{display:none}
+body.en .en-b{display:block}body.ar .ar-b{display:block}body.ps .ps-b{display:block}
+</style>
+</head>
+<body class="ar">
+
+<nav class="lang-bar">
+  <span class="lb-brand">Triangle Time Machine</span>
+  <div class="lang-btns">
+    <button class="lb" id="btn-en" onclick="setLang('en')">English</button>
+    <button class="lb active" id="btn-ar" onclick="setLang('ar')">عربي</button>
+    <button class="lb" id="btn-ps" onclick="setLang('ps')">پښتو</button>
+  </div>
+</nav>
+
+<div class="back-bar">
+  <a href="index.html" class="back-link">&#8592; <span class="ar-i">الرئيسية</span><span class="en-i">Home</span><span class="ps-i">کور</span></a>
+</div>
+
+<div class="quiz-hero">
+  <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="100" cy="50" r="2" fill="#fff"/><circle cx="200" cy="30" r="1.5" fill="#fff"/>
+    <circle cx="350" cy="60" r="2" fill="#fff"/><circle cx="500" cy="20" r="1.5" fill="#fff"/>
+    <circle cx="650" cy="45" r="2" fill="#fff"/><circle cx="750" cy="25" r="1.5" fill="#fff"/>
+    <circle cx="700" cy="80" r="30" fill="#F5C842" opacity=".12"/>
+    <circle cx="700" cy="80" r="18" fill="#F5C842" opacity=".15"/>
+    <rect x="50" y="140" width="8" height="60" fill="#1a4010"/><ellipse cx="54" cy="132" rx="22" ry="28" fill="#1a5010"/>
+    <rect x="720" y="145" width="8" height="55" fill="#1a4010"/><ellipse cx="724" cy="137" rx="20" ry="26" fill="#254a18"/>
+    <polygon points="350,120 370,90 390,120" fill="#8a4020" opacity=".6"/>
+    <rect x="355" y="120" width="30" height="30" fill="#a05030" opacity=".5"/>
+    <circle cx="400" cy="160" r="6" fill="#e8832a" opacity=".5"/>
+    <circle cx="400" cy="160" r="10" fill="#e8832a" opacity=".2"/>
+  </svg>
+  <div class="quiz-hero-content">
+    <h1><em><span class="ar-i">ساحة المسابقات</span><span class="en-i">Quiz Arena</span><span class="ps-i">د مسابقې ډګر</span></em></h1>
+    <p><span class="ar-i">اختبر معرفتك بتاريخ المثلث عبر العصور</span><span class="en-i">Test your knowledge of Triangle history across all eras</span><span class="ps-i">د مثلث د تاریخ خپله پوهه د ټولو دورونو کې وازموئ</span></p>
+    <div class="score-bar">
+      <div class="score-chip"><span class="score-num" id="score-display">0</span><span class="score-label"><span class="ar-i">النقاط</span><span class="en-i">Score</span><span class="ps-i">نمرې</span></span></div>
+      <div class="score-chip"><span class="score-num" id="q-display">1</span><span class="score-label"><span class="ar-i">السؤال</span><span class="en-i">Question</span><span class="ps-i">پوښتنه</span></span></div>
+      <div class="score-chip"><span class="score-num" id="streak-display">0</span><span class="score-label"><span class="ar-i">متتالية</span><span class="en-i">Streak</span><span class="ps-i">لړۍ</span></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="era-tabs" id="era-tabs">
+  <button class="era-tab active" onclick="startQuiz('all')"><span class="ar-i">كل العصور</span><span class="en-i">All eras</span><span class="ps-i">ټول دورونه</span></button>
+  <button class="era-tab" onclick="startQuiz('native')"><span class="ar-i">الشعوب الأصلية</span><span class="en-i">Native peoples</span><span class="ps-i">اصلي خلک</span></button>
+  <button class="era-tab" onclick="startQuiz('civil')"><span class="ar-i">حقوق الإنسان</span><span class="en-i">Civil Rights</span><span class="ps-i">مدني حقونه</span></button>
+  <button class="era-tab" onclick="startQuiz('rtp')"><span class="ar-i">حديقة الأبحاث</span><span class="en-i">Research Triangle</span><span class="ps-i">ریسرچ ټرایانګل</span></button>
+  <button class="era-tab" onclick="startQuiz('modern')"><span class="ar-i">العصر الحديث</span><span class="en-i">Modern era</span><span class="ps-i">اوسنی دور</span></button>
+</div>
+
+<div class="quiz-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar" id="pbar" style="width:10%"></div></div>
+
+  <div id="q-card" class="q-card">
+    <p class="q-num" id="q-num">السؤال ١ من ١٠</p>
+    <span class="q-era-badge" id="q-era-badge"></span>
+    <svg class="q-illustration" id="q-illustration" viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    <p class="q-text" id="q-text-ar"></p>
+    <p class="q-text-en" id="q-text-en"></p>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="q-nav">
+      <button class="btn-skip" id="skip-btn" onclick="skipQuestion()"><span class="ar-i">تخطّ</span><span class="en-i">Skip</span><span class="ps-i">پرېږده</span></button>
+      <button class="btn-next" id="next-btn" onclick="nextQuestion()" disabled><span class="ar-i">السؤال التالي ←</span><span class="en-i">Next question →</span><span class="ps-i">بله پوښتنه →</span></button>
+    </div>
+  </div>
+
+  <div class="results-card" id="results-card">
+    <span class="results-icon" id="results-icon">🏆</span>
+    <div class="results-score" id="results-score">0</div>
+    <h2 class="results-title" id="results-title"></h2>
+    <p class="results-sub" id="results-sub"></p>
+    <div class="badge-row" id="badge-row"></div>
+    <button class="btn-restart" onclick="restartQuiz()"><span class="ar-i">العب مجدداً</span><span class="en-i">Play again</span><span class="ps-i">بیا لوبه وکړه</span></button>
+    <a href="index.html" class="btn-restart" style="text-decoration:none;display:inline-block"><span class="ar-i">العودة للرئيسية</span><span class="en-i">Back home</span><span class="ps-i">کور ته ستنیږه</span></a>
+  </div>
+</div>
+
+<script>
+const questions=[
+  {
+    era:'native',eraColor:'#EAF3DE',eraTextColor:'#2A5A18',
+    eraLabel:{ar:'الشعوب الأصلية',en:'Native peoples',ps:'اصلي خلک'},
+    ar:'على أي نهر كان يعيش شعب الأوكاناتشي في ما يعرف اليوم بمنطقة دورهام؟',
+    en:'On which river did the Occaneechi people live in what is now the Durham area?',
+    ps:'د اوکاناچي خلک د دورهام سیمه کې چیرې اوسیدل؟',
+    options:{ar:['نهر إينو','نهر النيل','نهر كيب فير','نهر الميسيسيبي'],en:['Eno River','Nile River','Cape Fear River','Mississippi River'],ps:['اینو سیند','د نیل سیند','کیپ فیر سیند','مسیسیپي سیند']},
+    correct:0,
+    feedback:{ar:'صحيح! عاش شعب الأوكاناتشي على ضفاف نهر إينو في دورهام لأكثر من ١٠٠٠٠ سنة.',en:'Correct! The Occaneechi lived on the banks of the Eno River in Durham for over 10,000 years.',ps:'سم! د اوکاناچي خلک د دورهام د اینو سیند د غاړو سره د ۱۰۰۰۰ کلونو لپاره اوسیدل.'},
+    illustration:'native1'
+  },
+  {
+    era:'native',eraColor:'#EAF3DE',eraTextColor:'#2A5A18',
+    eraLabel:{ar:'الشعوب الأصلية',en:'Native peoples',ps:'اصلي خلک'},
+    ar:'ما اسم القبيلة الأصلية التي كانت تتاجر على ضفاف نهر إينو قبل وصول الأوروبيين؟',
+    en:'What was the name of the indigenous tribe that traded along the Eno River before Europeans arrived?',
+    ps:'د اروپایانو د راتلو مخکې د اینو سیند سره د سوداګرۍ د قبیلې نوم؟',
+    options:{ar:['الأوكاناتشي','الأباتشي','النافاهو','الشيروكي'],en:['Occaneechi','Apache','Navajo','Cherokee'],ps:['اوکاناچي','اپاچي','ناواهو','چروکي']},
+    correct:0,
+    feedback:{ar:'ممتاز! الأوكاناتشي كانوا تجاراً مهرة على مفترق طرق التجارة.',en:'Excellent! The Occaneechi were skilled traders at a major trade crossroads.',ps:'ممتاز! اوکاناچي د سوداګرۍ لویو لارو کیږدۍ کې ماهر سوداګر وو.'},
+    illustration:'native2'
+  },
+  {
+    era:'civil',eraColor:'#FBEAF0',eraTextColor:'#8C2818',
+    eraLabel:{ar:'حقوق الإنسان',en:'Civil Rights',ps:'مدني حقونه'},
+    ar:'في أي عام نظّم الطلاب السود أول احتجاج جلوس في مطعم في دورهام؟',
+    en:'In what year did Black students stage the first sit-in protest at a Durham restaurant?',
+    ps:'د کوم کال کې تورو زده‌کونکو د دورهام ریستوران کې لومړی احتجاج وکړ؟',
+    options:{ar:['١٩٥٧','١٩٦٠','١٩٦٣','١٩٥٥'],en:['1957','1960','1963','1955'],ps:['۱۹۵۷','۱۹۶۰','۱۹۶۳','۱۩۵۵']},
+    correct:0,
+    feedback:{ar:'رائع! كانت احتجاجات دورهام في رويال آيس كريم عام ١٩٥٧م — قبل سنوات من احتجاجات غرينسبورو الشهيرة.',en:'Brilliant! The Durham Royal Ice Cream sit-ins were in 1957 — years before the famous Greensboro protests.',ps:'ستاینه! د دورهام د رویل آیس کریم احتجاجونه د ۱۹۵۷ کال کې وو — د مشهور ګرینزبورو احتجاجونو نه کاله وړاندې.'},
+    illustration:'civil1'
+  },
+  {
+    era:'civil',eraColor:'#FBEAF0',eraTextColor:'#8C2818',
+    eraLabel:{ar:'حقوق الإنسان',en:'Civil Rights',ps:'مدني حقونه'},
+    ar:'ما اسم الجامعة التاريخية في دورهام التي خرّجت أجيالاً من قادة حركة الحقوق المدنية؟',
+    en:'What is the name of the historically Black university in Durham that educated generations of Civil Rights leaders?',
+    ps:'د دورهام د تاریخي تور پوهنتون نوم چې د مدني حقونو د مشرانو نسلونه یې وروزل؟',
+    options:{ar:['جامعة NC سنترال (NCCU)','جامعة ديوك','جامعة كارولينا الشمالية','جامعة ولاية كارولينا'],en:['NC Central University (NCCU)','Duke University','UNC Chapel Hill','NC State University'],ps:['NC سنترال پوهنتون (NCCU)','ډیوک پوهنتون','UNC چیپل هیل','NC ایالت پوهنتون']},
+    correct:0,
+    feedback:{ar:'صحيح! NCCU هي جامعة تاريخية للسود أسّست عام ١٩١٠م وأنجبت قادة غيّروا وجه أمريكا.',en:'Correct! NCCU is a historically Black university founded in 1910 that produced leaders who changed America.',ps:'سم! NCCU د ۱۹۱۰ کال کې جوړ شوی تاریخي توری پوهنتون دی چې هغو مشرانو وروزل چې امریکا یې بدله کړه.'},
+    illustration:'civil2'
+  },
+  {
+    era:'rtp',eraColor:'#E6F1FB',eraTextColor:'#0A4A80',
+    eraLabel:{ar:'حديقة الأبحاث',en:'Research Triangle',ps:'ریسرچ ټرایانګل'},
+    ar:'في أي عام تأسست حديقة أبحاث مثلث كارولينا الشمالية (RTP)؟',
+    en:'In what year was Research Triangle Park (RTP) founded?',
+    ps:'د ریسرچ ټرایانګل پارک (RTP) د کوم کال کې بنسټ کېښودل شو؟',
+    options:{ar:['١٩٥٩','١٩٥٠','١٩٦٥','١٩٧٠'],en:['1959','1950','1965','1970'],ps:['۱۹۵۹','۱۹۵۰','۱۹۶۵','۱۹۷۰']},
+    correct:0,
+    feedback:{ar:'ممتاز! تأسست RTP عام ١٩٥٩م بمبادرة من حكومة ولاية كارولينا الشمالية وثلاث جامعات.',en:'Excellent! RTP was founded in 1959 through an initiative by NC state government and three universities.',ps:'ممتاز! RTP د ۱۹۵۹ کال کې د NC ایالت حکومت او درو پوهنتونونو د ابتکار له لارې بنسټ کېښودل شو.'},
+    illustration:'rtp1'
+  },
+  {
+    era:'rtp',eraColor:'#E6F1FB',eraTextColor:'#0A4A80',
+    eraLabel:{ar:'حديقة الأبحاث',en:'Research Triangle',ps:'ریسرچ ټرایانګل'},
+    ar:'كم جامعة اتحدت لإنشاء حديقة أبحاث المثلث؟',
+    en:'How many universities joined together to create Research Triangle Park?',
+    ps:'د ریسرچ ټرایانګل پارک د جوړولو لپاره د پوهنتونونو شمیر؟',
+    options:{ar:['٣ جامعات','٢ جامعتان','٤ جامعات','٥ جامعات'],en:['3 universities','2 universities','4 universities','5 universities'],ps:['۳ پوهنتونونه','۲ پوهنتونونه','۴ پوهنتونونه','۵ پوهنتونونه']},
+    correct:0,
+    feedback:{ar:'صحيح! اتحدت UNC وديوك وNC State لتأسيس RTP.',en:'Correct! UNC, Duke, and NC State joined together to found RTP.',ps:'سم! UNC، ډیوک، او NC State یوځای شول ترڅو RTP وساتي.'},
+    illustration:'rtp2'
+  },
+  {
+    era:'modern',eraColor:'#E1F5EE',eraTextColor:'#0A5040',
+    eraLabel:{ar:'العصر الحديث',en:'Modern era',ps:'اوسنی دور'},
+    ar:'ما هي المدينة الكبيرة في مثلث كارولينا الشمالية التي تعدّ عاصمة الولاية؟',
+    en:'Which major city in the Triangle is the state capital of North Carolina?',
+    ps:'د مثلث کوم لوی ښار د شمالي کارولاینا ایالتي پلازمینه ده؟',
+    options:{ar:['رالي','دورهام','تشابل هيل','كاري'],en:['Raleigh','Durham','Chapel Hill','Cary'],ps:['رالي','دورهام','چیپل هیل','کاري']},
+    correct:0,
+    feedback:{ar:'صحيح! رالي هي عاصمة ولاية كارولينا الشمالية منذ عام ١٧٩٢م.',en:'Correct! Raleigh has been the capital of North Carolina since 1792.',ps:'سم! رالي د ۱۷۹۲ کال راهیسې د شمالي کارولاینا پلازمینه ده.'},
+    illustration:'modern1'
+  },
+  {
+    era:'modern',eraColor:'#E1F5EE',eraTextColor:'#0A5040',
+    eraLabel:{ar:'العصر الحديث',en:'Modern era',ps:'اوسنی دور'},
+    ar:'ما هو الاسم الشائع لمنطقة رالي-دورهام-تشابل هيل معاً؟',
+    en:'What is the common name for the Raleigh-Durham-Chapel Hill area together?',
+    ps:'د رالي-دورهام-چیپل هیل سیمو ګډ نوم؟',
+    options:{ar:['المثلث','المربع','المدينة الثلاثية','قلب كارولينا'],en:['The Triangle','The Square','The Triad','Heart of Carolina'],ps:['مثلث','مربع','ثلاثیه','د کارولاینا زړه']},
+    correct:0,
+    feedback:{ar:'ممتاز! يُعرف هذا الإقليم بـ"المثلث" لأن المدن الثلاث تشكّل مثلثاً جغرافياً.',en:'Excellent! The region is called "the Triangle" because the three cities form a geographic triangle.',ps:'ممتاز! دا سیمه "مثلث" بلل کیږي ځکه چې درې ښارونه جغرافیایي مثلث جوړوي.'},
+    illustration:'modern2'
+  },
+  {
+    era:'native',eraColor:'#EAF3DE',eraTextColor:'#2A5A18',
+    eraLabel:{ar:'الشعوب الأصلية',en:'Native peoples',ps:'اصلي خلک'},
+    ar:'ما الذي كان يُزرع ويُصطاد بشكل رئيسي من قِبَل السكان الأصليين في منطقة المثلث؟',
+    en:'What was mainly farmed and caught by Native peoples in the Triangle region?',
+    ps:'د مثلث سیمه کې اصلي خلکو د کرنې او ماهي نیولو اصلي شیان؟',
+    options:{ar:['الذرة والأسماك','القمح والماشية','القطن والتبغ','الأرز والبط'],en:['Corn and fish','Wheat and cattle','Cotton and tobacco','Rice and duck'],ps:['غنم او ماهي','غنم او غواوي','پنبه او تنباکو','وريج او مرغابي']},
+    correct:0,
+    feedback:{ar:'صحيح! كان الذرة والأسماك من نهر إينو المصدر الرئيسي للغذاء للشعوب الأصلية.',en:'Correct! Corn and fish from the Eno River were the main food sources for Native peoples.',ps:'سم! د اینو سیند نه غنم او ماهي د اصلي خلکو لپاره اصلي خواړه وو.'},
+    illustration:'native1'
+  },
+  {
+    era:'civil',eraColor:'#FBEAF0',eraTextColor:'#8C2818',
+    eraLabel:{ar:'حقوق الإنسان',en:'Civil Rights',ps:'مدني حقونه'},
+    ar:'في أي مدينة في المثلث جرت احتجاجات الحقوق المدنية الأكثر شهرة في الستينيات؟',
+    en:'In which Triangle city did the most famous Civil Rights sit-ins take place in the 1960s?',
+    ps:'د ۱۹۶۰ لسیزه کې د مدني حقونو تر ټولو مشهورو احتجاجونو ښار؟',
+    options:{ar:['دورهام','رالي','تشابل هيل','كاري'],en:['Durham','Raleigh','Chapel Hill','Cary'],ps:['دورهام','رالي','چیپل هیل','کاري']},
+    correct:0,
+    feedback:{ar:'صحيح! كانت دورهام مركزاً رئيسياً لحركة الحقوق المدنية في كارولينا الشمالية.',en:'Correct! Durham was a major center of the Civil Rights movement in North Carolina.',ps:'سم! دورهام د شمالي کارولاینا کې د مدني حقونو غورځنګ اصلي مرکز و.'},
+    illustration:'civil1'
+  }
+];
+
+const illustrations={
+  native1:`<rect width="680" height="180" fill="#1a3a5c"/><rect y="100" width="680" height="80" fill="#1a3a18"/><circle cx="340" cy="90" r="40" fill="#F5C842" opacity=".2"/><circle cx="340" cy="93" r="25" fill="#F5C842" opacity=".3"/><rect x="20" y="55" width="10" height="60" fill="#1e3a10"/><ellipse cx="25" cy="47" rx="26" ry="32" fill="#1a5010"/><rect x="58" y="65" width="8" height="50" fill="#1e3a10"/><ellipse cx="62" cy="57" rx="20" ry="26" fill="#254a18"/><rect x="600" y="52" width="10" height="63" fill="#1e3a10"/><ellipse cx="605" cy="43" rx="28" ry="34" fill="#1a5010"/><rect x="640" y="63" width="8" height="52" fill="#1e3a10"/><ellipse cx="644" cy="55" rx="22" ry="28" fill="#1e4810"/><path d="M0,135 Q170,120 340,128 Q510,136 680,122 L680,180 L0,180Z" fill="#2a5a88" opacity=".8"/><path d="M0,145 Q170,130 340,138" fill="none" stroke="#4a9fd4" stroke-width="2" opacity=".5"/><polygon points="295,100 320,65 345,100" fill="#8a4a20"/><polygon points="320,100 345,65 370,100" fill="#7a3a18"/><rect x="305" y="100" width="55" height="30" fill="#c4854a" opacity=".8"/><circle cx="420" cy="120" r="8" fill="#e8832a" opacity=".8"/><circle cx="420" cy="120" r="14" fill="#e8832a" opacity=".2"/><circle cx="200" cy="108" r="6" fill="#8a5a30"/><rect x="196" y="113" width="8" height="18" rx="2" fill="#5a3010"/><circle cx="460" cy="112" r="6" fill="#7a4a25"/><rect x="456" y="117" width="8" height="16" rx="2" fill="#4a2818"/>`,
+  native2:`<rect width="680" height="180" fill="#87CEEB"/><rect y="110" width="680" height="70" fill="#5a8c3a"/><ellipse cx="100" cy="35" rx="55" ry="22" fill="#fff" opacity=".8"/><ellipse cx="560" cy="28" rx="48" ry="20" fill="#fff" opacity=".7"/><rect x="20" y="65" width="10" height="60" fill="#3a2808"/><ellipse cx="25" cy="57" rx="24" ry="30" fill="#2a6010"/><rect x="620" y="70" width="10" height="55" fill="#3a2808"/><ellipse cx="625" cy="62" rx="22" ry="28" fill="#2a6010"/><path d="M0,145 Q340,130 680,140 L680,180 L0,180Z" fill="#2a5888" opacity=".7"/><path d="M60,150 Q120,144 180,148" fill="none" stroke="#4a9fd4" stroke-width="2" opacity=".6"/><g transform="translate(280,100)"><circle cx="0" cy="-30" r="14" fill="#8a5a30"/><path d="M-14,-44 Q-8,-62 0,-48 Q8,-62 14,-44" fill="#c84020"/><path d="M-9,-42 Q-5,-58 0,-47 Q5,-58 9,-42" fill="#F5C842"/><rect x="-10" y="-16" width="20" height="24" rx="3" fill="#8a5030"/><rect x="-18" y="-14" width="6" height="16" rx="3" fill="#8a5a30" transform="rotate(-25)"/><rect x="12" y="-14" width="6" height="16" rx="3" fill="#8a5a30" transform="rotate(25)"/></g><g transform="translate(380,108)"><circle cx="0" cy="-28" r="13" fill="#7a4a28"/><rect x="-10" y="-16" width="20" height="22" rx="3" fill="#6a3a18"/><rect x="-18" y="-13" width="6" height="14" rx="3" fill="#7a4a28" transform="rotate(-20)"/><rect x="12" y="-13" width="6" height="14" rx="3" fill="#7a4a28" transform="rotate(20)"/></g><path d="M200,165 Q250,158 300,163 Q250,172 200,165Z" fill="#5a3010"/><circle cx="250" cy="160" r="3" fill="#c84020"/>`,
+  civil1:`<rect width="680" height="180" fill="#1a1a2a"/><rect y="130" width="680" height="50" fill="#0d0d1a"/><rect x="50" y="55" width="140" height="105" fill="#2a2a40"/><rect x="60" y="65" width="38" height="38" fill="#F5E8A0" opacity=".7"/><rect x="104" y="65" width="38" height="38" fill="#F5E8A0" opacity=".5"/><rect x="148" y="65" width="34" height="38" fill="#F5E8A0" opacity=".6"/><rect x="50" y="52" width="140" height="14" fill="#c82828"/><text x="120" y="63" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#fff" font-weight="700">WOOLWORTH'S</text><rect x="60" y="110" width="38" height="38" fill="#F5E8A0" opacity=".4"/><rect x="104" y="110" width="38" height="38" fill="#F5E8A0" opacity=".3"/><circle cx="44" cy="80" r="7" fill="#F5C842" opacity=".5"/><circle cx="630" cy="75" r="7" fill="#F5C842" opacity=".4"/><circle cx="320" cy="148" r="6" fill="#5a3a20"/><rect x="316" y="153" width="8" height="18" rx="2" fill="#1a1a40"/><circle cx="345" cy="143" r="6" fill="#4a2a18"/><rect x="341" y="148" width="8" height="18" rx="2" fill="#2a1a30"/><circle cx="368" cy="150" r="6" fill="#6a4a2a"/><rect x="364" y="155" width="8" height="18" rx="2" fill="#1a1a40"/><circle cx="393" cy="146" r="6" fill="#3a2010"/><rect x="389" y="151" width="8" height="18" rx="2" fill="#2a1a30"/><rect x="318" y="133" width="2" height="18" fill="#8a6a40"/><rect x="308" y="130" width="22" height="8" fill="#fff" opacity=".8"/><rect x="368" y="131" width="2" height="20" fill="#8a6a40"/><rect x="358" y="128" width="26" height="8" fill="#F5C842" opacity=".8"/>`,
+  civil2:`<rect width="680" height="180" fill="#0d1828"/><rect y="135" width="680" height="45" fill="#0a1020"/><rect x="100" y="35" width="200" height="145" fill="#1e2838"/><rect x="112" y="48" width="30" height="30" fill="#90b8d0" opacity=".5"/><rect x="148" y="48" width="30" height="30" fill="#90b8d0" opacity=".4"/><rect x="184" y="48" width="24" height="30" fill="#90b8d0" opacity=".5"/><rect x="112" y="86" width="30" height="28" fill="#90b8d0" opacity=".4"/><rect x="148" y="86" width="30" height="28" fill="#90b8d0" opacity=".5"/><rect x="100" y="32" width="200" height="10" fill="#1a3a6a"/><text x="200" y="40" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#fff" font-weight="600">NC CENTRAL UNIVERSITY 1910</text><circle cx="50" cy="30" r="2" fill="#fff" opacity=".6"/><circle cx="120" cy="18" r="1.5" fill="#fff" opacity=".5"/><circle cx="580" cy="22" r="2" fill="#fff" opacity=".7"/><circle cx="640" cy="40" r="1.5" fill="#fff" opacity=".5"/><circle cx="430" cy="148" r="6" fill="#4a2a10"/><rect x="426" y="153" width="8" height="18" rx="2" fill="#2a1a3a"/><circle cx="456" cy="144" r="6" fill="#5a3a18"/><rect x="452" y="149" width="8" height="18" rx="2" fill="#1a1a40"/><circle cx="480" cy="150" r="6" fill="#3a2010"/><rect x="476" y="155" width="8" height="18" rx="2" fill="#2a1a30"/>`,
+  rtp1:`<rect width="680" height="180" fill="#c8dff0"/><rect y="118" width="680" height="62" fill="#7ab070"/><ellipse cx="100" cy="35" rx="55" ry="22" fill="#fff" opacity=".8"/><ellipse cx="540" cy="25" rx="48" ry="20" fill="#fff" opacity=".7"/><rect x="50" y="60" width="140" height="80" fill="#e8f0d8" stroke="#a0c870" stroke-width="1.5"/><rect x="62" y="72" width="22" height="22" fill="#70b080" opacity=".7"/><rect x="90" y="72" width="22" height="22" fill="#70b080" opacity=".6"/><rect x="118" y="72" width="18" height="22" fill="#70b080" opacity=".7"/><rect x="62" y="102" width="22" height="22" fill="#70b080" opacity=".5"/><rect x="90" y="102" width="22" height="22" fill="#70b080" opacity=".6"/><rect x="50" y="58" width="140" height="8" fill="#3a8a50"/><text x="120" y="65" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#fff" font-weight="700">UNC CHAPEL HILL</text><rect x="270" y="42" width="140" height="98" fill="#f0eaf8" stroke="#9070b0" stroke-width="1.5"/><rect x="282" y="55" width="24" height="24" fill="#9070b0" opacity=".6"/><rect x="312" y="55" width="24" height="24" fill="#9070b0" opacity=".5"/><rect x="342" y="55" width="20" height="24" fill="#9070b0" opacity=".6"/><rect x="282" y="87" width="24" height="24" fill="#9070b0" opacity=".5"/><rect x="312" y="87" width="24" height="24" fill="#9070b0" opacity=".4"/><rect x="270" y="40" width="140" height="8" fill="#5a3a8a"/><text x="340" y="47" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#fff" font-weight="700">DUKE UNIVERSITY</text><rect x="490" y="62" width="140" height="78" fill="#f8ece0" stroke="#c08040" stroke-width="1.5"/><rect x="502" y="74" width="22" height="20" fill="#c06030" opacity=".6"/><rect x="530" y="74" width="22" height="20" fill="#c06030" opacity=".5"/><rect x="558" y="74" width="18" height="20" fill="#c06030" opacity=".6"/><rect x="502" y="102" width="22" height="20" fill="#c06030" opacity=".5"/><rect x="530" y="102" width="22" height="20" fill="#c06030" opacity=".4"/><rect x="490" y="60" width="140" height="8" fill="#8a3a10"/><text x="560" y="67" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#fff" font-weight="700">NC STATE</text><circle cx="340" cy="148" r="26" fill="#0A6060" opacity=".9"/><text x="340" y="144" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#fff" font-weight="700">RTP</text><text x="340" y="158" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.7)">Founded 1959</text><line x1="190" y1="110" x2="314" y2="145" stroke="#0A6060" stroke-width="1.5" stroke-dasharray="5 3" opacity=".6"/><line x1="410" y1="145" x2="488" y2="110" stroke="#0A6060" stroke-width="1.5" stroke-dasharray="5 3" opacity=".6"/><line x1="340" y1="122" x2="340" y2="96" stroke="#0A6060" stroke-width="1.5" stroke-dasharray="5 3" opacity=".6"/>`,
+  rtp2:`<rect width="680" height="180" fill="#d8eaf8"/><rect y="128" width="680" height="52" fill="#8ab8a0"/><ellipse cx="80" cy="30" rx="50" ry="20" fill="#fff" opacity=".8"/><ellipse cx="580" cy="22" rx="44" ry="18" fill="#fff" opacity=".7"/><rect x="40" y="55" width="180" height="100" fill="#e8f8e8" stroke="#90d090" stroke-width="2"/><text x="130" y="75" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1a5a18" font-weight="700">UNC</text><text x="130" y="92" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2a7a28">Chapel Hill</text><rect x="52" y="100" width="32" height="28" fill="#90d090" opacity=".5"/><rect x="92" y="100" width="32" height="28" fill="#90d090" opacity=".4"/><rect x="132" y="100" width="32" height="28" fill="#90d090" opacity=".5"/><rect x="172" y="100" width="32" height="28" fill="#90d090" opacity=".4"/><rect x="250" y="38" width="180" height="116" fill="#f0ecf8" stroke="#a090c8" stroke-width="2"/><text x="340" y="60" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#3a1a6a" font-weight="700">DUKE</text><text x="340" y="77" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#5a3a8a">Durham</text><rect x="262" y="88" width="36" height="30" fill="#c0a8e8" opacity=".5"/><rect x="306" y="88" width="36" height="30" fill="#c0a8e8" opacity=".4"/><rect x="350" y="88" width="36" height="30" fill="#c0a8e8" opacity=".5"/><rect x="394" y="88" width="30" height="30" fill="#c0a8e8" opacity=".4"/><rect x="460" y="55" width="180" height="100" fill="#f8f0e8" stroke="#d09060" stroke-width="2"/><text x="550" y="75" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6a2a08" font-weight="700">NC STATE</text><text x="550" y="92" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#8a4010">Raleigh</text><rect x="472" y="100" width="32" height="28" fill="#e0a868" opacity=".5"/><rect x="512" y="100" width="32" height="28" fill="#e0a868" opacity=".4"/><rect x="552" y="100" width="32" height="28" fill="#e0a868" opacity=".5"/><rect x="592" y="100" width="30" height="28" fill="#e0a868" opacity=".4"/>`,
+  modern1:`<rect width="680" height="180" fill="#87CEEB"/><rect y="115" width="680" height="65" fill="#6aaa50"/><ellipse cx="80" cy="35" rx="55" ry="22" fill="#fff" opacity=".8"/><ellipse cx="560" cy="25" rx="48" ry="20" fill="#fff" opacity=".7"/><rect x="240" y="48" width="70" height="90" fill="#e8e0d0" stroke="#c0b898" stroke-width="1"/><rect x="250" y="60" width="20" height="22" fill="#a0c8e8" opacity=".7"/><rect x="278" y="60" width="20" height="22" fill="#a0c8e8" opacity=".6"/><path d="M235,50 Q275,22 315,50" fill="#c8c0a8"/><rect x="271" y="18" width="8" height="35" fill="#b0a888"/><circle cx="275" cy="14" r="6" fill="#F5C842" opacity=".9"/><rect x="245" y="120" width="4" height="18" fill="#a0988a"/><rect x="257" y="120" width="4" height="18" fill="#a0988a"/><rect x="281" y="120" width="4" height="18" fill="#a0988a"/><rect x="293" y="120" width="4" height="18" fill="#a0988a"/><rect x="237" y="118" width="106" height="5" fill="#c0b8a0"/><rect x="50" y="70" width="50" height="60" fill="#d8e8f0" stroke="#a8c0d0" stroke-width="1"/><rect x="580" y="65" width="60" height="65" fill="#e0e8f0" stroke="#a0b8c8" stroke-width="1"/><rect x="58" y="80" width="14" height="15" fill="#a0c8e8" opacity=".6"/><rect x="78" y="80" width="14" height="15" fill="#a0c8e8" opacity=".5"/><rect x="58" y="102" width="14" height="15" fill="#a0c8e8" opacity=".5"/><rect x="78" y="102" width="14" height="15" fill="#a0c8e8" opacity=".6"/>`,
+  modern2:`<rect width="680" height="180" fill="#1a2a40"/><rect y="130" width="680" height="50" fill="#0d1828"/><circle cx="60" cy="25" r="2" fill="#fff" opacity=".7"/><circle cx="150" cy="12" r="1.5" fill="#fff" opacity=".6"/><circle cx="320" cy="20" r="2" fill="#fff" opacity=".8"/><circle cx="480" cy="15" r="1.5" fill="#fff" opacity=".6"/><circle cx="600" cy="28" r="2" fill="#fff" opacity=".7"/><circle cx="340" cy="70" r="55" fill="#0A6060" opacity=".15"/><circle cx="340" cy="70" r="35" fill="#0A6060" opacity=".2"/><text x="340" y="66" text-anchor="middle" font-family="'Libre Baskerville',serif" font-size="14" fill="#fff" font-weight="700">Triangle</text><text x="340" y="82" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,.6)">NC</text><circle cx="150" cy="148" r="7" fill="#0A6060" opacity=".8"/><circle cx="195" cy="143" r="7" fill="#B8700A" opacity=".8"/><circle cx="240" cy="148" r="7" fill="#8C2818" opacity=".8"/><circle cx="285" cy="143" r="7" fill="#2A5A18" opacity=".8"/><circle cx="340" cy="148" r="9" fill="#fff" opacity=".9"/><circle cx="395" cy="143" r="7" fill="#0A6060" opacity=".8"/><circle cx="440" cy="148" r="7" fill="#B8700A" opacity=".8"/><circle cx="485" cy="143" r="7" fill="#8C2818" opacity=".8"/><circle cx="530" cy="148" r="7" fill="#2A5A18" opacity=".8"/><text x="340" y="152" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#1a1a1a" font-weight="700">★</text><line x1="150" y1="148" x2="331" y2="148" stroke="rgba(255,255,255,.1)" stroke-width="1"/><line x1="349" y1="148" x2="530" y2="148" stroke="rgba(255,255,255,.1)" stroke-width="1"/>`
+};
+
+let allQuestions=[...questions];
+let currentQ=0,score=0,streak=0,answered=false,skipped=0;
+let currentQuestions=[];
+
+function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(filter){
+  document.querySelectorAll('.era-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  currentQuestions=filter==='all'?shuffleArr([...questions]):shuffleArr(questions.filter(q=>q.era===filter));
+  if(currentQuestions.length===0)currentQuestions=shuffleArr([...questions]);
+  currentQ=0;score=0;streak=0;skipped=0;
+  updateScoreDisplay();
+  document.getElementById('q-card').style.display='block';
+  document.getElementById('results-card').classList.remove('show');
+  showQuestion();
+}
+
+function showQuestion(){
+  if(currentQ>=currentQuestions.length){showResults();return;}
+  const q=currentQuestions[currentQ];
+  const lang=document.body.className||'ar';
+  answered=false;
+  document.getElementById('next-btn').disabled=true;
+  document.getElementById('skip-btn').disabled=false;
+  document.getElementById('feedback').classList.remove('show','correct','wrong');
+  document.getElementById('q-num').textContent=getLang({ar:`السؤال ${currentQ+1} من ${currentQuestions.length}`,en:`Question ${currentQ+1} of ${currentQuestions.length}`,ps:`پوښتنه ${currentQ+1} له ${currentQuestions.length} نه`});
+  const badge=document.getElementById('q-era-badge');
+  badge.textContent=getLang(q.eraLabel);
+  badge.style.background=q.eraColor;badge.style.color=q.eraTextColor;
+  const illSvg=document.getElementById('q-illustration');
+  illSvg.innerHTML=illustrations[q.illustration]||'';
+  document.getElementById('q-text-ar').textContent=getLang({ar:q.ar,en:'',ps:''});
+  document.getElementById('q-text-en').textContent=getLang({ar:'',en:q.en,ps:q.ps});
+  document.getElementById('q-text-ar').style.display=lang==='ar'?'block':'none';
+  document.getElementById('q-text-en').style.display=lang!=='ar'?'block':'none';
+  if(lang==='ar'){document.getElementById('q-text-ar').textContent=q.ar;}
+  else if(lang==='ps'){document.getElementById('q-text-en').textContent=q.ps;}
+  else{document.getElementById('q-text-en').textContent=q.en;}
+  const opts=document.getElementById('options');
+  opts.innerHTML='';
+  const optArr=q.options[lang]||q.options.en;
+  optArr.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.innerHTML=`<span class="opt-icon" id="icon-${i}">${i===q.correct?'✓':'✗'}</span>${opt}`;
+    btn.onclick=()=>selectAnswer(i,q.correct,q.feedback);
+    opts.appendChild(btn);
+  });
+  const pct=Math.round(((currentQ)/currentQuestions.length)*100);
+  document.getElementById('pbar').style.width=pct+'%';
+  document.getElementById('q-display').textContent=currentQ+1;
+}
+
+function getLang(obj){
+  const lang=document.body.className||'ar';
+  return obj[lang]||obj.en||obj.ar||'';
+}
+
+function selectAnswer(selected,correct,feedback){
+  if(answered)return;
+  answered=true;
+  const opts=document.querySelectorAll('.opt');
+  opts.forEach((o,i)=>{
+    o.classList.add('disabled');
+    if(i===correct)o.classList.add('correct');
+    else if(i===selected&&selected!==correct)o.classList.add('wrong');
+  });
+  const fb=document.getElementById('feedback');
+  const lang=document.body.className||'ar';
+  if(selected===correct){
+    score+=10+(streak*2);streak++;
+    fb.className='feedback show correct';
+    fb.textContent='✓ '+getLang(feedback);
+  }else{
+    streak=0;
+    fb.className='feedback show wrong';
+    fb.textContent='✗ '+getLang(feedback);
+  }
+  updateScoreDisplay();
+  document.getElementById('next-btn').disabled=false;
+  document.getElementById('skip-btn').disabled=true;
+}
+
+function skipQuestion(){answered=true;skipped++;currentQ++;showQuestion();}
+function nextQuestion(){if(answered){currentQ++;showQuestion();}}
+function updateScoreDisplay(){
+  document.getElementById('score-display').textContent=score;
+  document.getElementById('streak-display').textContent=streak;
+}
+
+function showResults(){
+  document.getElementById('q-card').style.display='none';
+  const rc=document.getElementById('results-card');
+  rc.classList.add('show');
+  const pct=Math.round((score/(currentQuestions.length*10))*100);
+  document.getElementById('results-score').textContent=score;
+  const lang=document.body.className||'ar';
+  let icon,title,sub;
+  if(pct>=80){icon='🏆';title=getLang({ar:'ممتاز! أنت خبير بتاريخ المثلث!',en:'Excellent! You are a Triangle history expert!',ps:'ممتاز! تاسو د مثلث د تاریخ کارپوه یاست!'});sub=getLang({ar:`حصلت على ${score} نقطة. إتقانك للتاريخ رائع!`,en:`You scored ${score} points. Your knowledge of Triangle history is outstanding!`,ps:`تاسو ${score} نمرې ترلاسه کړلې. ستاسو د مثلث تاریخ پوهه شاندار ده!`});}
+  else if(pct>=50){icon='⭐';title=getLang({ar:'أحسنت! معرفتك جيدة!',en:'Well done! Good knowledge!',ps:'ښه کار! ستاسو پوهه ښه ده!'});sub=getLang({ar:`حصلت على ${score} نقطة. استمر في التعلم!`,en:`You scored ${score} points. Keep learning!`,ps:`تاسو ${score} نمرې ترلاسه کړلې. زده کول دوام ورکړئ!`});}
+  else{icon='📚';title=getLang({ar:'لا بأس! استمر في التعلم!',en:'Keep learning! You\'re on your way!',ps:'زده کول دوام ورکړئ!'});sub=getLang({ar:`حصلت على ${score} نقطة. العب مجدداً لتتعلم أكثر!`,en:`You scored ${score} points. Play again to learn more!`,ps:`تاسو ${score} نمرې ترلاسه کړلې. د نورو زده کړو لپاره بیا لوبه وکړئ!`});}
+  document.getElementById('results-icon').textContent=icon;
+  document.getElementById('results-title').textContent=title;
+  document.getElementById('results-sub').textContent=sub;
+  const badges=[];
+  if(streak>=3)badges.push({text:getLang({ar:'سلسلة النار 🔥',en:'Fire streak 🔥',ps:'اور لړۍ 🔥'}),bg:'#FAEEDA',c:'#854F0B'});
+  if(score>50)badges.push({text:getLang({ar:'مؤرخ المثلث 📜',en:'Triangle Historian 📜',ps:'د مثلث مورخ 📜'}),bg:'#E6F1FB',c:'#0C447C'});
+  if(skipped===0)badges.push({text:getLang({ar:'لا تخطّي ✓',en:'No skips ✓',ps:'هیڅ نه پرېښودل ✓'}),bg:'#EAF3DE',c:'#3B6D11'});
+  const br=document.getElementById('badge-row');
+  br.innerHTML=badges.map(b=>`<span class="badge" style="background:${b.bg};color:${b.c}">${b.text}</span>`).join('');
+  document.getElementById('pbar').style.width='100%';
+}
+
+function restartQuiz(){startQuiz('all');}
+
+function setLang(lang){
+  document.body.className=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  ['en','ar','ps'].forEach(l=>{const b=document.getElementById('btn-'+l);if(b)b.classList.toggle('active',l===lang);});
+  localStorage.setItem('ttm-lang',lang);
+  showQuestion();
+}
+
+const saved=localStorage.getItem('ttm-lang');
+setLang(saved||'ar');
+startQuiz('all');
+</script>
+</body>
+</html>
