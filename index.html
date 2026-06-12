@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Triangle Time Machine | آلة زمن المثلث</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&family=Tajawal:wght@400;500;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --parch:#F5EFE0;--parch2:#EDE3CC;--parch3:#D9CEAD;
+  --ink:#1A1610;--ink2:#4A4232;--ink3:#8A7A5A;
+  --teal:#0A6060;--teal2:#0D8080;--teal3:#E0F4F4;
+  --amber:#B8700A;--amber2:#E8A020;--amber3:#FDF3DC;
+  --red:#8C2818;--red2:#C44030;
+  --night:#0D1628;--night2:#162040;
+  --sand:#C4A060;--sand2:#E8D090;
+  --green:#2A5A18;--green2:#4A8A2A;--green3:#D0EAC0;
+  --r:10px;--rl:16px;--rll:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Cairo',sans-serif;background:var(--parch);color:var(--ink);overflow-x:hidden;line-height:1.6}
+
+/* ─── LANG BAR ─── */
+.lang-bar{background:var(--night);padding:10px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:2px solid var(--amber)}
+.lb-brand{font-family:'Libre Baskerville',serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:0.06em}
+.lang-btns{display:flex;gap:6px}
+.lb{padding:5px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,0.2);background:transparent;color:rgba(255,255,255,0.6);font-size:12px;cursor:pointer;font-family:'Cairo','Inter',sans-serif;transition:all .2s}
+.lb:hover{background:rgba(255,255,255,.08);color:#fff}
+.lb.active{background:var(--amber2);border-color:var(--amber2);color:#fff;font-weight:600}
+
+/* ─── HERO ─── */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--night)}
+
+/* Full illustrated skyline */
+.hero-illustration{width:100%;display:block;position:absolute;bottom:0;left:0}
+
+.hero-content{position:relative;z-index:10;padding:0 32px 60px;max-width:800px}
+.hero-stamp{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--amber2);border-radius:4px;padding:4px 14px;margin-bottom:20px;transform:rotate(-1deg)}
+.hero-stamp span{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber2)}
+.hero-h1{font-family:'Libre Baskerville',serif;font-size:clamp(36px,6vw,72px);font-weight:700;color:#fff;line-height:1.05;margin-bottom:14px}
+.hero-h1 em{color:var(--amber2);font-style:normal}
+.hero-ar{font-family:'Cairo',sans-serif;font-size:clamp(20px,3.5vw,36px);color:rgba(255,255,255,.65);direction:rtl;margin-bottom:6px;font-weight:500}
+.hero-ps{font-family:'Cairo',sans-serif;font-size:clamp(14px,2vw,20px);color:rgba(255,255,255,.4);direction:rtl;margin-bottom:36px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-p{background:var(--teal2);color:#fff;border:none;padding:14px 30px;border-radius:var(--r);font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;font-family:'Cairo','Inter',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-p:hover{background:var(--teal);transform:translateY(-2px)}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:14px 30px;border-radius:var(--r);font-size:15px;cursor:pointer;text-decoration:none;font-family:'Cairo','Inter',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-o:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.hero-scroll{position:absolute;bottom:24px;right:32px;z-index:10;display:flex;flex-direction:column;align-items:center;gap:5px;color:rgba(255,255,255,.35);font-size:10px;letter-spacing:.1em;text-transform:uppercase;animation:scrollpulse 2.5s ease-in-out infinite}
+@keyframes scrollpulse{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:.7;transform:translateY(5px)}}
+
+/* ─── ILLUSTRATED SECTION HEADERS ─── */
+.sec{padding:80px 28px}
+.sec-inner{max-width:1080px;margin:0 auto}
+.sec-eye{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal2);margin-bottom:10px}
+.sec-h{font-family:'Libre Baskerville',serif;font-size:clamp(26px,4vw,44px);font-weight:700;line-height:1.15;color:var(--ink);margin-bottom:8px}
+.sec-h-ar{font-family:'Cairo',sans-serif;font-size:clamp(18px,3vw,28px);color:var(--ink2);direction:rtl;margin-bottom:32px;font-weight:500}
+.divbar{width:44px;height:3px;background:var(--amber2);border-radius:2px;margin-bottom:36px}
+
+/* ─── ERA ILLUSTRATED CARDS ─── */
+.eras-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.era-card{border-radius:var(--rl);overflow:hidden;border:2px solid var(--parch2);background:#fff;transition:transform .2s,box-shadow .2s;cursor:default}
+.era-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.1)}
+.era-card svg{display:block;width:100%}
+.era-body{padding:18px 20px}
+.era-badge{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:8px}
+.era-title{font-family:'Libre Baskerville',serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.era-title-ar{font-family:'Cairo',sans-serif;font-size:14px;color:var(--ink2);direction:rtl;margin-bottom:8px}
+.era-desc{font-size:13px;color:var(--ink2);line-height:1.65}
+.era-desc-ar{font-family:'Cairo',sans-serif;font-size:13px;color:var(--ink2);direction:rtl;line-height:1.7}
+
+/* ─── SITES CARD ROW ─── */
+.sites-bg{background:var(--night);border-top:3px solid var(--amber2)}
+.sites-bg .sec-eye{color:var(--amber2)}
+.sites-bg .sec-h{color:#fff}
+.sites-bg .sec-h-ar{color:rgba(255,255,255,.6)}
+.sites-bg .divbar{background:var(--amber2)}
+.sites-scroll{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.site-card{border-radius:var(--rl);overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);transition:background .2s,transform .15s;cursor:pointer;text-decoration:none}
+.site-card:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.site-card svg{display:block;width:100%}
+.site-body{padding:14px 16px}
+.site-city{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amber2);margin-bottom:4px}
+.site-name{font-size:14px;font-weight:500;color:#fff;margin-bottom:3px}
+.site-name-ar{font-family:'Cairo',sans-serif;font-size:13px;color:rgba(255,255,255,.55);direction:rtl;margin-bottom:6px}
+.site-era{font-size:11px;color:rgba(255,255,255,.35)}
+
+/* ─── PORTRAITS SECTION ─── */
+.portraits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px}
+.portrait-card{text-align:center}
+.portrait-card svg{display:block;margin:0 auto 12px;border-radius:50%;border:3px solid var(--parch2)}
+.portrait-name{font-family:'Libre Baskerville',serif;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.portrait-name-ar{font-family:'Cairo',sans-serif;font-size:13px;color:var(--ink2);direction:rtl;margin-bottom:4px}
+.portrait-role{font-size:11px;color:var(--ink3);line-height:1.5}
+
+/* ─── ACTIVITIES ─── */
+.acts-bg{background:var(--teal);border-top:3px solid var(--teal2)}
+.acts-bg .sec-eye{color:var(--sand2)}
+.acts-bg .sec-h{color:#fff}
+.acts-bg .sec-h-ar{color:rgba(255,255,255,.6)}
+.acts-bg .divbar{background:var(--sand2)}
+.acts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.act-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--rl);overflow:hidden;text-decoration:none;display:block;transition:background .2s,transform .15s}
+.act-card:hover{background:rgba(255,255,255,.15);transform:translateY(-3px)}
+.act-card svg{display:block;width:100%}
+.act-body{padding:16px 18px}
+.act-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sand2);margin-bottom:6px}
+.act-title{font-size:16px;font-weight:600;color:#fff;margin-bottom:4px;font-family:'Libre Baskerville',serif}
+.act-title-ar{font-family:'Cairo',sans-serif;font-size:14px;color:rgba(255,255,255,.6);direction:rtl;margin-bottom:8px}
+.act-desc{font-size:12px;color:rgba(255,255,255,.5);line-height:1.6}
+
+/* ─── COMMUNITY BANNER ─── */
+.community{background:var(--amber3);border-top:3px solid var(--amber2);border-bottom:3px solid var(--amber2)}
+.community-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1080px;margin:0 auto;padding:80px 28px}
+@media(max-width:680px){.community-inner{grid-template-columns:1fr;gap:32px}.community-inner .sec-h{font-size:24px}}
+.flag-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.flag-chip{border-radius:var(--r);background:#fff;border:1.5px solid var(--parch2);padding:10px 6px;text-align:center;font-size:24px;transition:transform .15s;cursor:default}
+.flag-chip:hover{transform:scale(1.1)}
+.flag-chip p{font-family:'Cairo',sans-serif;font-size:9px;color:var(--ink2);margin-top:4px;direction:rtl}
+
+/* ─── FOOTER ─── */
+footer{background:var(--night);padding:56px 28px 32px;border-top:3px solid var(--amber)}
+.footer-inner{max-width:1080px;margin:0 auto}
+.footer-logo{font-family:'Libre Baskerville',serif;font-size:22px;color:#fff;margin-bottom:6px}
+.footer-logo em{color:var(--amber2);font-style:normal}
+.footer-tag{font-family:'Cairo',sans-serif;font-size:14px;color:rgba(255,255,255,.4);direction:rtl;margin-bottom:36px}
+.footer-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:32px;margin-bottom:40px}
+.footer-col h4{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amber2);margin-bottom:14px}
+.footer-col a{display:block;font-family:'Cairo','Inter',sans-serif;font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;margin-bottom:8px;transition:color .15s}
+.footer-col a:hover{color:var(--amber2)}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.2);border-top:0.5px solid rgba(255,255,255,.1);padding-top:24px}
+
+/* ─── LANG SHOW/HIDE ─── */
+.en,.ar,.ps{display:none}
+body.en .en{display:block}.body.en .en-i{display:inline}
+body.ar .ar{display:block}
+body.ps .ps{display:block}
+.en-i,.ar-i,.ps-i{display:none}
+body.en .en-i{display:inline}
+body.ar .ar-i{display:inline}
+body.ps .ps-i{display:inline}
+
+@media(max-width:600px){.sec{padding:56px 16px}.hero-content{padding:0 20px 48px}.hero-h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="en">
+
+<!-- LANG BAR -->
+<nav class="lang-bar">
+  <span class="lb-brand">Triangle Time Machine</span>
+  <div class="lang-btns">
+    <button class="lb active" id="btn-en" onclick="setLang('en')">English</button>
+    <button class="lb" id="btn-ar" onclick="setLang('ar')">عربي</button>
+    <button class="lb" id="btn-ps" onclick="setLang('ps')">پښتو</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" aria-label="Hero">
+
+  <!-- Full illustrated Triangle skyline at night -->
+  <svg class="hero-illustration" viewBox="0 0 1400 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <!-- Stars -->
+    <circle cx="80" cy="30" r="1.5" fill="#fff" opacity=".7"/><circle cx="200" cy="15" r="1" fill="#fff" opacity=".5"/>
+    <circle cx="340" cy="45" r="2" fill="#fff" opacity=".8"/><circle cx="500" cy="20" r="1.5" fill="#fff" opacity=".6"/>
+    <circle cx="650" cy="10" r="1" fill="#fff" opacity=".5"/><circle cx="800" cy="35" r="2" fill="#fff" opacity=".7"/>
+    <circle cx="950" cy="18" r="1.5" fill="#fff" opacity=".6"/><circle cx="1100" cy="8" r="1" fill="#fff" opacity=".4"/>
+    <circle cx="1250" cy="28" r="2" fill="#fff" opacity=".7"/><circle cx="1380" cy="50" r="1.5" fill="#fff" opacity=".5"/>
+    <circle cx="130" cy="80" r="1" fill="#fff" opacity=".4"/><circle cx="420" cy="65" r="1.5" fill="#fff" opacity=".6"/>
+    <circle cx="720" cy="55" r="1" fill="#fff" opacity=".5"/><circle cx="1050" cy="70" r="1.5" fill="#fff" opacity=".7"/>
+    <circle cx="1320" cy="42" r="1" fill="#fff" opacity=".4"/>
+    <!-- Moon -->
+    <circle cx="1280" cy="70" r="42" fill="#F5E8B0" opacity=".25"/>
+    <circle cx="1280" cy="70" r="30" fill="#F5E8B0" opacity=".3"/>
+    <!-- Eno River reflection glow -->
+    <ellipse cx="700" cy="510" rx="600" ry="30" fill="#1a4060" opacity=".4"/>
+    <!-- Ground / hill -->
+    <path d="M0,420 Q200,380 400,390 Q600,400 700,385 Q900,360 1100,375 Q1300,390 1400,380 L1400,520 L0,520Z" fill="#0a1a10"/>
+    <path d="M0,440 Q300,410 600,420 Q900,430 1200,418 Q1350,412 1400,415 L1400,520 L0,520Z" fill="#0d2015"/>
+    <!-- Trees left -->
+    <rect x="30" y="340" width="14" height="90" fill="#1a3010"/><ellipse cx="37" cy="325" rx="38" ry="50" fill="#1a4a10"/>
+    <rect x="90" y="360" width="10" height="70" fill="#1a3010"/><ellipse cx="95" cy="348" rx="28" ry="38" fill="#254a18"/>
+    <rect x="140" y="370" width="8" height="60" fill="#1a3010"/><ellipse cx="144" cy="360" rx="22" ry="30" fill="#1a4010"/>
+    <!-- Trees right -->
+    <rect x="1280" y="345" width="14" height="88" fill="#1a3010"/><ellipse cx="1287" cy="330" rx="40" ry="52" fill="#1a4a10"/>
+    <rect x="1330" y="362" width="10" height="70" fill="#1a3010"/><ellipse cx="1335" cy="350" rx="26" ry="36" fill="#254a18"/>
+    <rect x="1360" y="372" width="8" height="60" fill="#1a3010"/><ellipse cx="1364" cy="362" rx="20" ry="28" fill="#1a4010"/>
+    <!-- RALEIGH skyline - State Capitol dome -->
+    <rect x="550" y="280" width="55" height="145" fill="#1e3a5a"/>
+    <rect x="558" y="295" width="39" height="120" fill="#243e64"/>
+    <!-- Capitol windows -->
+    <rect x="564" y="305" width="10" height="14" fill="#F5C842" opacity=".7"/>
+    <rect x="581" y="305" width="10" height="14" fill="#F5C842" opacity=".5"/>
+    <rect x="564" y="328" width="10" height="14" fill="#F5C842" opacity=".6"/>
+    <rect x="581" y="328" width="10" height="14" fill="#F5C842" opacity=".4"/>
+    <!-- Capitol dome -->
+    <path d="M555,282 Q577,240 600,282" fill="#2a4a7a"/>
+    <rect x="572" y="235" width="10" height="50" fill="#2a4a7a"/>
+    <circle cx="577" cy="230" r="6" fill="#F5C842" opacity=".9"/>
+    <!-- State Capitol columns -->
+    <rect x="558" y="390" width="4" height="35" fill="#1a2a4a"/>
+    <rect x="566" y="390" width="4" height="35" fill="#1a2a4a"/>
+    <rect x="574" y="390" width="4" height="35" fill="#1a2a4a"/>
+    <rect x="582" y="390" width="4" height="35" fill="#1a2a4a"/>
+    <rect x="554" y="388" width="50" height="5" fill="#1e3a5a"/>
+    <!-- PNC Arena -->
+    <path d="M480,380 Q490,355 560,358 Q570,380 560,395 L490,395Z" fill="#1a2e4a"/>
+    <rect x="487" y="380" width="70" height="18" fill="#162440"/>
+    <!-- RDU Control Tower -->
+    <rect x="460" y="355" width="6" height="40" fill="#2a3a50"/>
+    <rect x="455" y="352" width="16" height="6" rx="3" fill="#3a4a60"/>
+    <circle cx="463" cy="348" r="4" fill="#e85020" opacity=".8"/>
+    <!-- DURHAM buildings -->
+    <rect x="680" y="295" width="45" height="130" fill="#1e2a3a"/>
+    <rect x="688" y="305" width="14" height="18" fill="#4a9fd4" opacity=".6"/>
+    <rect x="706" y="305" width="14" height="18" fill="#4a9fd4" opacity=".4"/>
+    <rect x="688" y="332" width="14" height="18" fill="#4a9fd4" opacity=".7"/>
+    <rect x="706" y="332" width="14" height="18" fill="#4a9fd4" opacity=".3"/>
+    <rect x="688" y="360" width="14" height="18" fill="#4a9fd4" opacity=".5"/>
+    <rect x="706" y="360" width="14" height="18" fill="#4a9fd4" opacity=".6"/>
+    <!-- Durham Bulls stadium lights -->
+    <rect x="740" y="330" width="6" height="80" fill="#2a3a4a"/>
+    <rect x="735" y="328" width="16" height="5" fill="#3a4a5a"/>
+    <ellipse cx="743" cy="324" rx="10" ry="4" fill="#F5E8A0" opacity=".6"/>
+    <rect x="800" y="310" width="50" height="115" fill="#162030"/>
+    <rect x="808" y="320" width="34" height="90" fill="#1e2a3a"/>
+    <rect x="812" y="328" width="10" height="14" fill="#a0c8e8" opacity=".5"/>
+    <rect x="826" y="328" width="10" height="14" fill="#a0c8e8" opacity=".4"/>
+    <!-- DUKE Chapel tower -->
+    <rect x="860" y="220" width="40" height="200" fill="#1e2838"/>
+    <rect x="868" y="232" width="24" height="180" fill="#242f42"/>
+    <!-- Chapel windows -->
+    <path d="M872,248 Q880,235 888,248 L888,268 L872,268Z" fill="#4a80a0" opacity=".6"/>
+    <path d="M872,282 Q880,268 888,282 L888,302 L872,302Z" fill="#4a80a0" opacity=".5"/>
+    <path d="M872,318 Q880,304 888,318 L888,338 L872,338Z" fill="#4a80a0" opacity=".4"/>
+    <!-- Chapel spire -->
+    <polygon points="860,222 880,160 900,222" fill="#1a2230"/>
+    <rect x="877" y="152" width="6" height="70" fill="#2a3040"/>
+    <circle cx="880" cy="148" r="5" fill="#F5C842" opacity=".8"/>
+    <!-- CHAPEL HILL - UNC bell tower -->
+    <rect x="960" y="310" width="30" height="110" fill="#1e3028"/>
+    <rect x="966" y="318" width="18" height="96" fill="#243830"/>
+    <path d="M958,312 Q975,290 992,312" fill="#1a2820"/>
+    <rect x="972" y="284" width="6" height="30" fill="#2a3828"/>
+    <circle cx="975" cy="280" r="5" fill="#8ad0a0" opacity=".8"/>
+    <rect x="966" y="328" width="6" height="8" fill="#4a9070" opacity=".5"/>
+    <rect x="977" y="328" width="6" height="8" fill="#4a9070" opacity=".4"/>
+    <!-- Research Triangle Park buildings -->
+    <rect x="1020" y="345" width="60" height="80" fill="#162030"/>
+    <rect x="1026" y="352" width="18" height="20" fill="#3a8aaa" opacity=".5"/>
+    <rect x="1050" y="352" width="18" height="20" fill="#3a8aaa" opacity=".4"/>
+    <rect x="1026" y="380" width="18" height="20" fill="#3a8aaa" opacity=".6"/>
+    <rect x="1050" y="380" width="18" height="20" fill="#3a8aaa" opacity=".3"/>
+    <!-- RTP sign -->
+    <rect x="1028" y="342" width="52" height="6" fill="#0A6060" opacity=".9"/>
+    <!-- City name labels -->
+    <text x="577" y="410" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9" fill="rgba(255,255,255,.4)" letter-spacing="2">RALEIGH</text>
+    <text x="720" y="410" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9" fill="rgba(255,255,255,.4)" letter-spacing="2">DURHAM</text>
+    <text x="975" y="410" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9" fill="rgba(255,255,255,.4)" letter-spacing="2">CHAPEL HILL</text>
+    <!-- Eno River water -->
+    <path d="M0,480 Q350,465 700,472 Q1050,480 1400,468 L1400,520 L0,520Z" fill="#1a3a5a" opacity=".6"/>
+    <!-- City light reflections in water -->
+    <line x1="577" y1="480" x2="577" y2="510" stroke="#F5C842" stroke-width="2" opacity=".15"/>
+    <line x1="700" y1="475" x2="700" y2="508" stroke="#4a9fd4" stroke-width="2" opacity=".12"/>
+    <line x1="880" y1="478" x2="880" y2="510" stroke="#F5C842" stroke-width="1.5" opacity=".1"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-stamp"><span class="en-i">North Carolina · Est. 10,000 BCE</span><span class="ar-i" style="font-family:'Cairo',sans-serif">كارولينا الشمالية · منذ ١٠٠٠٠ ق.م</span><span class="ps-i" style="font-family:'Cairo',sans-serif">شمالي کارولاینا · ۱۰۰۰۰ ق.م</span></div>
+    <h1 class="hero-h1">
+      <span class="en-i">The Triangle<br><em>Time Machine</em></span>
+      <span class="ar-i" style="font-family:'Cairo',sans-serif;font-size:clamp(30px,5vw,62px)">آلة زمن <em>المثلث</em></span>
+      <span class="ps-i" style="font-family:'Cairo',sans-serif;font-size:clamp(24px,4vw,52px)">د مثلث <em>د وخت ماشین</em></span>
+    </h1>
+    <p class="hero-ar"><span class="ar-i">اكتشف تاريخ وطنك الجديد</span><span class="en-i">Discover the history of your new home</span><span class="ps-i">د خپل نوي کور تاریخ وپیژنئ</span></p>
+    <p class="hero-ps"><span class="en-i">10,000 years · All ages · English · عربي · پښتو</span><span class="ar-i">١٠٠٠٠ سنة من التاريخ · لجميع الأعمار</span><span class="ps-i">۱۰۰۰۰ کاله تاریخ · د ټولو عمرونو لپاره</span></p>
+    <div class="hero-ctas">
+      <a href="#eras" class="btn-p"><span class="en-i">Explore history</span><span class="ar-i">استكشف التاريخ</span><span class="ps-i">تاریخ وکشفوئ</span></a>
+      <a href="comics.html" class="btn-o"><span class="en-i">Read comics</span><span class="ar-i">اقرأ الكوميكس</span><span class="ps-i">کامیکس ولولئ</span></a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"><span class="en-i">scroll</span><span class="ar-i" style="font-family:'Cairo',sans-serif">مرر</span> ↓</div>
+</section>
+
+<!-- ═══════════ ERA ILLUSTRATED CARDS ═══════════ -->
+<section class="sec" id="eras" aria-labelledby="eras-h">
+  <div class="sec-inner">
+    <p class="sec-eye"><span class="en-i">7 eras of history</span><span class="ar-i">٧ حقب تاريخية</span><span class="ps-i">۷ تاریخي دورونه</span></p>
+    <h2 class="sec-h" id="eras-h"><span class="en-i">10,000 years in the Triangle</span><span class="ar-i" style="font-family:'Cairo',sans-serif">١٠٠٠٠ سنة في المثلث</span><span class="ps-i" style="font-family:'Cairo',sans-serif">د مثلث کې ۱۰۰۰۰ کاله</span></h2>
+    <p class="sec-h-ar"><span class="en-i">اكتشف كيف تشكّلت هذه الأرض عبر الزمن</span><span class="ar-i">اكتشف كيف تشكّلت هذه الأرض عبر الزمن</span><span class="ps-i">وګورئ چې دا ځمکه د وخت له لارې څنګه جوړه شوه</span></p>
+    <div class="divbar"></div>
+
+    <div class="eras-grid">
+
+      <!-- ERA 1: Native peoples -->
+      <div class="era-card">
+        <svg viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" aria-label="Occaneechi people on the Eno River">
+          <rect width="380" height="200" fill="#1a3a5c"/>
+          <rect y="110" width="380" height="90" fill="#1a3a18"/>
+          <rect y="130" width="380" height="70" fill="#0d2810"/>
+          <!-- Sunrise -->
+          <circle cx="190" cy="105" r="55" fill="#F5C842" opacity=".15"/>
+          <circle cx="190" cy="105" r="35" fill="#F5C842" opacity=".2"/>
+          <circle cx="190" cy="108" r="22" fill="#F5C842" opacity=".55"/>
+          <!-- Stars -->
+          <circle cx="40" cy="25" r="1.5" fill="#fff" opacity=".7"/><circle cx="90" cy="12" r="1" fill="#fff" opacity=".5"/>
+          <circle cx="280" cy="18" r="1.5" fill="#fff" opacity=".6"/><circle cx="340" cy="30" r="1" fill="#fff" opacity=".5"/>
+          <!-- Eno River -->
+          <path d="M0,158 Q95,148 190,155 Q285,162 380,152 L380,200 L0,200Z" fill="#2a5a88" opacity=".8"/>
+          <path d="M0,168 Q100,158 190,163 Q280,168 380,160" fill="none" stroke="#4a9fd4" stroke-width="1.5" opacity=".5"/>
+          <!-- Trees -->
+          <rect x="20" y="90" width="10" height="50" fill="#2a1a08"/><ellipse cx="25" cy="82" rx="26" ry="32" fill="#1a4a10"/>
+          <rect x="60" y="100" width="8" height="40" fill="#2a1a08"/><ellipse cx="64" cy="93" rx="20" ry="26" fill="#254a18"/>
+          <rect x="310" y="88" width="10" height="52" fill="#2a1a08"/><ellipse cx="315" cy="80" rx="28" ry="34" fill="#1a4a10"/>
+          <rect x="348" y="98" width="8" height="42" fill="#2a1a08"/><ellipse cx="352" cy="90" rx="22" ry="28" fill="#1e4210"/>
+          <!-- Tepee -->
+          <polygon points="155,130 175,95 195,130" fill="#8a4a20"/><polygon points="175,130 195,95 215,130" fill="#7a3a18"/>
+          <rect x="170" y="118" width="10" height="14" fill="#3a1a08"/>
+          <!-- Fire -->
+          <circle cx="240" cy="148" r="7" fill="#e8832a" opacity=".9"/>
+          <circle cx="240" cy="148" r="11" fill="#e8832a" opacity=".25"/>
+          <!-- Figures -->
+          <circle cx="115" cy="126" r="8" fill="#8a5a30"/><rect x="110" y="132" width="10" height="16" rx="3" fill="#6a3a18"/>
+          <circle cx="255" cy="132" r="7" fill="#7a4a25"/><rect x="251" y="138" width="9" height="14" rx="3" fill="#5a3015"/>
+          <!-- Canoe -->
+          <path d="M60,170 Q100,162 140,168 Q100,178 60,170Z" fill="#5a3010"/>
+        </svg>
+        <div class="era-body">
+          <span class="era-badge" style="background:#EAF3DE;color:#2A5A18">Before 1700</span>
+          <h3 class="era-title"><span class="en-i">Occaneechi & Native peoples</span><span class="ar-i">الأوكاناتشي والشعوب الأصلية</span><span class="ps-i">د اوکاناچي او اصلي خلک</span></h3>
+          <p class="era-title-ar"><span class="en-i">شعب الأوكاناتشي على ضفاف نهر إينو</span><span class="ar-i">شعب الأوكاناتشي على ضفاف نهر إينو</span><span class="ps-i">د اینو سیند د غاړو د اوکاناچي خلک</span></p>
+          <p class="era-desc"><span class="en-i">For 10,000+ years, the Occaneechi, Eno, and Catawba peoples farmed, fished, and traded along the Eno River. Their village sites are still visible in Durham today.</span><span class="ar-i" style="font-family:'Cairo',sans-serif;direction:rtl">لأكثر من ١٠٠٠٠ سنة، زرع شعب الأوكاناتشي واصطاد وتاجر على ضفاف نهر إينو. لا تزال مواقع قراهم مرئية في دورهام اليوم.</span><span class="ps-i" style="font-family:'Cairo',sans-serif;direction:rtl">د ۱۰۰۰۰ کلونو لپاره، د اوکاناچي خلکو د اینو سیند سره کرنه، ماهي نیول، او سوداګري کوله. د دوی د کلیو ځایونه اوس هم دورهام کې لیدل کیږي.</span></p>
+        </div>
+      </div>
+
+      <!-- ERA 2: Colonial -->
+      <div class="era-card">
+        <svg viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" aria-label="Colonial era tobacco farms in the Triangle">
+          <rect width="380" height="200" fill="#87CEEB"/>
+          <rect y="120" width="380" height="80" fill="#7a6040"/>
+          <rect y="138" width="380" height="62" fill="#6a5030"/>
+          <!-- Clouds -->
+          <ellipse cx="80" cy="35" rx="50" ry="20" fill="#fff" opacity=".85"/><ellipse cx="115" cy="28" rx="30" ry="15" fill="#fff" opacity=".8"/>
+          <ellipse cx="290" cy="28" rx="45" ry="18" fill="#fff" opacity=".75"/>
+          <!-- Tobacco plants -->
+          <rect x="30" y="120" width="4" height="22" fill="#2a5a10"/>
+          <ellipse cx="32" cy="116" rx="12" ry="8" fill="#3a7a18" opacity=".9"/>
+          <ellipse cx="26" cy="120" rx="10" ry="6" fill="#4a8a20" opacity=".8"/>
+          <ellipse cx="38" cy="119" rx="10" ry="6" fill="#3a7a18" opacity=".8"/>
+          <rect x="60" y="118" width="4" height="24" fill="#2a5a10"/>
+          <ellipse cx="62" cy="114" rx="12" ry="8" fill="#3a7a18" opacity=".9"/>
+          <rect x="90" y="122" width="4" height="20" fill="#2a5a10"/>
+          <ellipse cx="92" cy="118" rx="11" ry="7" fill="#4a8a20" opacity=".9"/>
+          <rect x="300" y="120" width="4" height="22" fill="#2a5a10"/>
+          <ellipse cx="302" cy="116" rx="12" ry="8" fill="#3a7a18" opacity=".9"/>
+          <rect x="330" y="118" width="4" height="24" fill="#2a5a10"/>
+          <ellipse cx="332" cy="114" rx="12" ry="8" fill="#4a8a20" opacity=".9"/>
+          <rect x="355" y="122" width="4" height="20" fill="#2a5a10"/>
+          <!-- Farmhouse -->
+          <rect x="145" y="98" width="90" height="65" fill="#d4a874" stroke="#b48850" stroke-width="1"/>
+          <polygon points="140,100 190,72 240,100" fill="#9a6840"/>
+          <!-- Chimney -->
+          <rect x="200" y="68" width="12" height="36" fill="#8a5830"/>
+          <ellipse cx="206" cy="66" rx="7" ry="4" fill="#3a2010" opacity=".6"/>
+          <!-- Farmhouse windows -->
+          <rect x="154" y="110" width="20" height="20" fill="#a0c8e8" opacity=".7"/>
+          <rect x="198" y="110" width="20" height="20" fill="#a0c8e8" opacity=".6"/>
+          <rect x="175" y="128" width="16" height="35" fill="#8a5030"/>
+          <!-- Barn -->
+          <rect x="260" y="112" width="55" height="50" fill="#c4702a" stroke="#a05020" stroke-width="1"/>
+          <polygon points="258,114 287,96 316,114" fill="#9a4a18"/>
+          <rect x="276" y="130" width="22" height="32" fill="#5a2808"/>
+          <!-- Flag -->
+          <rect x="380" y="80" width="3" height="55" fill="#8a6040" opacity=".7"/>
+          <rect x="383" y="80" width="20" height="13" fill="#c84030" opacity=".7"/>
+        </svg>
+        <div class="era-body">
+          <span class="era-badge" style="background:#FAEEDA;color:#7a4808">1700s – 1860s</span>
+          <h3 class="era-title"><span class="en-i">Colonial era & tobacco farms</span><span class="ar-i">الحقبة الاستعمارية ومزارع التبغ</span><span class="ps-i">استعماري دور او تنباکو فارمونه</span></h3>
+          <p class="era-title-ar"><span class="en-i">مزارع التبغ الشاسعة ونمو دورهام</span><span class="ar-i">مزارع التبغ الشاسعة ونمو دورهام</span><span class="ps-i">لوی تنباکو فارمونه او د دورهام وده</span></p>
+          <p class="era-desc"><span class="en-i">Tobacco built Durham — but this prosperity came at a terrible cost. Thousands of enslaved Africans worked the land against their will. This painful truth is part of the Triangle's story.</span><span class="ar-i" style="font-family:'Cairo',sans-serif;direction:rtl">بُني التبغ دورهام — لكن هذا الازدهار جاء بثمن فادح. عمل آلاف الأفارقة المستعبَدين في الأرض مكرهين. هذه الحقيقة المؤلمة جزء من قصة المثلث.</span><span class="ps-i" style="font-family:'Cairo',sans-serif;direction:rtl">تنباکو دورهام جوړه کړه — مګر دا وده د سخت قیمت سره راغله. زرو غلامو افریقایانو پرته له خپلې خوښې د ځمکو کار وکاوه. دا دردناکه حقیقت د مثلث کیسې برخه ده.</span></p>
+        </div>
+      </div>
+
+      <!-- ERA 3: Civil Rights -->
+      <div class="era-card">
+        <svg viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" aria-label="Civil Rights movement in Durham 1960">
+          <rect width="380" height="200" fill="#1a1a2a"/>
+          <rect y="155" width="380" height="45" fill="#0d0d1a"/>
+          <!-- Street lamps -->
+          <rect x="50" y="100" width="4" height="75" fill="#3a3a50"/><circle cx="52" cy="96" r="8" fill="#F5C842" opacity=".6"/>
+          <rect x="330" y="100" width="4" height="75" fill="#3a3a50"/><circle cx="332" cy="96" r="8" fill="#F5C842" opacity=".5"/>
+          <!-- Woolworth building -->
+          <rect x="80" y="70" width="130" height="110" fill="#2a2a40"/>
+          <rect x="88" y="80" width="35" height="40" fill="#F5E8A0" opacity=".7"/>
+          <rect x="130" y="80" width="35" height="40" fill="#F5E8A0" opacity=".5"/>
+          <rect x="172" y="80" width="28" height="40" fill="#F5E8A0" opacity=".6"/>
+          <rect x="80" y="68" width="130" height="14" fill="#c82828"/>
+          <text x="145" y="79" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="#fff" font-weight="700">WOOLWORTH'S</text>
+          <rect x="88" y="128" width="35" height="38" fill="#F5E8A0" opacity=".4"/>
+          <rect x="130" y="128" width="35" height="38" fill="#F5E8A0" opacity=".3"/>
+          <!-- NCCU Building -->
+          <rect x="230" y="55" width="130" height="125" fill="#1e2838"/>
+          <rect x="238" y="65" width="25" height="30" fill="#90b8d0" opacity=".5"/>
+          <rect x="270" y="65" width="25" height="30" fill="#90b8d0" opacity=".4"/>
+          <rect x="302" y="65" width="20" height="30" fill="#90b8d0" opacity=".5"/>
+          <rect x="238" y="104" width="25" height="28" fill="#90b8d0" opacity=".4"/>
+          <rect x="270" y="104" width="25" height="28" fill="#90b8d0" opacity=".5"/>
+          <rect x="302" y="104" width="20" height="28" fill="#90b8d0" opacity=".3"/>
+          <rect x="230" y="53" width="130" height="10" fill="#1a3a6a"/>
+          <text x="295" y="61" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="#fff">NCCU</text>
+          <!-- Protest figures -->
+          <circle cx="150" cy="162" r="7" fill="#5a3a20"/><rect x="146" y="168" width="8" height="18" rx="2" fill="#1a1a40"/>
+          <circle cx="170" cy="158" r="7" fill="#4a2a18"/><rect x="166" y="164" width="8" height="18" rx="2" fill="#2a1a30"/>
+          <circle cx="190" cy="163" r="7" fill="#6a4a2a"/><rect x="186" y="169" width="8" height="18" rx="2" fill="#1a1a40"/>
+          <circle cx="210" cy="160" r="7" fill="#3a2010"/><rect x="206" y="166" width="8" height="18" rx="2" fill="#2a1a30"/>
+          <!-- Signs -->
+          <rect x="148" y="145" width="2" height="20" fill="#8a6a40"/>
+          <rect x="140" y="142" width="18" height="8" fill="#fff" opacity=".8"/>
+          <text x="149" y="148" text-anchor="middle" font-family="'Inter',sans-serif" font-size="5" fill="#1a1a1a">EQUAL</text>
+          <rect x="188" y="143" width="2" height="22" fill="#8a6a40"/>
+          <rect x="180" y="140" width="22" height="8" fill="#F5C842" opacity=".8"/>
+          <text x="191" y="146" text-anchor="middle" font-family="'Inter',sans-serif" font-size="5" fill="#1a1a1a">RIGHTS</text>
+          <!-- Ground -->
+          <rect y="175" width="380" height="25" fill="#0d1a28"/>
+        </svg>
+        <div class="era-body">
+          <span class="era-badge" style="background:#FBEAF0;color:#8C2818">1950s – 1960s</span>
+          <h3 class="era-title"><span class="en-i">Civil Rights movement</span><span class="ar-i">حركة الحقوق المدنية</span><span class="ps-i">د مدني حقونو غورځنګ</span></h3>
+          <p class="era-title-ar"><span class="en-i">نضال دورهام من أجل العدالة</span><span class="ar-i">نضال دورهام من أجل العدالة</span><span class="ps-i">د دورهام د عدالت لپاره مبارزه</span></p>
+          <p class="era-desc"><span class="en-i">In 1957, Black students staged sit-ins at Durham's Royal Ice Cream — years before Greensboro. NCCU educated generations of leaders who changed America forever.</span><span class="ar-i" style="font-family:'Cairo',sans-serif;direction:rtl">في عام ١٩٥٧م، نظّم الطلاب السود احتجاجات في مطعم رويال آيس كريم في دورهام — قبل سنوات من غرينسبورو. خرّجت جامعة NCCU أجيالاً من القادة الذين غيّروا أمريكا.</span><span class="ps-i" style="font-family:'Cairo',sans-serif;direction:rtl">د ۱۹۵۷ کال کې، تورو زده‌کونکو د دورهام د رویل آیس کریم کې احتجاجونه وکړل — د ګرینزبورو نه کاله وړاندې. NCCU د مشرانو نسلونه روزلي چې امریکا یې تل لپاره بدله کړه.</span></p>
+        </div>
+      </div>
+
+      <!-- ERA 4: RTP -->
+      <div class="era-card">
+        <svg viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" aria-label="Research Triangle Park founded 1959">
+          <rect width="380" height="200" fill="#d8eaf8"/>
+          <rect y="145" width="380" height="55" fill="#8ab8a0"/>
+          <rect y="160" width="380" height="40" fill="#6a9a80"/>
+          <!-- Sky details -->
+          <ellipse cx="80" cy="40" rx="50" ry="20" fill="#fff" opacity=".8"/>
+          <ellipse cx="300" cy="25" rx="45" ry="18" fill="#fff" opacity=".7"/>
+          <!-- Three universities -->
+          <!-- UNC -->
+          <rect x="30" y="90" width="80" height="70" fill="#e8f0d8" stroke="#a0c870" stroke-width="1"/>
+          <rect x="38" y="100" width="18" height="20" fill="#70b080" opacity=".7"/>
+          <rect x="62" y="100" width="18" height="20" fill="#70b080" opacity=".6"/>
+          <rect x="86" y="100" width="16" height="20" fill="#70b080" opacity=".7"/>
+          <rect x="38" y="128" width="18" height="22" fill="#70b080" opacity=".5"/>
+          <rect x="62" y="128" width="18" height="22" fill="#70b080" opacity=".6"/>
+          <rect x="30" y="88" width="80" height="6" fill="#3a8a50"/>
+          <text x="70" y="95" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="#fff" font-weight="600">UNC</text>
+          <!-- Duke -->
+          <rect x="150" y="72" width="80" height="88" fill="#f0eaf8" stroke="#9070b0" stroke-width="1"/>
+          <rect x="158" y="84" width="20" height="22" fill="#9070b0" opacity=".6"/>
+          <rect x="184" y="84" width="20" height="22" fill="#9070b0" opacity=".5"/>
+          <rect x="158" y="114" width="20" height="22" fill="#9070b0" opacity=".6"/>
+          <rect x="184" y="114" width="20" height="22" fill="#9070b0" opacity=".4"/>
+          <rect x="150" y="70" width="80" height="7" fill="#5a3a8a"/>
+          <text x="190" y="77" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="#fff" font-weight="600">DUKE</text>
+          <!-- NC State -->
+          <rect x="270" y="90" width="80" height="70" fill="#f8ece0" stroke="#c08040" stroke-width="1"/>
+          <rect x="278" y="100" width="18" height="20" fill="#c06030" opacity=".6"/>
+          <rect x="302" y="100" width="18" height="20" fill="#c06030" opacity=".5"/>
+          <rect x="326" y="100" width="16" height="20" fill="#c06030" opacity=".6"/>
+          <rect x="278" y="128" width="18" height="22" fill="#c06030" opacity=".5"/>
+          <rect x="302" y="128" width="18" height="22" fill="#c06030" opacity=".4"/>
+          <rect x="270" y="88" width="80" height="6" fill="#8a3a10"/>
+          <text x="310" y="95" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="#fff" font-weight="600">NC STATE</text>
+          <!-- RTP center circle -->
+          <circle cx="190" cy="148" r="22" fill="#0A6060" opacity=".9"/>
+          <text x="190" y="145" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="#fff" font-weight="700">RTP</text>
+          <text x="190" y="157" text-anchor="middle" font-family="'Inter',sans-serif" font-size="6" fill="rgba(255,255,255,.7)">Est. 1959</text>
+          <!-- Connection lines -->
+          <line x1="110" y1="130" x2="168" y2="148" stroke="#0A6060" stroke-width="1.5" stroke-dasharray="4 3" opacity=".6"/>
+          <line x1="212" y1="148" x2="268" y2="130" stroke="#0A6060" stroke-width="1.5" stroke-dasharray="4 3" opacity=".6"/>
+          <line x1="190" y1="126" x2="190" y2="104" stroke="#0A6060" stroke-width="1.5" stroke-dasharray="4 3" opacity=".6"/>
+        </svg>
+        <div class="era-body">
+          <span class="era-badge" style="background:#E6F1FB;color:#0A4A80">1959</span>
+          <h3 class="era-title"><span class="en-i">Research Triangle Park</span><span class="ar-i">حديقة أبحاث المثلث</span><span class="ps-i">د ریسرچ ټرایانګل پارک</span></h3>
+          <p class="era-title-ar"><span class="en-i">ثلاث جامعات تغيّر وجه المنطقة إلى الأبد</span><span class="ar-i">ثلاث جامعات تغيّر وجه المنطقة إلى الأبد</span><span class="ps-i">درې پوهنتونونه چې سیمه یې تل لپاره بدله کړه</span></p>
+          <p class="era-desc"><span class="en-i">In 1959, UNC, Duke, and NC State created Research Triangle Park — now one of America's largest research hubs, attracting scientists and engineers from every corner of the globe.</span><span class="ar-i" style="font-family:'Cairo',sans-serif;direction:rtl">في عام ١٩٥٩م، أنشأت جامعات UNC وديوك وNC State حديقة أبحاث المثلث — وهي الآن أحد أكبر مراكز البحث في أمريكا.</span><span class="ps-i" style="font-family:'Cairo',sans-serif;direction:rtl">د ۱۹۵۹ کال کې، UNC، Duke، او NC State د ریسرچ ټرایانګل پارک جوړ کړ — اوس د امریکا د تحقیقاتو تر ټولو لویو مرکزونو نه یو.</span></p>
+        </div>
+      </div>
+
+      <!-- ERA 5: Today -->
+      <div class="era-card" style="grid-column:1/-1">
+        <svg viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg" aria-label="Today's diverse Triangle community">
+          <rect width="760" height="180" fill="#c8e8f8"/>
+          <rect y="108" width="760" height="72" fill="#6aaa70"/>
+          <rect y="125" width="760" height="55" fill="#5a9a60"/>
+          <!-- Modern downtown panorama -->
+          <rect x="40" y="55" width="50" height="70" fill="#d8e8f0" stroke="#a8c0d0" stroke-width="1"/>
+          <rect x="48" y="63" width="14" height="16" fill="#a0c8e8" opacity=".7"/>
+          <rect x="68" y="63" width="14" height="16" fill="#a0c8e8" opacity=".6"/>
+          <rect x="48" y="86" width="14" height="16" fill="#a0c8e8" opacity=".5"/>
+          <rect x="68" y="86" width="14" height="16" fill="#a0c8e8" opacity=".6"/>
+          <rect x="110" y="38" width="60" height="87" fill="#e8f0f8" stroke="#b0c8e0" stroke-width="1"/>
+          <rect x="118" y="48" width="16" height="16" fill="#90c0e0" opacity=".6"/>
+          <rect x="140" y="48" width="16" height="16" fill="#90c0e0" opacity=".5"/>
+          <rect x="118" y="72" width="16" height="16" fill="#90c0e0" opacity=".7"/>
+          <rect x="140" y="72" width="16" height="16" fill="#90c0e0" opacity=".5"/>
+          <rect x="118" y="96" width="16" height="16" fill="#90c0e0" opacity=".4"/>
+          <rect x="140" y="96" width="16" height="16" fill="#90c0e0" opacity=".6"/>
+          <rect x="185" y="70" width="45" height="55" fill="#f0f0e8" stroke="#c0c0a0" stroke-width="1"/>
+          <rect x="192" y="78" width="12" height="12" fill="#c8c880" opacity=".6"/>
+          <rect x="210" y="78" width="12" height="12" fill="#c8c880" opacity=".5"/>
+          <rect x="192" y="96" width="12" height="12" fill="#c8c880" opacity=".5"/>
+          <rect x="210" y="96" width="12" height="12" fill="#c8c880" opacity=".6"/>
+          <rect x="555" y="58" width="55" height="67" fill="#e0e8f0" stroke="#a0b0c8" stroke-width="1"/>
+          <rect x="563" y="66" width="14" height="15" fill="#a0b8d8" opacity=".6"/>
+          <rect x="583" y="66" width="14" height="15" fill="#a0b8d8" opacity=".5"/>
+          <rect x="563" y="88" width="14" height="15" fill="#a0b8d8" opacity=".6"/>
+          <rect x="583" y="88" width="14" height="15" fill="#a0b8d8" opacity=".4"/>
+          <rect x="625" y="42" width="70" height="83" fill="#e8ede0" stroke="#b0c0a8" stroke-width="1"/>
+          <rect x="633" y="52" width="18" height="18" fill="#88c898" opacity=".6"/>
+          <rect x="657" y="52" width="18" height="18" fill="#88c898" opacity=".5"/>
+          <rect x="633" y="78" width="18" height="18" fill="#88c898" opacity=".7"/>
+          <rect x="657" y="78" width="18" height="18" fill="#88c898" opacity=".4"/>
+          <rect x="633" y="104" width="18" height="12" fill="#88c898" opacity=".5"/>
+          <rect x="700" y="62" width="45" height="63" fill="#f0e8e0" stroke="#c8b0a0" stroke-width="1"/>
+          <rect x="708" y="70" width="12" height="14" fill="#d0a888" opacity=".6"/>
+          <rect x="726" y="70" width="12" height="14" fill="#d0a888" opacity=".5"/>
+          <rect x="708" y="90" width="12" height="14" fill="#d0a888" opacity=".5"/>
+          <rect x="726" y="90" width="12" height="14" fill="#d0a888" opacity=".6"/>
+          <!-- Community people - diverse group -->
+          <g transform="translate(330,92)">
+            <!-- 8 diverse figures standing together -->
+            <circle cx="-90" cy="-30" r="9" fill="#f5c09a"/><rect x="-95" y="-22" width="10" height="20" rx="3" fill="#c04a8a"/>
+            <ellipse cx="-90" cy="-38" rx="11" ry="7" fill="#a03a78"/>
+            <circle cx="-65" cy="-28" r="9" fill="#c8956e"/><rect x="-70" y="-20" width="10" height="20" rx="3" fill="#8a3a1a"/>
+            <ellipse cx="-65" cy="-36" rx="12" ry="5" fill="#7a6040"/>
+            <circle cx="-40" cy="-32" r="9" fill="#8a5a30"/><rect x="-45" y="-24" width="10" height="20" rx="3" fill="#2a5aa0"/>
+            <circle cx="-15" cy="-29" r="9" fill="#f0d090"/><rect x="-20" y="-21" width="10" height="20" rx="3" fill="#3a7a3a"/>
+            <circle cx="10" cy="-31" r="9" fill="#5a3a20"/><rect x="5" y="-23" width="10" height="20" rx="3" fill="#7a1a2a"/>
+            <circle cx="35" cy="-28" r="9" fill="#e8c0a0"/><rect x="30" y="-20" width="10" height="20" rx="3" fill="#1a4a8a"/>
+            <circle cx="60" cy="-33" r="9" fill="#a08060"/><rect x="55" y="-25" width="10" height="20" rx="3" fill="#5a2a5a"/>
+            <ellipse cx="60" cy="-40" rx="11" ry="7" fill="#4a1a4a"/>
+            <circle cx="85" cy="-30" r="9" fill="#c4a070"/><rect x="80" y="-22" width="10" height="20" rx="3" fill="#1a6a3a"/>
+            <!-- Welcome sign -->
+            <rect x="-15" y="-68" width="120" height="28" rx="6" fill="#0A6060" opacity=".9"/>
+            <text x="45" y="-51" text-anchor="middle" font-family="'Inter',sans-serif" font-size="10" fill="#fff" font-weight="600">WELCOME HOME</text>
+            <rect x="-15" y="-68" width="3" height="40" fill="#0A6060"/>
+          </g>
+          <!-- Trees -->
+          <rect x="250" y="82" width="8" height="35" fill="#4a2808"/><ellipse cx="254" cy="76" rx="20" ry="24" fill="#2a7a1a"/>
+          <rect x="490" y="78" width="8" height="38" fill="#4a2808"/><ellipse cx="494" cy="72" rx="22" ry="26" fill="#3a8a2a"/>
+        </svg>
+        <div class="era-body">
+          <span class="era-badge" style="background:#E1F5EE;color:#0A5040">Today</span>
+          <h3 class="era-title"><span class="en-i">A global community — your new home</span><span class="ar-i">مجتمع عالمي — وطنك الجديد</span><span class="ps-i">نړیوال ټولنه — ستاسو نوی کور</span></h3>
+          <p class="era-title-ar"><span class="en-i">عائلات من كل أنحاء العالم تجعل المثلث بيتها</span><span class="ar-i">عائلات من كل أنحاء العالم تجعل المثلث بيتها</span><span class="ps-i">د نړۍ د ټولو ګوټونو کورنۍ چې مثلث یې کور ګرځولی</span></p>
+          <p class="era-desc"><span class="en-i">Today the Triangle is one of America's fastest-growing regions. Families from Syria, Lebanon, Egypt, Afghanistan, Somalia, India, and dozens of other nations now call this place home. You are the newest chapter of a 10,000-year story.</span><span class="ar-i" style="font-family:'Cairo',sans-serif;direction:rtl">اليوم، يعدّ المثلث من أسرع المناطق نمواً في أمريكا. أصبح المثلث موطناً لعائلات من سوريا ولبنان ومصر وأفغانستان والصومال والهند وعشرات الدول الأخرى. أنتم أحدث فصل في قصة عمرها ١٠٠٠٠ سنة.</span><span class="ps-i" style="font-family:'Cairo',sans-serif;direction:rtl">نن ورځ مثلث د امریکا تر ټولو ګړندي وده کوونکو سیمو نه یوه ده. د سوریې، لبنان، مصر، افغانستان، صومالیا، هند، او لسګونو نورو هیوادونو کورنۍ دلته اوسیږي. تاسو د ۱۰۰۰۰ کلنې کیسې تر ټولو نوی فصل یاست.</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HISTORICAL SITES ═══════════ -->
+<section class="sec sites-bg" id="sites" aria-labelledby="sites-h">
+  <div class="sec-inner">
+    <p class="sec-eye"><span class="en-i">Real places to visit</span><span class="ar-i">أماكن حقيقية لزيارتها</span><span class="ps-i">د لیدلو لپاره ریښتیني ځایونه</span></p>
+    <h2 class="sec-h" id="sites-h"><span class="en-i">Historical sites across the Triangle</span><span class="ar-i" style="font-family:'Cairo',sans-serif">المواقع التاريخية في المثلث</span><span class="ps-i" style="font-family:'Cairo',sans-serif">د مثلث تاریخي ځایونه</span></h2>
+    <p class="sec-h-ar"><span class="en-i">أكثر من ٢٠ موقعاً تاريخياً حقيقياً يمكنك زيارتها اليوم</span><span class="ar-i">أكثر من ٢٠ موقعاً تاريخياً حقيقياً يمكنك زيارتها اليوم</span><span class="ps-i">د ۲۰ نه ډیر تاریخي ځایونه چې نن ورځ یې لیدلی شئ</span></p>
+    <div class="divbar"></div>
+    <div class="sites-scroll">
+
+      <a href="map.html" class="site-card">
+        <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg" aria-label="Eno River State Park">
+          <rect width="280" height="130" fill="#0d2010"/>
+          <rect y="70" width="280" height="60" fill="#1a3818"/>
+          <circle cx="140" cy="50" r="35" fill="#F5C842" opacity=".2"/>
+          <circle cx="140" cy="52" r="22" fill="#F5C842" opacity=".3"/>
+          <rect x="20" y="45" width="10" height="60" fill="#1e3a10"/><ellipse cx="25" cy="38" rx="28" ry="36" fill="#1a5010"/>
+          <rect x="60" y="55" width="8" height="50" fill="#1e3a10"/><ellipse cx="64" cy="48" rx="22" ry="28" fill="#254a18"/>
+          <rect x="210" y="42" width="10" height="63" fill="#1e3a10"/><ellipse cx="215" cy="35" rx="30" ry="38" fill="#1a5010"/>
+          <rect x="248" y="52" width="8" height="53" fill="#1e3a10"/><ellipse cx="252" cy="45" rx="24" ry="30" fill="#1e4810"/>
+          <path d="M0,95 Q70,85 140,90 Q210,95 280,88 L280,130 L0,130Z" fill="#1a4070" opacity=".8"/>
+          <path d="M0,102 Q70,92 140,97 Q210,102 280,95" fill="none" stroke="#4a9fd4" stroke-width="1.5" opacity=".6"/>
+        </svg>
+        <div class="site-body">
+          <p class="site-city">Durham</p>
+          <p class="site-name"><span class="en-i">Eno River State Park</span><span class="ar-i">حديقة نهر إينو</span><span class="ps-i">د اینو سیند پارک</span></p>
+          <p class="site-name-ar"><span class="en-i">موقع قرية الأوكاناتشي الأصلية</span><span class="ar-i">موقع قرية الأوكاناتشي الأصلية</span><span class="ps-i">د اوکاناچي اصلي کلي ځای</span></p>
+          <p class="site-era"><span class="en-i">Native · 10,000 BCE</span><span class="ar-i">الشعوب الأصلية · قبل ١٠٠٠٠ سنة</span><span class="ps-i">اصلي خلک</span></p>
+        </div>
+      </a>
+
+      <a href="map.html" class="site-card">
+        <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg" aria-label="NC State Capitol Building">
+          <rect width="280" height="130" fill="#87CEEB"/>
+          <rect y="88" width="280" height="42" fill="#6aaa50"/>
+          <ellipse cx="60" cy="30" rx="45" ry="18" fill="#fff" opacity=".8"/>
+          <ellipse cx="210" cy="22" rx="40" ry="16" fill="#fff" opacity=".7"/>
+          <!-- Capitol -->
+          <rect x="85" y="60" width="110" height="55" fill="#e8e0d0"/>
+          <rect x="95" y="70" width="20" height="22" fill="#a0c8e8" opacity=".7"/>
+          <rect x="130" y="70" width="20" height="22" fill="#a0c8e8" opacity=".6"/>
+          <rect x="165" y="70" width="20" height="22" fill="#a0c8e8" opacity=".7"/>
+          <path d="M82,62 Q140,30 198,62" fill="#c8c0a8"/>
+          <rect x="135" y="26" width="10" height="38" fill="#b0a888"/>
+          <circle cx="140" cy="22" r="7" fill="#F5C842" opacity=".9"/>
+          <rect x="88" y="105" width="5" height="18" fill="#a0988a"/>
+          <rect x="102" y="105" width="5" height="18" fill="#a0988a"/>
+          <rect x="173" y="105" width="5" height="18" fill="#a0988a"/>
+          <rect x="187" y="105" width="5" height="18" fill="#a0988a"/>
+          <rect x="82" y="103" width="116" height="6" fill="#c0b8a0"/>
+        </svg>
+        <div class="site-body">
+          <p class="site-city">Raleigh</p>
+          <p class="site-name"><span class="en-i">NC State Capitol</span><span class="ar-i">مبنى الكابيتول</span><span class="ps-i">د NC ایالت کاپیتول</span></p>
+          <p class="site-name-ar"><span class="en-i">مقر الحكومة منذ ١٨٤٠م</span><span class="ar-i">مقر الحكومة منذ ١٨٤٠م</span><span class="ps-i">له ۱۸۴۰ راهیسې د حکومت مقر</span></p>
+          <p class="site-era"><span class="en-i">Colonial · 1840</span><span class="ar-i">الحقبة الاستعمارية · ١٨٤٠</span><span class="ps-i">استعماري دور · ۱۸۴۰</span></p>
+        </div>
+      </a>
+
+      <a href="map.html" class="site-card">
+        <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg" aria-label="Duke Chapel Durham">
+          <rect width="280" height="130" fill="#1a2030"/>
+          <rect y="95" width="280" height="35" fill="#1a2818"/>
+          <!-- Duke Chapel at night -->
+          <rect x="100" y="15" width="80" height="100" fill="#1e2838"/>
+          <rect x="112" y="25" width="56" height="85" fill="#243040"/>
+          <!-- Gothic windows -->
+          <path d="M118,38 Q130,24 142,38 L142,58 L118,58Z" fill="#4a7090" opacity=".6"/>
+          <path d="M118,72 Q130,58 142,72 L142,92 L118,92Z" fill="#4a7090" opacity=".5"/>
+          <path d="M148,42 Q158,30 168,42 L168,60 L148,60Z" fill="#4a7090" opacity=".5"/>
+          <path d="M148,74 Q158,62 168,74 L168,92 L148,92Z" fill="#4a7090" opacity=".4"/>
+          <!-- Spire -->
+          <polygon points="98,17 140,0 182,17" fill="#1a2230"/>
+          <rect x="136" y="-2" width="8" height="22" fill="#2a3040"/>
+          <circle cx="140" cy="-6" r="5" fill="#F5C842" opacity=".9"/>
+          <!-- Stars -->
+          <circle cx="30" cy="20" r="1.5" fill="#fff" opacity=".6"/>
+          <circle cx="60" cy="10" r="1" fill="#fff" opacity=".5"/>
+          <circle cx="220" cy="15" r="1.5" fill="#fff" opacity=".7"/>
+          <circle cx="250" cy="35" r="1" fill="#fff" opacity=".5"/>
+          <!-- Trees -->
+          <rect x="38" y="55" width="8" height="60" fill="#1a3010"/><ellipse cx="42" cy="48" rx="22" ry="28" fill="#1a4810"/>
+          <rect x="234" y="50" width="8" height="65" fill="#1a3010"/><ellipse cx="238" cy="43" rx="24" ry="30" fill="#1a4810"/>
+        </svg>
+        <div class="site-body">
+          <p class="site-city">Durham</p>
+          <p class="site-name"><span class="en-i">Duke Chapel</span><span class="ar-i">كنيسة ديوك</span><span class="ps-i">د ډیوک چپل</span></p>
+          <p class="site-name-ar"><span class="en-i">تحفة معمارية قوطية ١٩٣٢م</span><span class="ar-i">تحفة معمارية قوطية ١٩٣٢م</span><span class="ps-i">ګوتیک جوړښت ۱۹۳۲</span></p>
+          <p class="site-era"><span class="en-i">University · 1932</span><span class="ar-i">جامعي · ١٩٣٢</span><span class="ps-i">پوهنتون · ۱۹۳۲</span></p>
+        </div>
+      </a>
+
+      <a href="map.html" class="site-card">
+        <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg" aria-label="Historic Stagville Plantation">
+          <rect width="280" height="130" fill="#d4c8a0"/>
+          <rect y="90" width="280" height="40" fill="#8a7040"/>
+          <ellipse cx="70" cy="30" rx="50" ry="20" fill="#fff" opacity=".7"/>
+          <ellipse cx="220" cy="25" rx="42" ry="17" fill="#fff" opacity=".6"/>
+          <!-- Main house -->
+          <rect x="90" y="55" width="100" height="55" fill="#c8a870"/>
+          <polygon points="85,57 140,30 195,57" fill="#a88040"/>
+          <rect x="108" y="70" width="18" height="22" fill="#6a8fa0" opacity=".7"/>
+          <rect x="155" y="70" width="18" height="22" fill="#6a8fa0" opacity=".6"/>
+          <rect x="130" y="78" width="18" height="32" fill="#5a3010"/>
+          <!-- Columns -->
+          <rect x="96" y="57" width="5" height="53" fill="#e0c890"/>
+          <rect x="110" y="57" width="5" height="53" fill="#e0c890"/>
+          <rect x="165" y="57" width="5" height="53" fill="#e0c890"/>
+          <rect x="179" y="57" width="5" height="53" fill="#e0c890"/>
+          <rect x="88" y="55" width="104" height="6" fill="#c8a870"/>
+          <!-- Tobacco barn -->
+          <rect x="210" y="68" width="55" height="45" fill="#8a4a20"/>
+          <polygon points="208,70 237,52 265,70" fill="#6a3010"/>
+          <rect x="228" y="84" width="18" height="29" fill="#3a1a08"/>
+          <!-- Trees -->
+          <rect x="28" y="50" width="10" height="65" fill="#3a2808"/><ellipse cx="33" cy="43" rx="26" ry="32" fill="#3a6010"/>
+          <rect x="248" y="58" width="8" height="57" fill="#3a2808"/><ellipse cx="252" cy="52" rx="22" ry="28" fill="#3a6010"/>
+        </svg>
+        <div class="site-body">
+          <p class="site-city">Durham</p>
+          <p class="site-name"><span class="en-i">Historic Stagville</span><span class="ar-i">مزرعة ستاغفيل التاريخية</span><span class="ps-i">تاریخي ستاګویل</span></p>
+          <p class="site-name-ar"><span class="en-i">إحدى أكبر مزارع العبودية في كارولينا</span><span class="ar-i">إحدى أكبر مزارع العبودية في كارولينا</span><span class="ps-i">د کارولاینا تر ټولو لویو غلامۍ فارمونو نه یوه</span></p>
+          <p class="site-era"><span class="en-i">Antebellum · 1787</span><span class="ar-i">ما قبل الحرب الأهلية · ١٧٨٧</span><span class="ps-i">د کور جګړې مخکی · ۱۷۸۷</span></p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PORTRAITS ═══════════ -->
+<section class="sec" id="portraits" aria-labelledby="portraits-h">
+  <div class="sec-inner">
+    <p class="sec-eye"><span class="en-i">Faces of the Triangle</span><span class="ar-i">وجوه المثلث</span><span class="ps-i">د مثلث مخونه</span></p>
+    <h2 class="sec-h" id="portraits-h"><span class="en-i">People who shaped this place</span><span class="ar-i" style="font-family:'Cairo',sans-serif">أشخاص شكّلوا هذا المكان</span><span class="ps-i" style="font-family:'Cairo',sans-serif">خلک چې دا ځای یې جوړ کړ</span></h2>
+    <p class="sec-h-ar"><span class="en-i">من شعب الأوكاناتشي إلى قادة حقوق الإنسان إلى العلماء العالميين</span><span class="ar-i">من شعب الأوكاناتشي إلى قادة حقوق الإنسان إلى العلماء العالميين</span><span class="ps-i">د اوکاناچي خلکو نه تر د مدني حقونو مشرانو پورې</span></p>
+    <div class="divbar"></div>
+    <div class="portraits-grid">
+
+      <!-- Portrait 1: Occaneechi elder -->
+      <div class="portrait-card">
+        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Occaneechi elder portrait">
+          <circle cx="60" cy="60" r="58" fill="#1a3a18"/>
+          <circle cx="60" cy="72" r="35" fill="#8a5a30"/>
+          <circle cx="60" cy="48" r="22" fill="#8a5a30"/>
+          <path d="M28,46 Q38,20 60,28 Q82,20 92,46" fill="#c84020"/>
+          <path d="M36,44 Q48,15 60,26 Q72,15 84,44" fill="#F5C842" opacity=".8"/>
+          <rect x="42" y="36" width="36" height="14" rx="7" fill="#6a3a18"/>
+          <ellipse cx="52" cy="50" rx="5" ry="6" fill="#5a2808"/>
+          <ellipse cx="68" cy="50" rx="5" ry="6" fill="#5a2808"/>
+          <path d="M50,60 Q60,66 70,60" fill="none" stroke="#3a1a08" stroke-width="1.5"/>
+          <rect x="38" y="84" width="44" height="30" rx="5" fill="#6a3a18"/>
+          <rect x="38" y="80" width="44" height="10" fill="#c84020" opacity=".8"/>
+          <circle cx="60" cy="60" r="58" fill="none" stroke="#2a5a18" stroke-width="4"/>
+        </svg>
+        <p class="portrait-name"><span class="en-i">Occaneechi Elder</span><span class="ar-i">زعيم الأوكاناتشي</span><span class="ps-i">د اوکاناچي مشر</span></p>
+        <p class="portrait-name-ar"><span class="ar-i" style="font-family:'Cairo',sans-serif;display:block">شعب نهر إينو</span></p>
+        <p class="portrait-role"><span class="en-i">Eno River peoples<br>Before 1700</span><span class="ar-i" style="font-family:'Cairo',sans-serif">شعب نهر إينو · قبل ١٧٠٠م</span><span class="ps-i" style="font-family:'Cairo',sans-serif">د اینو سیند خلک · ۱۷۰۰ وړاندې</span></p>
+      </div>
+
+      <!-- Portrait 2: Civil Rights leader -->
+      <div class="portrait-card">
+        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Civil Rights leader portrait">
+          <circle cx="60" cy="60" r="58" fill="#1a1a2a"/>
+          <circle cx="60" cy="72" r="35" fill="#4a2a10"/>
+          <circle cx="60" cy="48" r="22" fill="#5a3a18"/>
+          <rect x="46" y="22" width="28" height="24" rx="14" fill="#4a2a10"/>
+          <ellipse cx="52" cy="50" rx="5" ry="6" fill="#3a1a08"/>
+          <ellipse cx="68" cy="50" rx="5" ry="6" fill="#3a1a08"/>
+          <path d="M50,60 Q60,67 70,60" fill="none" stroke="#2a0a08" stroke-width="1.5"/>
+          <rect x="38" y="84" width="44" height="30" rx="5" fill="#1a1a40"/>
+          <rect x="52" y="84" width="16" height="6" fill="#fff" opacity=".5"/>
+          <circle cx="60" cy="60" r="58" fill="none" stroke="#c82828" stroke-width="4"/>
+          <rect x="5" y="55" width="20" height="10" rx="3" fill="#fff" opacity=".6"/>
+          <text x="15" y="63" text-anchor="middle" font-family="'Inter',sans-serif" font-size="5" fill="#1a1a1a">EQUAL</text>
+        </svg>
+        <p class="portrait-name"><span class="en-i">Civil Rights Leader</span><span class="ar-i">قائد حقوق الإنسان</span><span class="ps-i">د مدني حقونو مشر</span></p>
+        <p class="portrait-role"><span class="en-i">Durham sit-in protesters<br>1957 – 1960s</span><span class="ar-i" style="font-family:'Cairo',sans-serif">محتجو دورهام · ١٩٥٧-١٩٦٠</span><span class="ps-i" style="font-family:'Cairo',sans-serif">د دورهام احتجاجیان</span></p>
+      </div>
+
+      <!-- Portrait 3: Scientist at RTP -->
+      <div class="portrait-card">
+        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Research Triangle Park scientist portrait">
+          <circle cx="60" cy="60" r="58" fill="#0d2038"/>
+          <circle cx="60" cy="72" r="35" fill="#d4a870"/>
+          <circle cx="60" cy="48" r="22" fill="#e0b880"/>
+          <ellipse cx="52" cy="50" rx="5" ry="6" fill="#5a3820"/>
+          <ellipse cx="68" cy="50" rx="5" ry="6" fill="#5a3820"/>
+          <path d="M50,60 Q60,67 70,60" fill="none" stroke="#3a2010" stroke-width="1.5"/>
+          <rect x="38" y="84" width="44" height="30" rx="5" fill="#fff"/>
+          <rect x="48" y="84" width="24" height="8" fill="#3a8aaa" opacity=".8"/>
+          <!-- Lab coat collar -->
+          <path d="M48,85 L40,95 L80,95 L72,85Z" fill="#e8e8e8"/>
+          <rect x="55" y="86" width="10" height="14" fill="#3a8aaa" opacity=".6"/>
+          <!-- Glasses -->
+          <ellipse cx="52" cy="50" rx="7" ry="7" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <ellipse cx="68" cy="50" rx="7" ry="7" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <line x1="59" y1="50" x2="61" y2="50" stroke="#1a1a1a" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="58" fill="none" stroke="#3a8aaa" stroke-width="4"/>
+        </svg>
+        <p class="portrait-name"><span class="en-i">RTP Scientist</span><span class="ar-i">عالم حديقة الأبحاث</span><span class="ps-i">د RTP ساینس پوه</span></p>
+        <p class="portrait-role"><span class="en-i">International researchers<br>at Research Triangle Park</span><span class="ar-i" style="font-family:'Cairo',sans-serif">باحثون دوليون في حديقة الأبحاث</span><span class="ps-i" style="font-family:'Cairo',sans-serif">د ریسرچ ټرایانګل پارک نړیوال څیړونکي</span></p>
+      </div>
+
+      <!-- Portrait 4: New arrival family -->
+      <div class="portrait-card">
+        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="New arrival family portrait">
+          <circle cx="60" cy="60" r="58" fill="#0d2830"/>
+          <!-- Mother with hijab -->
+          <circle cx="42" cy="55" r="16" fill="#d4a870"/>
+          <ellipse cx="42" cy="48" rx="18" ry="12" fill="#2a6aa0"/>
+          <rect x="26" y="46" width="32" height="20" rx="0" fill="#2a6aa0"/>
+          <rect x="26" y="42" width="32" height="14" rx="8" fill="#3a7ab0"/>
+          <!-- Father -->
+          <circle cx="78" cy="52" r="16" fill="#c89060"/>
+          <rect x="64" y="65" width="28" height="25" rx="5" fill="#1a3a18"/>
+          <!-- Child -->
+          <circle cx="60" cy="78" r="12" fill="#e0b880"/>
+          <rect x="50" y="88" width="20" height="20" rx="5" fill="#c84a20"/>
+          <circle cx="60" cy="60" r="58" fill="none" stroke="#0D8080" stroke-width="4"/>
+          <!-- Welcome sign -->
+          <rect x="20" y="100" width="80" height="14" rx="4" fill="#0A6060" opacity=".8"/>
+          <text x="60" y="110" text-anchor="middle" font-family="'Cairo',sans-serif" font-size="7" fill="#fff">أهلاً بكم في المثلث</text>
+        </svg>
+        <p class="portrait-name"><span class="en-i">New arrivals</span><span class="ar-i">القادمون الجدد</span><span class="ps-i">نوي راتلونکي</span></p>
+        <p class="portrait-role"><span class="en-i">Families from Syria, Afghanistan,<br>Egypt, Somalia & beyond</span><span class="ar-i" style="font-family:'Cairo',sans-serif">عائلات من سوريا وأفغانستان ومصر والصومال وسواها</span><span class="ps-i" style="font-family:'Cairo',sans-serif">له سوریې، افغانستان، مصر، او صومالیا کورنۍ</span></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ACTIVITIES ═══════════ -->
+<section class="sec acts-bg" id="activities" aria-labelledby="acts-h">
+  <div class="sec-inner">
+    <p class="sec-eye"><span class="en-i">4 activities</span><span class="ar-i">٤ أنشطة</span><span class="ps-i">۴ فعالیتونه</span></p>
+    <h2 class="sec-h" id="acts-h"><span class="en-i">Learn by exploring</span><span class="ar-i" style="font-family:'Cairo',sans-serif">تعلّم بالاستكشاف</span><span class="ps-i" style="font-family:'Cairo',sans-serif">د کشف له لارې زده کړه</span></h2>
+    <p class="sec-h-ar"><span class="en-i">العب، استكشف، وتعلّم تاريخ وطنك الجديد</span><span class="ar-i">العب، استكشف، وتعلّم تاريخ وطنك الجديد</span><span class="ps-i">لوبه، کشف، او د خپل نوي کور تاریخ زده کړه</span></p>
+    <div class="divbar"></div>
+    <div class="acts-grid">
+
+      <a href="map.html" class="act-card">
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive history map">
+          <rect width="280" height="140" fill="#0d2030"/>
+          <rect y="90" width="280" height="50" fill="#0a1820"/>
+          <!-- Map grid lines -->
+          <line x1="0" y1="35" x2="280" y2="35" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+          <line x1="0" y1="70" x2="280" y2="70" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+          <line x1="70" y1="0" x2="70" y2="140" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+          <line x1="140" y1="0" x2="140" y2="140" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+          <line x1="210" y1="0" x2="210" y2="140" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+          <!-- Map pins with glow -->
+          <circle cx="80" cy="55" r="12" fill="#0D8080" opacity=".2"/>
+          <circle cx="80" cy="55" r="7" fill="#0D8080" opacity=".7"/>
+          <circle cx="80" cy="55" r="3" fill="#fff"/>
+          <circle cx="140" cy="40" r="12" fill="#B8700A" opacity=".2"/>
+          <circle cx="140" cy="40" r="7" fill="#B8700A" opacity=".7"/>
+          <circle cx="140" cy="40" r="3" fill="#fff"/>
+          <circle cx="200" cy="60" r="12" fill="#8C2818" opacity=".2"/>
+          <circle cx="200" cy="60" r="7" fill="#8C2818" opacity=".7"/>
+          <circle cx="200" cy="60" r="3" fill="#fff"/>
+          <circle cx="110" cy="85" r="10" fill="#185FA5" opacity=".2"/>
+          <circle cx="110" cy="85" r="6" fill="#185FA5" opacity=".7"/>
+          <circle cx="110" cy="85" r="2.5" fill="#fff"/>
+          <circle cx="170" cy="78" r="10" fill="#2A5A18" opacity=".2"/>
+          <circle cx="170" cy="78" r="6" fill="#2A5A18" opacity=".7"/>
+          <circle cx="170" cy="78" r="2.5" fill="#fff"/>
+          <!-- Road lines -->
+          <path d="M80,55 L140,40 L200,60 L170,78 L110,85 L80,55" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- City labels -->
+          <text x="80" y="72" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="rgba(255,255,255,.4)">DURHAM</text>
+          <text x="140" y="28" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="rgba(255,255,255,.4)">RALEIGH</text>
+          <text x="200" y="76" text-anchor="middle" font-family="'Inter',sans-serif" font-size="7" fill="rgba(255,255,255,.4)">CHAPEL HILL</text>
+          <!-- Compass -->
+          <circle cx="248" cy="108" r="18" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+          <text x="248" y="97" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="rgba(255,255,255,.5)">N</text>
+          <line x1="248" y1="99" x2="248" y2="118" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+          <line x1="238" y1="108" x2="258" y2="108" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+        </svg>
+        <div class="act-body">
+          <p class="act-label"><span class="en-i">Activity 01</span><span class="ar-i">النشاط الأول</span><span class="ps-i">لومړنی فعالیت</span></p>
+          <h3 class="act-title"><span class="en-i">History Map</span><span class="ar-i">خريطة التاريخ</span><span class="ps-i">د تاریخ نقشه</span></h3>
+          <p class="act-title-ar"><span class="en-i" style="color:rgba(255,255,255,.5);font-size:12px">20+ historical sites across the Triangle</span><span class="ar-i">٢٠+ موقع تاريخي في المثلث</span><span class="ps-i">د مثلث کې ۲۰+ تاریخي ځایونه</span></p>
+          <p class="act-desc"><span class="en-i">Explore every historical site on an interactive map. Filter by city, era, or topic.</span><span class="ar-i" style="font-family:'Cairo',sans-serif;direction:rtl">استكشف كل موقع تاريخي على خريطة تفاعلية. فلتر حسب المدينة أو الحقبة أو الموضوع.</span><span class="ps-i" style="font-family:'Cairo',sans-serif;direction:rtl">هر تاریخي ځای د تعاملي نقشې باندې وکشفوئ.</span></p>
+        </div>
+      </a>
+
+      <a href="quiz.html" class="act-card">
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-label="History quiz game">
+          <rect width="280" height="140" fill="#0d2030"/>
+          <!-- Quiz screen -->
+          <rect x="30" y="20" width="220" height="100" rx="10" fill="#162030"/>
+          <rect x="40" y="30" width="200" height="40" rx="6" fill="#0a1820"/>
+          <text x="140" y="46" text-anchor="middle" font-family="'Cairo','Inter',sans-serif" font-size="9" fill="rgba(255,255,255,.7)">?  من هم شعب الأوكاناتشي؟</text>
+          <text x="140" y="60" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="rgba(255,255,255,.4)">Who were the Occaneechi people?</text>
+          <!-- Answer options -->
+          <rect x="40" y="78" width="92" height="20" rx="5" fill="#0A6060" opacity=".8"/>
+          <text x="86" y="91" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="#fff">Native peoples ✓</text>
+          <rect x="148" y="78" width="92" height="20" rx="5" fill="rgba(255,255,255,.06)"/>
+          <text x="194" y="91" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="rgba(255,255,255,.4)">Colonists</text>
+          <rect x="40" y="104" width="92" height="20" rx="5" fill="rgba(255,255,255,.06)"/>
+          <text x="86" y="117" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="rgba(255,255,255,.4)">Settlers</text>
+          <rect x="148" y="104" width="92" height="20" rx="5" fill="rgba(255,255,255,.06)"/>
+          <text x="194" y="117" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="rgba(255,255,255,.4)">Farmers</text>
+          <!-- Score badge -->
+          <circle cx="248" cy="35" r="18" fill="#B8700A" opacity=".9"/>
+          <text x="248" y="32" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="#fff">Score</text>
+          <text x="248" y="44" text-anchor="middle" font-family="'Libre Baskerville',serif" font-size="12" fill="#fff" font-weight="700">85</text>
+        </svg>
+        <div class="act-body">
+          <p class="act-label"><span class="en-i">Activity 02</span><span class="ar-i">النشاط الثاني</span><span class="ps-i">دویم فعالیت</span></p>
+          <h3 class="act-title"><span class="en-i">Quiz Arena</span><span class="ar-i">ساحة المسابقات</span><span class="ps-i">د مسابقې ډګر</span></h3>
+          <p class="act-title-ar"><span class="en-i" style="color:rgba(255,255,255,.5);font-size:12px">Test your Triangle history knowledge</span><span class="ar-i">اختبر معرفتك بتاريخ المثلث</span><span class="ps-i">د مثلث د تاریخ خپله پوهه وازموئ</span></p>
+          <p class="act-desc"><span class="en-i">Speed rounds, leaderboards, badges for every era mastered. Available in 3 languages.</span><span class="ar-i" style="font-family:'Cairo',sans-serif;direction:rtl">جولات سريعة وشارات لكل حقبة تتقنها. متاح بـ٣ لغات.</span><span class="ps-i" style="font-family:'Cairo',sans-serif;direction:rtl">ګړندۍ پړاوونه او د هر دور لپاره نښانې. ۳ ژبو کې شتون لري.</span></p>
+        </div>
+      </a>
+
+      <a href="comics.html" class="act-card">
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-label="Animated comic strips">
+          <rect width="280" height="140" fill="#0d2030"/>
+          <!-- Comic panels -->
+          <rect x="15" y="15" width="115" height="80" rx="6" fill="#162030" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
+          <rect x="22" y="22" width="101" height="66" rx="4" fill="#1a3a18"/>
+          <!-- Panel 1 scene: river -->
+          <rect x="22" y="60" width="101" height="28" fill="#1a3a5a"/>
+          <ellipse cx="72" cy="65" rx="50" ry="12" fill="#2a5a88" opacity=".7"/>
+          <!-- Layla character in panel 1 -->
+          <circle cx="55" cy="52" r="8" fill="#f5c09a"/>
+          <rect x="51" y="59" width="8" height="12" rx="2" fill="#2a5aa0"/>
+          <ellipse cx="55" cy="48" rx="9" ry="6" fill="#c04a8a"/>
+          <!-- Speech bubble panel 1 -->
+          <rect x="65" y="28" width="52" height="20" rx="8" fill="#fff"/>
+          <path d="M72,48 L68,54 L78,48Z" fill="#fff"/>
+          <text x="91" y="41" text-anchor="middle" font-family="'Cairo',sans-serif" font-size="7" fill="#1a1a1a">يا إلهي!</text>
+          <!-- Panel 2 -->
+          <rect x="150" y="15" width="115" height="80" rx="6" fill="#162030" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
+          <rect x="157" y="22" width="101" height="66" rx="4" fill="#0d1a2a"/>
+          <!-- Stars in panel 2 -->
+          <circle cx="170" cy="30" r="1.5" fill="#fff" opacity=".7"/>
+          <circle cx="240" cy="25" r="1" fill="#fff" opacity=".5"/>
+          <circle cx="200" cy="35" r="1.5" fill="#fff" opacity=".6"/>
+          <!-- Zak in panel 2 -->
+          <circle cx="215" cy="62" r="8" fill="#c8956e"/>
+          <rect x="211" y="69" width="8" height="12" rx="2" fill="#8a3a1a"/>
+          <ellipse cx="215" cy="56" rx="10" ry="6" fill="#8a7050"/>
+          <!-- Speech bubble panel 2 -->
+          <rect x="180" y="28" width="70" height="20" rx="8" fill="#fff"/>
+          <path d="M222,48 L218,54 L228,48Z" fill="#fff"/>
+          <text x="215" y="41" text-anchor="middle" font-family="'Cairo',sans-serif" font-size="7" fill="#1a1a1a">انظر!</text>
+          <!-- Filmstrip bottom -->
+          <rect x="15" y="103" width="250" height="22" rx="4" fill="#0a1020"/>
+          <rect x="22" y="107" width="14" height="14" rx="2" fill="#1a2a3a"/>
+          <rect x="42" y="107" width="14" height="14" rx="2" fill="#1a2a3a"/>
+          <rect x="62" y="107" width="14" height="14" rx="2" fill="#1a2a3a"/>
+          <rect x="82" y="107" width="14" height="14" rx="2" fill="#0A6060" opacity=".8"/>
+          <rect x="102" y="107" width="14" height="14" rx="2" fill="#1a2a3a"/>
+          <rect x="122" y="107" width="14" height="14" rx="2" fill="#1a2a3a"/>
+        </svg>
+        <div class="act-body">
+          <p class="act-label"><span class="en-i">Activity 03</span><span class="ar-i">النشاط الثالث</span><span class="ps-i">دریم فعالیت</span></p>
+          <h3 class="act-title"><span class="en-i">Animated Comics</span><span class="ar-i">قصص مصورة متحركة</span><span class="ps-i">متحرک کامیکس</span></h3>
+          <p class="act-title-ar"><span class="en-i" style="color:rgba(255,255,255,.5);font-size:12px">Layla & Zak travel through Triangle history</span><span class="ar-i">ليلى وزاك يسافران عبر تاريخ المثلث</span><span class="ps-i">لیلا او زاک د مثلث تاریخ کې سفر کوي</span></p>
+          <p class="act-desc"><span class="en-i">Characters talk, move, and react. Speech bubbles in Arabic, Pashto, and English.</span><span class="ar-i" style="font-family:'Cairo',sans-serif;direction:rtl">شخصيات تتحدث وتتحرك وتتفاعل. فقاعات الكلام بالعربية والبشتونية والإنجليزية.</span><span class="ps-i" style="font-family:'Cairo',sans-serif;direction:rtl">کرکترونه خبرې کوي، حرکت کوي، او غبرګون ښندي.</span></p>
+        </div>
+      </a>
+
+      <a href="story.html" class="act-card">
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-label="Animated Arabic story video">
+          <rect width="280" height="140" fill="#0d1628"/>
+          <!-- Screen with night skyline -->
+          <rect x="20" y="15" width="240" height="110" rx="8" fill="#0d2038"/>
+          <!-- Night sky in screen -->
+          <circle cx="60" cy="40" r="1.5" fill="#fff" opacity=".6"/>
+          <circle cx="120" cy="30" r="1" fill="#fff" opacity=".5"/>
+          <circle cx="180" cy="38" r="1.5" fill="#fff" opacity=".7"/>
+          <circle cx="220" cy="25" r="1" fill="#fff" opacity=".5"/>
+          <!-- Moon in screen -->
+          <circle cx="230" cy="45" r="15" fill="#F5E8A0" opacity=".2"/>
+          <circle cx="230" cy="45" r="10" fill="#F5E8A0" opacity=".3"/>
+          <!-- Silhouette buildings -->
+          <rect x="30" y="75" width="25" height="50" fill="#0a1520"/>
+          <rect x="62" y="65" width="30" height="60" fill="#0d1a28"/>
+          <rect x="98" y="80" width="20" height="45" fill="#0a1520"/>
+          <path d="M95,65 Q108,48 121,65" fill="#0a1520"/>
+          <rect x="110" y="45" width="5" height="22" fill="#0d1a28"/>
+          <circle cx="112" cy="42" r="4" fill="#F5C842" opacity=".6"/>
+          <rect x="165" y="70" width="35" height="55" fill="#0a1520"/>
+          <rect x="207" y="82" width="22" height="43" fill="#0d1a28"/>
+          <!-- Arabic text overlay -->
+          <rect x="30" y="108" width="220" height="2" fill="rgba(255,255,255,.08)"/>
+          <text x="140" y="103" text-anchor="middle" font-family="'Cairo',sans-serif" font-size="10" fill="rgba(255,255,255,.5)">مثلث كارولينا الشمالية</text>
+          <!-- Play button -->
+          <circle cx="140" cy="65" r="22" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+          <polygon points="132,56 132,74 155,65" fill="#fff" opacity=".8"/>
+          <!-- Timeline dots -->
+          <rect x="28" y="120" width="224" height="4" rx="2" fill="rgba(255,255,255,.08)"/>
+          <rect x="28" y="120" width="80" height="4" rx="2" fill="#0A6060" opacity=".8"/>
+          <circle cx="108" cy="122" r="5" fill="#0D8080"/>
+        </svg>
+        <div class="act-body">
+          <p class="act-label"><span class="en-i">Activity 04</span><span class="ar-i">النشاط الرابع</span><span class="ps-i">څلورم فعالیت</span></p>
+          <h3 class="act-title"><span class="en-i">Animated Story</span><span class="ar-i">القصة المتحركة</span><span class="ps-i">متحرک کیسه</span></h3>
+          <p class="act-title-ar"><span class="en-i" style="color:rgba(255,255,255,.5);font-size:12px">Full Triangle history — plays like a video</span><span class="ar-i">تاريخ المثلث الكامل — يشتغل كفيديو</span><span class="ps-i">د مثلث بشپړ تاریخ — د ویډیو په شان چلیږي</span></p>
+          <p class="act-desc"><span class="en-i">6 illustrated chapters with narration in Arabic, Pashto, and English. Auto-plays scene by scene.</span><span class="ar-i" style="font-family:'Cairo',sans-serif;direction:rtl">٦ فصول مصورة بسرد بالعربية والبشتونية والإنجليزية. يشتغل تلقائياً مشهداً بمشهد.</span><span class="ps-i" style="font-family:'Cairo',sans-serif;direction:rtl">۶ مصور فصلونه د عربي، پښتو، او انګریزي روایت سره.</span></p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ COMMUNITY ═══════════ -->
+<div class="community">
+  <div class="community-inner">
+    <div>
+      <p class="sec-eye" style="color:var(--amber)"><span class="en-i">Our community</span><span class="ar-i">مجتمعنا</span><span class="ps-i">زموږ ټولنه</span></p>
+      <h2 class="sec-h"><span class="en-i">You are part of this history</span><span class="ar-i" style="font-family:'Cairo',sans-serif">أنتم جزء من هذا التاريخ</span><span class="ps-i" style="font-family:'Cairo',sans-serif">تاسو د دې تاریخ برخه یاست</span></h2>
+      <div class="divbar" style="background:var(--amber)"></div>
+      <p style="font-family:'Cairo',sans-serif;font-size:clamp(16px,2vw,20px);line-height:1.7;color:var(--ink);direction:rtl;margin-bottom:16px">
+        <span class="en-i" style="font-family:'Libre Baskerville',serif;direction:ltr;font-size:clamp(15px,2vw,19px)">"The Triangle has always welcomed newcomers — from Occaneechi traders 10,000 years ago to families arriving from Damascus and Kabul today."</span>
+        <span class="ar-i">"لطالما رحّب المثلث بالقادمين الجدد — من تجار الأوكاناتشي قبل ١٠٠٠٠ سنة إلى العائلات القادمة من دمشق وكابل اليوم."</span>
+        <span class="ps-i">"مثلث تل نویو راتلونکو ته ښه راغلاست ویلي — د ۱۰۰۰۰ کاله وړاندې د اوکاناچي سوداګرو نه تر نن ورځ د دمشق او کابل کورنیو پورې."</span>
+      </p>
+      <p style="font-size:12px;color:var(--ink3)"><span class="en-i">The spirit of the Triangle</span><span class="ar-i" style="font-family:'Cairo',sans-serif">روح المثلث</span><span class="ps-i" style="font-family:'Cairo',sans-serif">د مثلث روح</span></p>
+    </div>
+    <div class="flag-grid">
+      <div class="flag-chip">🇸🇾<p>سوريا</p></div>
+      <div class="flag-chip">🇦🇫<p>أفغانستان</p></div>
+      <div class="flag-chip">🇪🇬<p>مصر</p></div>
+      <div class="flag-chip">🇱🇧<p>لبنان</p></div>
+      <div class="flag-chip">🇸🇴<p>الصومال</p></div>
+      <div class="flag-chip">🇯🇴<p>الأردن</p></div>
+      <div class="flag-chip">🇵🇸<p>فلسطين</p></div>
+      <div class="flag-chip">🇾🇪<p>اليمن</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-logo">Triangle <em>Time Machine</em></p>
+    <p class="footer-tag"><span class="ar-i">اكتشف تاريخ وطنك الجديد · رالي · دورهام · تشابل هيل · كاري</span><span class="en-i">Discover the history of your new home · Raleigh · Durham · Chapel Hill · Cary</span><span class="ps-i">د خپل نوي کور تاریخ وپیژنئ · رالي · دورهام · چیپل هیل · کاري</span></p>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4><span class="en-i">History</span><span class="ar-i">التاريخ</span><span class="ps-i">تاریخ</span></h4>
+        <a href="#eras"><span class="en-i">The 7 eras</span><span class="ar-i">الحقب السبع</span><span class="ps-i">۷ دورونه</span></a>
+        <a href="#sites"><span class="en-i">Historical sites</span><span class="ar-i">المواقع التاريخية</span><span class="ps-i">تاریخي ځایونه</span></a>
+        <a href="#portraits"><span class="en-i">Faces of the Triangle</span><span class="ar-i">وجوه المثلث</span><span class="ps-i">د مثلث مخونه</span></a>
+      </div>
+      <div class="footer-col">
+        <h4><span class="en-i">Activities</span><span class="ar-i">الأنشطة</span><span class="ps-i">فعالیتونه</span></h4>
+        <a href="map.html"><span class="en-i">History map</span><span class="ar-i">خريطة التاريخ</span><span class="ps-i">د تاریخ نقشه</span></a>
+        <a href="quiz.html"><span class="en-i">Quiz arena</span><span class="ar-i">ساحة المسابقات</span><span class="ps-i">د مسابقې ډګر</span></a>
+        <a href="comics.html"><span class="en-i">Animated comics</span><span class="ar-i">قصص مصورة</span><span class="ps-i">متحرک کامیکس</span></a>
+        <a href="story.html"><span class="en-i">Animated story</span><span class="ar-i">القصة المتحركة</span><span class="ps-i">متحرکه کیسه</span></a>
+      </div>
+      <div class="footer-col">
+        <h4><span class="en-i">Languages</span><span class="ar-i">اللغات</span><span class="ps-i">ژبې</span></h4>
+        <a href="#" onclick="setLang('en')">English</a>
+        <a href="#" onclick="setLang('ar')">العربية</a>
+        <a href="#" onclick="setLang('ps')">پښتو</a>
+      </div>
+    </div>
+    <p class="footer-copy">Triangle Time Machine · Raleigh–Durham–Chapel Hill–Cary, NC · Built with ♥ for the community · GitHub Pages</p>
+  </div>
+</footer>
+
+<script>
+function setLang(lang){
+  document.body.className=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  ['en','ar','ps'].forEach(l=>{
+    const b=document.getElementById('btn-'+l);
+    if(b)b.classList.toggle('active',l===lang);
+  });
+  localStorage.setItem('ttm-lang',lang);
+}
+const saved=localStorage.getItem('ttm-lang');
+setLang(saved||'en');
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
