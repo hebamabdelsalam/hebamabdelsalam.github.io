@@ -2,947 +2,923 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>قصص مصورة | Triangle Comics</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@400;600;700;900&family=Libre+Baskerville:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@400;700;900&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--parchment:#F7F2E8;--parchment2:#EDE5D0;--ink:#111;--teal:#0D6E6E;--teal2:#094E4E;--amber:#C47D2A}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo','Inter',sans-serif;background:var(--parchment);color:var(--ink);overflow-x:hidden}
-.lang-bar{background:var(--teal2);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300}
-.lb-title{font-size:13px;color:rgba(255,255,255,.6);font-family:'Libre Baskerville',serif}
-.lang-btns{display:flex;gap:6px}
-.lb{padding:5px 13px;border-radius:99px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.7);font-size:12px;cursor:pointer;transition:all .2s;font-family:'Cairo','Inter',sans-serif}
-.lb.active{background:var(--amber);border-color:var(--amber);color:#fff;font-weight:600}
-.back-bar{padding:10px 20px;display:flex;align-items:center;border-bottom:1px solid var(--parchment2);background:#fff}
-.back-link{font-size:13px;color:var(--teal);text-decoration:none}
-.comic-hero{background:var(--teal2);padding:28px 20px 0;text-align:center}
-.comic-hero h1{font-family:'Bangers',cursive;font-size:clamp(30px,6vw,54px);color:#fff;letter-spacing:3px;text-shadow:3px 3px 0 rgba(0,0,0,.35)}
-.comic-hero .sub{font-family:'Cairo',sans-serif;font-size:15px;color:rgba(255,255,255,.7);margin-top:4px}
-.ep-tabs{display:flex;gap:6px;overflow-x:auto;padding:16px 20px 0;justify-content:center;flex-wrap:wrap}
-.ep-tab{padding:8px 18px;border-radius:99px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.6);font-size:13px;cursor:pointer;white-space:nowrap;font-family:'Cairo','Inter',sans-serif;transition:all .2s}
-.ep-tab.active{background:var(--amber);border-color:var(--amber);color:#fff;font-weight:600}
-.comic-page{max-width:880px;margin:0 auto;padding:24px 14px 60px}
-.ep-header{text-align:center;margin-bottom:18px}
-.era-badge{display:inline-block;font-size:11px;padding:4px 14px;border-radius:99px;margin-bottom:10px;font-weight:600}
-.ep-title{font-family:'Libre Baskerville',serif;font-size:clamp(18px,3vw,26px);color:var(--ink);margin-bottom:4px}
-.ep-sub{font-family:'Cairo',sans-serif;font-size:14px;color:#5a5340;margin-bottom:0}
-/* COMIC SPREAD */
-.spread{display:flex;flex-direction:column;gap:5px;background:#1a1a1a;padding:7px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
-.panel-row{display:flex;gap:5px}
-.panel{position:relative;border:3px solid #111;overflow:hidden;background:#fff;border-radius:2px;flex-shrink:0}
-.panel.full{width:100%}
-.panel.w55{flex:55}
-.panel.w45{flex:45}
-.panel.w60{flex:60}
-.panel.w40{flex:40}
-.panel svg{display:block;width:100%;height:auto}
-/* language SVG groups */
-.en-svg,.ar-svg,.ps-svg{display:none}
-body.lang-en .en-svg{display:inline}
-body.lang-ar .ar-svg{display:inline}
-body.lang-ps .ps-svg{display:inline}
-/* language inline */
+body{background:#1a1a1a;font-family:'Cairo',sans-serif}
 .en-t,.ar-t,.ps-t{display:none}
 body.lang-en .en-t{display:inline}
 body.lang-ar .ar-t{display:inline}
 body.lang-ps .ps-t{display:inline}
-/* episode sections */
+.en-svg,.ar-svg,.ps-svg{display:none}
+body.lang-en .en-svg{display:inline}
+body.lang-ar .ar-svg{display:inline}
+body.lang-ps .ps-svg{display:inline}
+.topbar{background:#0a0a0a;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #FFD030;position:sticky;top:0;z-index:200}
+.tb-title{font-family:'Bangers',cursive;font-size:20px;color:#FFD030;letter-spacing:2px}
+.lang-btns{display:flex;gap:6px}
+.lb{padding:5px 14px;border-radius:4px;border:2px solid #444;background:#1a1a1a;color:#aaa;font-size:12px;cursor:pointer;font-family:'Cairo',sans-serif;transition:all .15s}
+.lb.active{background:#FFD030;border-color:#FFD030;color:#111;font-weight:700}
+.backbar{padding:8px 18px;background:#111;border-bottom:2px solid #222}
+.backlink{font-size:13px;color:#FFD030;text-decoration:none}
+.masthead{background:#111;border-bottom:5px solid #111}
+.mast-inner{max-width:900px;margin:0 auto;padding:20px 16px 14px}
+.issue-badge{display:inline-block;background:#FFD030;color:#111;font-family:'Bangers',cursive;font-size:11px;letter-spacing:1px;padding:4px 10px 3px;border-radius:3px;margin-bottom:6px}
+.mast-title{font-family:'Bangers',cursive;font-size:clamp(28px,5vw,50px);color:#fff;letter-spacing:3px;line-height:1;display:block}
+.mast-sub{font-size:13px;color:#888;margin-top:4px;display:block}
+.ep-tabs-wrap{background:#0a0a0a;border-bottom:3px solid #222}
+.ep-tabs{max-width:900px;margin:0 auto;padding:0 16px;display:flex;gap:0}
+.ep-tab{padding:10px 18px;font-size:13px;color:#666;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;font-family:'Cairo',sans-serif;background:none;border-top:none;border-left:none;border-right:none;transition:all .15s;white-space:nowrap}
+.ep-tab.active{color:#FFD030;border-bottom-color:#FFD030;font-weight:700}
+.comic-page{max-width:900px;margin:0 auto;padding:20px 12px 60px}
+.ep-header{text-align:center;margin-bottom:16px}
+.era-tag{display:inline-block;font-size:11px;padding:3px 12px;border-radius:3px;font-weight:700;margin-bottom:8px;letter-spacing:.5px}
+.ep-title{font-family:'Bangers',cursive;font-size:clamp(20px,4vw,34px);color:#fff;letter-spacing:2px;margin-bottom:3px;display:block}
+.ep-sub{font-size:13px;color:#888;display:block}
+.spread{display:flex;flex-direction:column;gap:6px;background:#111;padding:8px;border:4px solid #111}
+.panel-row{display:flex;gap:6px}
+.panel{position:relative;overflow:hidden;flex-shrink:0;border:4px solid #111;background:#fff}
+.panel.full{width:100%}
+.panel.w38{flex:38}.panel.w62{flex:62}
+.panel.w55{flex:55}.panel.w45{flex:45}
+.panel svg{display:block;width:100%;height:auto}
 .ep-section{display:none}
 .ep-section.active{display:block}
-/* coming soon */
-.coming-soon{text-align:center;padding:60px 24px;background:#fff;border-radius:12px;border:2px solid var(--parchment2);margin-top:8px}
-.coming-soon h2{font-family:'Libre Baskerville',serif;font-size:24px;margin-bottom:10px}
-.coming-soon p{font-family:'Cairo',sans-serif;font-size:14px;color:#5a5340}
-@media(max-width:520px){.spread{padding:4px;gap:4px}.panel-row{gap:4px}.panel{border-width:2px}}
+.coming{text-align:center;padding:60px 24px;background:#111;color:#888;border-radius:8px}
+.coming h2{font-family:'Bangers',cursive;font-size:28px;color:#FFD030;margin-bottom:10px;letter-spacing:2px}
+@media(max-width:520px){.spread{padding:4px;gap:4px}.panel{border-width:2px}}
 </style>
 </head>
 <body class="lang-ar">
 
-<nav class="lang-bar">
-  <span class="lb-title">Triangle Time Machine</span>
+<nav class="topbar">
+  <span class="tb-title">▲ TRIANGLE TIME MACHINE</span>
   <div class="lang-btns">
-    <button class="lb" onclick="setLang('en')" id="btn-en">English</button>
-    <button class="lb active" onclick="setLang('ar')" id="btn-ar">عربي</button>
-    <button class="lb" onclick="setLang('ps')" id="btn-ps">پښتو</button>
+    <button class="lb" onclick="setLang('en')" id="btn-en">EN</button>
+    <button class="lb active" onclick="setLang('ar')" id="btn-ar">عر</button>
+    <button class="lb" onclick="setLang('ps')" id="btn-ps">پښ</button>
   </div>
 </nav>
-<div class="back-bar">
-  <a href="index.html" class="back-link">← <span class="ar-t">الرئيسية</span><span class="en-t">Home</span><span class="ps-t">کور</span></a>
+<div class="backbar"><a href="index.html" class="backlink">← <span class="ar-t">الرئيسية</span><span class="en-t">Home</span><span class="ps-t">کور</span></a></div>
+
+<div class="masthead">
+  <div class="mast-inner">
+    <span class="issue-badge"><span class="ar-t">الحلقة #١</span><span class="en-t">ISSUE #1</span><span class="ps-t">ګڼه #۱</span></span>
+    <span class="mast-title"><span class="ar-t">شعب نهر إينو</span><span class="en-t">PEOPLE OF THE ENO</span><span class="ps-t">د اینو سیند خلک</span></span>
+    <span class="mast-sub"><span class="ar-t">ليلى وزاك يكتشفان الماضي — القرن السابع عشر</span><span class="en-t">Layla &amp; Zak discover the past — 1600s</span><span class="ps-t">لیلا او زاک تیر وخت کشفوي — ۱۶۰۰</span></span>
+  </div>
 </div>
-<div class="comic-hero">
-  <h1><span class="ar-t">قصص مصورة</span><span class="en-t">Triangle Comics</span><span class="ps-t">کامیکس</span></h1>
-  <p class="sub"><span class="ar-t">ليلى وزاك يسافران عبر التاريخ</span><span class="en-t">Layla &amp; Zak travel through history</span><span class="ps-t">لیلا او زاک د تاریخ له لارې سفر کوي</span></p>
+<div class="ep-tabs-wrap">
   <div class="ep-tabs">
-    <button class="ep-tab active" onclick="showEp(1,this)"><span class="ar-t">ح١ · نهر إينو</span><span class="en-t">Ep 1 · Eno River</span><span class="ps-t">برخه ۱</span></button>
-    <button class="ep-tab" onclick="showEp(2,this)"><span class="ar-t">ح٢ · الحقوق المدنية</span><span class="en-t">Ep 2 · Civil Rights</span><span class="ps-t">برخه ۲</span></button>
-    <button class="ep-tab" onclick="showEp(3,this)"><span class="ar-t">ح٣ · وطننا الجديد</span><span class="en-t">Ep 3 · New Home</span><span class="ps-t">برخه ۳</span></button>
+    <button class="ep-tab active" onclick="showEp(1,this)"><span class="ar-t">ح١ · نهر إينو</span><span class="en-t">Ep 1 · Eno River</span><span class="ps-t">ب۱ · اینو</span></button>
+    <button class="ep-tab" onclick="showEp(2,this)"><span class="ar-t">ح٢ · الحقوق المدنية</span><span class="en-t">Ep 2 · Civil Rights</span><span class="ps-t">ب۲</span></button>
+    <button class="ep-tab" onclick="showEp(3,this)"><span class="ar-t">ح٣ · قريباً</span><span class="en-t">Ep 3 · Soon</span><span class="ps-t">ب۳</span></button>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════
-     EPISODE 1
-════════════════════════════════════════════════════════ -->
 <div id="ep1" class="ep-section active">
 <div class="comic-page">
   <div class="ep-header">
-    <span class="era-badge" style="background:#EAF3DE;color:#3B6D11">
-      <span class="ar-t">الشعوب الأصلية · القرن السابع عشر</span>
-      <span class="en-t">Native peoples · 1600s</span>
-      <span class="ps-t">اصلي خلک · ۱۶۰۰ لسیزه</span>
-    </span>
-    <h2 class="ep-title">
-      <span class="ar-t">شعب نهر إينو</span>
-      <span class="en-t">The People of the Eno River</span>
-      <span class="ps-t">د اینو سیند خلک</span>
-    </h2>
-    <p class="ep-sub">
-      <span class="ar-t">ليلى وزاك يكتشفان الحياة على ضفاف نهر إينو — ١٦٠٠</span>
-      <span class="en-t">Layla and Zak discover life on the banks of the Eno River — 1600s</span>
-      <span class="ps-t">لیلا او زاک د اینو سیند غاړو ژوند کشفوي — ۱۶۰۰</span>
-    </p>
+    <span class="era-tag" style="background:#1a4010;color:#7adc40"><span class="ar-t">الشعوب الأصلية · ١٦٠٠م</span><span class="en-t">Native peoples · 1600 CE</span><span class="ps-t">اصلي خلک · ۱۶۰۰</span></span>
+    <span class="ep-title"><span class="ar-t">الخريطة السحرية!</span><span class="en-t">THE MAGIC MAP!</span><span class="ps-t">جادویي نقشه!</span></span>
+    <span class="ep-sub"><span class="ar-t">الحلقة الأولى — ليلى وزاك يكتشفان الحياة على ضفاف نهر إينو</span><span class="en-t">Episode One — Layla &amp; Zak discover life on the banks of the Eno River</span><span class="ps-t">لومړۍ برخه — لیلا او زاک د اینو سیند غاړو ژوند کشفوي</span></span>
   </div>
 
   <div class="spread">
 
-    <!-- ── ROW 1: Panel 1 full width ── -->
-    <div class="panel-row">
-    <div class="panel full">
-    <!-- PANEL 1: House in Cary — discovery of the map -->
-    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
-      <!-- Wall -->
-      <rect width="760" height="320" fill="#f2ebd8"/>
-      <!-- Baseboard -->
-      <rect x="0" y="238" width="760" height="6" fill="#d8b880"/>
-      <!-- Floor -->
-      <rect x="0" y="244" width="760" height="76" fill="#c09050"/>
-      <line x1="0" y1="262" x2="760" y2="262" stroke="#a07838" stroke-width="1" opacity=".35"/>
-      <line x1="0" y1="280" x2="760" y2="280" stroke="#a07838" stroke-width="1" opacity=".35"/>
-      <line x1="0" y1="298" x2="760" y2="298" stroke="#a07838" stroke-width="1" opacity=".35"/>
-      <!-- Bookshelf left -->
-      <rect x="18" y="55" width="62" height="188" fill="#c48040" stroke="#8a4020" stroke-width="2"/>
-      <rect x="16" y="53" width="66" height="9" fill="#a06030" stroke="#8a4020" stroke-width="2"/>
-      <rect x="18" y="108" width="62" height="5" fill="#8a4020"/>
-      <rect x="18" y="160" width="62" height="5" fill="#8a4020"/>
-      <rect x="22" y="60" width="11" height="48" fill="#3a6ac8"/>
-      <rect x="34" y="62" width="10" height="46" fill="#c83a20"/>
-      <rect x="45" y="58" width="12" height="50" fill="#2a8a3a"/>
-      <rect x="58" y="64" width="9" height="44" fill="#c8a020"/>
-      <rect x="22" y="114" width="13" height="46" fill="#8a3a8a"/>
-      <rect x="36" y="116" width="10" height="44" fill="#c84060"/>
-      <rect x="47" y="112" width="14" height="48" fill="#6aaa20"/>
-      <!-- Window right -->
-      <rect x="570" y="28" width="165" height="145" rx="3" fill="#b8dff0"/>
-      <rect x="568" y="26" width="169" height="149" rx="4" fill="none" stroke="#c8a870" stroke-width="6"/>
-      <line x1="652" y1="28" x2="652" y2="173" stroke="#c8a870" stroke-width="4"/>
-      <line x1="570" y1="100" x2="733" y2="100" stroke="#c8a870" stroke-width="4"/>
-      <rect x="610" y="75" width="7" height="98" fill="#5a3010" opacity=".6"/>
-      <ellipse cx="614" cy="68" rx="24" ry="30" fill="#3a8a2a" opacity=".6"/>
-      <!-- curtains -->
-      <path d="M566,26 Q548,70 550,177" fill="#e090b8" stroke="#c07090" stroke-width="2" opacity=".7"/>
-      <path d="M737,26 Q754,70 752,177" fill="#e090b8" stroke="#c07090" stroke-width="2" opacity=".7"/>
-      <!-- Moving boxes -->
-      <rect x="88" y="188" width="92" height="56" rx="2" fill="#e8c878" stroke="#a08040" stroke-width="2"/>
-      <line x1="88" y1="216" x2="180" y2="216" stroke="#a08040" stroke-width="1.5" opacity=".45"/>
-      <text x="134" y="208" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#a08040" opacity=".7">CARY, NC</text>
-      <rect x="100" y="157" width="72" height="34" rx="2" fill="#f0d090" stroke="#a08040" stroke-width="1.5"/>
-      <line x1="136" y1="157" x2="136" y2="191" stroke="#a08040" stroke-width="1" opacity=".35"/>
-      <rect x="638" y="216" width="66" height="44" rx="2" fill="#e8c878" stroke="#a08040" stroke-width="1.5"/>
-      <!-- ── LAYLA (center-left) standing, holding map ── -->
-      <!-- legs -->
-      <rect x="248" y="214" width="12" height="30" rx="5" fill="#1a3a7a" stroke="#111" stroke-width="1.5"/>
-      <rect x="263" y="214" width="12" height="30" rx="5" fill="#1a3a7a" stroke="#111" stroke-width="1.5"/>
-      <!-- shoes -->
-      <ellipse cx="254" cy="246" rx="11" ry="5" fill="#2a1808" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="269" cy="246" rx="11" ry="5" fill="#2a1808" stroke="#111" stroke-width="1.5"/>
-      <!-- body -->
-      <rect x="245" y="177" width="33" height="39" rx="5" fill="#3a6ec8" stroke="#111" stroke-width="2"/>
-      <!-- left arm (holding map) -->
-      <line x1="245" y1="188" x2="224" y2="206" stroke="#3a6ec8" stroke-width="11" stroke-linecap="round"/>
-      <!-- right arm (pointing excitedly) -->
-      <line x1="278" y1="188" x2="298" y2="202" stroke="#3a6ec8" stroke-width="11" stroke-linecap="round"/>
-      <ellipse cx="302" cy="205" rx="7" ry="6" fill="#f0b080" stroke="#111" stroke-width="1.5"/>
-      <!-- neck -->
-      <rect x="254" y="169" width="14" height="10" fill="#f0b080" stroke="#111" stroke-width="1"/>
-      <!-- head -->
-      <ellipse cx="261" cy="153" rx="20" ry="21" fill="#f0b080" stroke="#111" stroke-width="2.5"/>
-      <!-- hijab -->
-      <path d="M239,145 Q237,165 241,183 Q261,190 281,183 Q285,165 283,145 Q273,132 261,130 Q249,132 239,145Z" fill="#c850a0" stroke="#111" stroke-width="2.5"/>
-      <ellipse cx="261" cy="141" rx="23" ry="12" fill="#c850a0" stroke="#111" stroke-width="2"/>
-      <!-- eyes -->
-      <ellipse cx="255" cy="153" rx="5" ry="5.5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="267" cy="153" rx="5" ry="5.5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <circle cx="255" cy="154" r="3" fill="#2a1808"/>
-      <circle cx="267" cy="154" r="3" fill="#2a1808"/>
-      <circle cx="256" cy="152" r="1" fill="white"/>
-      <circle cx="268" cy="152" r="1" fill="white"/>
-      <!-- eyebrows raised -->
-      <path d="M250,147 Q255,144 260,147" fill="none" stroke="#2a1808" stroke-width="1.8"/>
-      <path d="M262,147 Q267,144 272,147" fill="none" stroke="#2a1808" stroke-width="1.8"/>
-      <!-- nose -->
-      <path d="M259,161 Q261,164 263,161" fill="none" stroke="#c8806a" stroke-width="1.2"/>
-      <!-- big smile -->
-      <path d="M254,168 Q261,174 268,168" fill="none" stroke="#111" stroke-width="2.2"/>
-      <!-- MAP glowing in left hand -->
-      <ellipse cx="228" cy="222" rx="36" ry="26" fill="#F5C842" opacity=".22"/>
-      <rect x="200" y="208" width="58" height="44" rx="5" fill="#F5C842" stroke="#8a5020" stroke-width="2.5"/>
-      <rect x="203" y="211" width="52" height="38" rx="3" fill="#fef0a0"/>
-      <path d="M212,220 Q229,216 246,220 Q250,229 246,236 Q229,240 212,236 Q208,229 212,220" fill="none" stroke="#8a6020" stroke-width="1.3" opacity=".7"/>
-      <circle cx="229" cy="228" r="4" fill="#c84020" opacity=".9"/>
-      <circle cx="202" cy="211" r="2.5" fill="#F5C842" opacity=".9"/>
-      <circle cx="256" cy="213" r="2" fill="#F5C842" opacity=".8"/>
-      <circle cx="258" cy="249" r="2.5" fill="#F5C842" opacity=".7"/>
-      <circle cx="200" cy="250" r="2" fill="#F5C842" opacity=".9"/>
-      <!-- ── ZAK (center-right) amazed ── -->
-      <!-- legs -->
-      <rect x="438" y="214" width="12" height="30" rx="5" fill="#5a3a18" stroke="#111" stroke-width="1.5"/>
-      <rect x="453" y="214" width="12" height="30" rx="5" fill="#5a3a18" stroke="#111" stroke-width="1.5"/>
-      <!-- shoes -->
-      <ellipse cx="444" cy="246" rx="11" ry="5" fill="#3a2010" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="459" cy="246" rx="11" ry="5" fill="#3a2010" stroke="#111" stroke-width="1.5"/>
-      <!-- body -->
-      <rect x="435" y="177" width="33" height="39" rx="5" fill="#8a4020" stroke="#111" stroke-width="2"/>
-      <!-- arms (raised, amazed) -->
-      <line x1="435" y1="188" x2="412" y2="170" stroke="#8a4020" stroke-width="11" stroke-linecap="round"/>
-      <ellipse cx="408" cy="167" rx="7" ry="6" fill="#d08060" stroke="#111" stroke-width="1.5"/>
-      <line x1="468" y1="188" x2="490" y2="170" stroke="#8a4020" stroke-width="11" stroke-linecap="round"/>
-      <ellipse cx="494" cy="167" rx="7" ry="6" fill="#d08060" stroke="#111" stroke-width="1.5"/>
-      <!-- neck -->
-      <rect x="444" y="169" width="14" height="10" fill="#d08060" stroke="#111" stroke-width="1"/>
-      <!-- head -->
-      <ellipse cx="451" cy="153" rx="20" ry="21" fill="#d08060" stroke="#111" stroke-width="2.5"/>
-      <!-- pakol hat -->
-      <ellipse cx="451" cy="135" rx="25" ry="10" fill="#9a8060" stroke="#111" stroke-width="2"/>
-      <rect x="428" y="130" width="46" height="11" rx="5" fill="#8a7050" stroke="#111" stroke-width="2"/>
-      <!-- eyes wide amazed -->
-      <ellipse cx="445" cy="153" rx="5.5" ry="6" fill="white" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="457" cy="153" rx="5.5" ry="6" fill="white" stroke="#111" stroke-width="1.5"/>
-      <circle cx="445" cy="154" r="3.2" fill="#2a1808"/>
-      <circle cx="457" cy="154" r="3.2" fill="#2a1808"/>
-      <circle cx="446" cy="152" r="1.2" fill="white"/>
-      <circle cx="458" cy="152" r="1.2" fill="white"/>
-      <!-- eyebrows very high -->
-      <path d="M439,145 Q445,141 450,145" fill="none" stroke="#2a1808" stroke-width="2.2"/>
-      <path d="M452,145 Q457,141 463,145" fill="none" stroke="#2a1808" stroke-width="2.2"/>
-      <!-- nose -->
-      <path d="M449,162 Q451,165 453,162" fill="none" stroke="#b06040" stroke-width="1.2"/>
-      <!-- open mouth (O shape) -->
-      <ellipse cx="451" cy="170" rx="5" ry="4.5" fill="#c06060" stroke="#111" stroke-width="1.8"/>
-      <!-- ── SPEECH BUBBLE 1: Layla ── -->
-      <g transform="translate(88,14)">
-        <rect x="0" y="0" width="205" height="72" rx="13" fill="white" stroke="#111" stroke-width="2.5"/>
-        <polygon points="155,72 140,88 178,72" fill="#111"/>
-        <polygon points="157,70 142,85 176,70" fill="white"/>
-        <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="13" fill="#111" font-weight="700">
-          <tspan x="193" y="26" text-anchor="end" direction="rtl">يا زاك! انظر إلى هذه</tspan>
-          <tspan x="193" y="46" text-anchor="end" direction="rtl">الخريطة القديمة!</tspan>
-          <tspan x="193" y="64" text-anchor="end" direction="rtl">إنها تضيء! ✨</tspan>
-        </text></g>
-        <g class="en-svg"><text font-family="Cairo,sans-serif" font-size="13" fill="#111" font-weight="600">
-          <tspan x="12" y="26">Zak! Look at this old</tspan>
-          <tspan x="12" y="46">map — it's GLOWING!</tspan>
-          <tspan x="12" y="64">✨</tspan>
-        </text></g>
-        <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="13" fill="#111" font-weight="700">
-          <tspan x="193" y="30" text-anchor="end" direction="rtl">زاکه! دا نقشه وګوره!</tspan>
-          <tspan x="193" y="52" text-anchor="end" direction="rtl">رڼا کوي! ✨</tspan>
-        </text></g>
-      </g>
-      <!-- ── SPEECH BUBBLE 2: Zak ── -->
-      <g transform="translate(440,10)">
-        <rect x="0" y="0" width="200" height="56" rx="13" fill="white" stroke="#111" stroke-width="2.5"/>
-        <polygon points="38,56 22,72 60,56" fill="#111"/>
-        <polygon points="40,54 25,69 58,54" fill="white"/>
-        <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="13" fill="#111" font-weight="700">
-          <tspan x="188" y="26" text-anchor="end" direction="rtl">ماذا؟! كيف تضيء؟!</tspan>
-          <tspan x="188" y="46" text-anchor="end" direction="rtl">هذا مستحيل!</tspan>
-        </text></g>
-        <g class="en-svg"><text font-family="Cairo,sans-serif" font-size="13" fill="#111" font-weight="600">
-          <tspan x="12" y="26">WHAT?! How is it</tspan>
-          <tspan x="12" y="46">glowing?!</tspan>
-        </text></g>
-        <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="13" fill="#111" font-weight="700">
-          <tspan x="188" y="30" text-anchor="end" direction="rtl">څه؟! دا رڼا کوي؟!</tspan>
-          <tspan x="188" y="52" text-anchor="end" direction="rtl">دا ناشونې ده!</tspan>
-        </text></g>
-      </g>
-      <!-- caption bar -->
-      <rect x="0" y="298" width="760" height="22" fill="#111"/>
-      <g class="ar-svg"><text x="748" y="314" text-anchor="end" font-family="Cairo,sans-serif" font-size="11.5" fill="#ddd">كاري، كارولينا الشمالية — اليوم</text></g>
-      <g class="en-svg"><text x="12" y="314" font-family="Cairo,sans-serif" font-size="11.5" fill="#ddd">Cary, North Carolina — Today</text></g>
-      <g class="ps-svg"><text x="748" y="314" text-anchor="end" font-family="Cairo,sans-serif" font-size="11.5" fill="#ddd">کاري، شمالي کارولاینا — نن</text></g>
-    </svg>
-    </div>
-    </div>
+  <!-- PANEL 1: FULL — Close-up faces, Layla + Zak + glowing map -->
+  <div class="panel-row">
+  <div class="panel full">
+  <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="lg" cx="30%" cy="50%"><stop offset="0%" stop-color="#FEF4E0"/><stop offset="100%" stop-color="#E8D0A0"/></radialGradient>
+      <radialGradient id="rg" cx="70%" cy="50%"><stop offset="0%" stop-color="#E8F4FF"/><stop offset="100%" stop-color="#C8D8F0"/></radialGradient>
+      <radialGradient id="mg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFEE80"/><stop offset="100%" stop-color="#FFB800" stop-opacity="0"/></radialGradient>
+      <filter id="glo"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect x="0" y="0" width="400" height="460" fill="url(#lg)"/>
+    <rect x="400" y="0" width="400" height="460" fill="url(#rg)"/>
+    <rect x="393" y="0" width="14" height="460" fill="#111"/>
+    <!-- Floor -->
+    <rect x="0" y="310" width="800" height="150" fill="#B07030"/>
+    <rect x="0" y="306" width="800" height="6" fill="#906020"/>
+    <line x1="0" y1="334" x2="793" y2="334" stroke="#806010" stroke-width="1.5" opacity=".5"/>
+    <line x1="0" y1="362" x2="793" y2="362" stroke="#806010" stroke-width="1.5" opacity=".5"/>
+    <line x1="0" y1="390" x2="793" y2="390" stroke="#806010" stroke-width="1.5" opacity=".5"/>
+    <line x1="0" y1="418" x2="793" y2="418" stroke="#806010" stroke-width="1.5" opacity=".5"/>
+    <!-- Left bookshelf -->
+    <rect x="10" y="36" width="68" height="200" fill="#C87030" stroke="#111" stroke-width="2.5"/>
+    <rect x="8" y="32" width="72" height="13" fill="#A05020" stroke="#111" stroke-width="2"/>
+    <rect x="13" y="40" width="14" height="62" fill="#2040C0" stroke="#111" stroke-width="1.5"/>
+    <rect x="28" y="44" width="12" height="58" fill="#C02020" stroke="#111" stroke-width="1.5"/>
+    <rect x="41" y="38" width="15" height="64" fill="#208020" stroke="#111" stroke-width="1.5"/>
+    <rect x="57" y="42" width="12" height="60" fill="#C08010" stroke="#111" stroke-width="1.5"/>
+    <rect x="10" y="108" width="68" height="5" fill="#5A2808"/>
+    <rect x="13" y="114" width="13" height="56" fill="#902090" stroke="#111" stroke-width="1.5"/>
+    <rect x="27" y="118" width="12" height="52" fill="#C03060" stroke="#111" stroke-width="1.5"/>
+    <rect x="40" y="112" width="16" height="58" fill="#108010" stroke="#111" stroke-width="1.5"/>
+    <rect x="57" y="116" width="11" height="54" fill="#1060C0" stroke="#111" stroke-width="1.5"/>
+    <!-- Right window -->
+    <rect x="614" y="28" width="138" height="118" rx="4" fill="#A8D8F0"/>
+    <rect x="611" y="25" width="144" height="124" rx="5" fill="none" stroke="#C8A050" stroke-width="7"/>
+    <line x1="683" y1="27" x2="683" y2="148" stroke="#C8A050" stroke-width="4"/>
+    <line x1="613" y1="87" x2="753" y2="87" stroke="#C8A050" stroke-width="4"/>
+    <path d="M608,150 Q592,215 594,316" fill="#E880B8" stroke="#B06090" stroke-width="2.5"/>
+    <path d="M756,150 Q772,215 770,316" fill="#E880B8" stroke="#B06090" stroke-width="2.5"/>
+    <!-- Moving box -->
+    <rect x="88" y="246" width="108" height="62" rx="3" fill="#E8C870" stroke="#111" stroke-width="2.5"/>
+    <line x1="88" y1="277" x2="196" y2="277" stroke="#A08030" stroke-width="1.5" opacity=".5"/>
+    <text x="142" y="268" text-anchor="middle" font-family="Impact,sans-serif" font-size="11" fill="#A08030">CARY, NC</text>
 
-    <!-- ── ROW 2: Panel 2 (40%) + Panel 3 (60%) ── -->
-    <div class="panel-row">
+    <!-- ═══ LAYLA (large, center-left) ═══ -->
+    <!-- Legs -->
+    <rect x="172" y="336" width="22" height="124" rx="10" fill="#1A3888" stroke="#111" stroke-width="2.5"/>
+    <rect x="202" y="336" width="22" height="124" rx="10" fill="#1A3888" stroke="#111" stroke-width="2.5"/>
+    <ellipse cx="183" cy="462" rx="22" ry="9" fill="#201008" stroke="#111" stroke-width="2"/>
+    <ellipse cx="213" cy="462" rx="22" ry="9" fill="#201008" stroke="#111" stroke-width="2"/>
+    <!-- Body -->
+    <path d="M155,226 Q153,278 158,338 L238,338 Q244,278 246,226 Q235,210 198,206 Q162,210 155,226Z" fill="#2B5EC8" stroke="#111" stroke-width="3"/>
+    <!-- Left arm forward holding map -->
+    <path d="M155,238 Q130,255 118,290 Q116,304 130,302 Q142,274 162,256Z" fill="#2B5EC8" stroke="#111" stroke-width="2.5"/>
+    <ellipse cx="126" cy="304" rx="13" ry="11" fill="#F4AE78" stroke="#111" stroke-width="2.5"/>
+    <!-- Right arm -->
+    <path d="M246,238 Q270,255 280,290 Q282,304 268,302 Q256,274 238,256Z" fill="#2B5EC8" stroke="#111" stroke-width="2.5"/>
+    <ellipse cx="272" cy="304" rx="13" ry="11" fill="#F4AE78" stroke="#111" stroke-width="2.5"/>
+    <!-- Neck -->
+    <path d="M188,206 Q188,188 198,184 Q208,180 212,188 Q216,198 214,206Z" fill="#F4AE78" stroke="#111" stroke-width="2.5"/>
+    <!-- HEAD -->
+    <ellipse cx="200" cy="136" rx="88" ry="96" fill="#F4AE78" stroke="#111" stroke-width="4"/>
+    <!-- HIJAB -->
+    <path d="M109,120 Q106,162 114,208 Q150,238 200,244 Q250,238 286,208 Q294,162 291,120 Q276,66 200,60 Q124,66 109,120Z" fill="#E83AA8" stroke="#111" stroke-width="4"/>
+    <path d="M114,104 Q134,60 200,52 Q266,60 286,104 Q270,84 200,80 Q130,84 114,104Z" fill="#B02888" stroke="#111" stroke-width="3"/>
+    <path d="M120,116 Q134,94 156,88" fill="none" stroke="#F070C0" stroke-width="2.5" opacity=".5"/>
+    <!-- LAYLA L EYE -->
+    <path d="M130,120 Q142,98 162,96 Q184,96 190,118 Q186,140 160,142 Q136,140 130,120Z" fill="white" stroke="#111" stroke-width="3"/>
+    <circle cx="162" cy="119" r="16" fill="#4A7AD4"/>
+    <circle cx="162" cy="119" r="10" fill="#111"/>
+    <circle cx="168" cy="112" r="4.5" fill="white"/>
+    <circle cx="155" cy="127" r="2" fill="white" opacity=".7"/>
+    <line x1="132" y1="118" x2="126" y2="106" stroke="#111" stroke-width="2.5"/>
+    <line x1="142" y1="107" x2="138" y2="94" stroke="#111" stroke-width="2.5"/>
+    <line x1="154" y1="98" x2="152" y2="86" stroke="#111" stroke-width="2.5"/>
+    <line x1="167" y1="96" x2="167" y2="84" stroke="#111" stroke-width="2.5"/>
+    <line x1="180" y1="98" x2="182" y2="87" stroke="#111" stroke-width="2.5"/>
+    <line x1="190" y1="108" x2="194" y2="98" stroke="#111" stroke-width="2.5"/>
+    <!-- LAYLA R EYE -->
+    <path d="M210,118 Q216,96 236,96 Q258,96 266,120 Q262,142 238,144 Q213,142 210,118Z" fill="white" stroke="#111" stroke-width="3"/>
+    <circle cx="239" cy="119" r="16" fill="#4A7AD4"/>
+    <circle cx="239" cy="119" r="10" fill="#111"/>
+    <circle cx="245" cy="112" r="4.5" fill="white"/>
+    <line x1="215" y1="106" x2="210" y2="94" stroke="#111" stroke-width="2.5"/>
+    <line x1="226" y1="98" x2="223" y2="86" stroke="#111" stroke-width="2.5"/>
+    <line x1="238" y1="96" x2="238" y2="84" stroke="#111" stroke-width="2.5"/>
+    <line x1="251" y1="98" x2="253" y2="87" stroke="#111" stroke-width="2.5"/>
+    <line x1="261" y1="107" x2="265" y2="97" stroke="#111" stroke-width="2.5"/>
+    <!-- BROWS raised excited -->
+    <path d="M124,88 Q144,66 168,76" fill="none" stroke="#5A1808" stroke-width="6" stroke-linecap="round"/>
+    <path d="M218,76 Q242,66 262,88" fill="none" stroke="#5A1808" stroke-width="6" stroke-linecap="round"/>
+    <!-- NOSE -->
+    <path d="M190,154 Q200,168 210,154" fill="none" stroke="#C07858" stroke-width="3" stroke-linecap="round"/>
+    <!-- BIG SMILE open -->
+    <path d="M150,182 Q168,210 200,216 Q232,210 250,182" fill="#F0C0B0" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+    <path d="M157,190 L155,202 L173,202 L173,190Z" fill="white"/>
+    <path d="M173,190 L173,202 L192,202 L192,190Z" fill="white"/>
+    <path d="M192,190 L192,202 L211,202 L211,190Z" fill="white"/>
+    <path d="M211,190 L211,202 L229,202 L231,192Z" fill="white"/>
+    <path d="M155,202 Q200,220 231,202" fill="none" stroke="#E08080" stroke-width="2"/>
+    <!-- blush -->
+    <ellipse cx="130" cy="164" rx="24" ry="14" fill="#F08068" opacity=".4"/>
+    <ellipse cx="272" cy="164" rx="24" ry="14" fill="#F08068" opacity=".4"/>
 
-    <!-- PANEL 2: Magic map close-up -->
-    <div class="panel w40">
-    <svg viewBox="0 0 320 310" xmlns="http://www.w3.org/2000/svg">
-      <!-- dark bg -->
-      <rect width="320" height="310" fill="#1a1228"/>
-      <!-- big glow -->
-      <ellipse cx="160" cy="160" rx="130" ry="110" fill="#F5C842" opacity=".08"/>
-      <ellipse cx="160" cy="160" rx="90" ry="76" fill="#F5C842" opacity=".1"/>
-      <!-- map -->
-      <rect x="55" y="72" width="210" height="158" rx="10" fill="#F5C842" stroke="#8a5020" stroke-width="3"/>
-      <rect x="62" y="79" width="196" height="144" rx="7" fill="#fff8c8"/>
-      <!-- map content -->
-      <path d="M90,110 Q160,95 230,110 Q240,130 230,155 Q160,170 90,155 Q80,130 90,110" fill="none" stroke="#8a6020" stroke-width="2" opacity=".6"/>
-      <circle cx="160" cy="132" r="8" fill="#c84020" opacity=".9"/>
-      <path d="M80,132 L152" stroke="#8a6020" stroke-width="1.5" opacity=".4"/>
-      <path d="M168,132 L220,132" stroke="#8a6020" stroke-width="1.5" opacity=".4"/>
-      <path d="M100,120 L100,148" stroke="#8a6020" stroke-width="1.5" opacity=".3"/>
-      <path d="M200,118 L200,148" stroke="#8a6020" stroke-width="1.5" opacity=".3"/>
-      <!-- "1600s" text on map -->
-      <text x="160" y="170" text-anchor="middle" font-family="'Libre Baskerville',serif" font-size="18" fill="#8a4010" opacity=".8" font-style="italic">1600s</text>
-      <!-- sparkles around map -->
-      <circle cx="55" cy="72" r="5" fill="#F5C842" opacity=".9"/>
-      <circle cx="265" cy="75" r="4" fill="#F5C842" opacity=".8"/>
-      <circle cx="268" cy="230" r="5" fill="#F5C842" opacity=".9"/>
-      <circle cx="52" cy="228" r="4" fill="#F5C842" opacity=".7"/>
-      <circle cx="160" cy="62" r="3" fill="#F5C842" opacity=".8"/>
-      <circle cx="160" cy="242" r="3" fill="#F5C842" opacity=".8"/>
-      <!-- speech bubble: thought -->
-      <g transform="translate(32,18)">
-        <rect x="0" y="0" width="252" height="48" rx="13" fill="white" stroke="#111" stroke-width="2.5"/>
-        <polygon points="200,48 186,62 220,48" fill="#111"/>
-        <polygon points="202,46 188,60 218,46" fill="white"/>
-        <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="13" fill="#111" font-weight="700">
-          <tspan x="240" y="20" text-anchor="end" direction="rtl">خريطة سحرية!</tspan>
-          <tspan x="240" y="40" text-anchor="end" direction="rtl">أين ستأخذنا؟!</tspan>
-        </text></g>
-        <g class="en-svg"><text font-family="Cairo,sans-serif" font-size="13" fill="#111" font-weight="600">
-          <tspan x="12" y="20">A magic map!</tspan>
-          <tspan x="12" y="40">Where will it take us?!</tspan>
-        </text></g>
-        <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="13" fill="#111" font-weight="700">
-          <tspan x="240" y="20" text-anchor="end" direction="rtl">جادویي نقشه!</tspan>
-          <tspan x="240" y="40" text-anchor="end" direction="rtl">چیرته به موږ وړي؟!</tspan>
-        </text></g>
-      </g>
-      <!-- caption -->
-      <rect x="0" y="290" width="320" height="20" fill="#111"/>
-      <g class="ar-svg"><text x="308" y="304" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">الخريطة السحرية تضيء...</text></g>
-      <g class="en-svg"><text x="12" y="304" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">The magic map glows...</text></g>
-      <g class="ps-svg"><text x="308" y="304" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">جادویي نقشه رڼا کوي...</text></g>
-    </svg>
-    </div>
+    <!-- GLOWING MAP -->
+    <ellipse cx="200" cy="358" rx="130" ry="80" fill="url(#mg)" filter="url(#glo)"/>
+    <rect x="116" y="322" width="168" height="118" rx="12" fill="#FFD030" stroke="#111" stroke-width="4"/>
+    <rect x="126" y="332" width="148" height="98" rx="7" fill="#FFF8A0"/>
+    <path d="M144,356 Q200,342 256,356 Q262,375 256,392 Q200,406 144,392 Q138,375 144,356" fill="none" stroke="#8A5010" stroke-width="2.5" opacity=".7"/>
+    <circle cx="200" cy="374" r="13" fill="#C83020"/>
+    <circle cx="200" cy="374" r="7" fill="#FF6040"/>
+    <circle cx="200" cy="374" r="3" fill="white"/>
+    <line x1="200" y1="322" x2="176" y2="280" stroke="#FFD030" stroke-width="3" opacity=".8"/>
+    <line x1="200" y1="322" x2="200" y2="274" stroke="#FFD030" stroke-width="4" opacity=".9"/>
+    <line x1="200" y1="322" x2="224" y2="280" stroke="#FFD030" stroke-width="3" opacity=".8"/>
+    <line x1="284" y1="366" x2="340" y2="348" stroke="#FFD030" stroke-width="2" opacity=".6"/>
+    <line x1="116" y1="366" x2="60" y2="348" stroke="#FFD030" stroke-width="2" opacity=".6"/>
 
-    <!-- PANEL 3: Time vortex -->
-    <div class="panel w60">
-    <svg viewBox="0 0 456 310" xmlns="http://www.w3.org/2000/svg">
-      <!-- space bg -->
-      <rect width="456" height="310" fill="#08082a"/>
-      <!-- vortex rings -->
-      <ellipse cx="228" cy="165" rx="190" ry="140" fill="none" stroke="#F5C842" stroke-width="1.5" opacity=".25" stroke-dasharray="10 6"/>
-      <ellipse cx="228" cy="165" rx="150" ry="110" fill="none" stroke="#4a9fd4" stroke-width="1.5" opacity=".2" stroke-dasharray="8 5"/>
-      <ellipse cx="228" cy="165" rx="110" ry="80" fill="none" stroke="#c850a0" stroke-width="2" opacity=".3" stroke-dasharray="6 4"/>
-      <ellipse cx="228" cy="165" rx="70" ry="50" fill="none" stroke="#F5C842" stroke-width="2.5" opacity=".5" stroke-dasharray="4 3"/>
-      <!-- center glow -->
-      <circle cx="228" cy="165" r="30" fill="#F5C842" opacity=".12"/>
-      <circle cx="228" cy="165" r="15" fill="#F5C842" opacity=".2"/>
-      <!-- year text - big -->
-      <text x="228" y="42" text-anchor="middle" font-family="'Libre Baskerville',serif" font-size="36" fill="#F5C842" opacity=".95" font-weight="700">1600s</text>
-      <!-- stars -->
-      <circle cx="40" cy="35" r="2" fill="#fff" opacity=".8"/>
-      <circle cx="90" cy="18" r="1.5" fill="#fff" opacity=".6"/>
-      <circle cx="380" cy="28" r="2" fill="#fff" opacity=".7"/>
-      <circle cx="430" cy="60" r="1.5" fill="#fff" opacity=".5"/>
-      <circle cx="20" cy="180" r="1.5" fill="#fff" opacity=".6"/>
-      <circle cx="440" cy="200" r="2" fill="#fff" opacity=".7"/>
-      <circle cx="200" cy="290" r="1.5" fill="#fff" opacity=".5"/>
-      <circle cx="310" cy="270" r="2" fill="#fff" opacity=".6"/>
-      <circle cx="150" cy="60" r="1" fill="#fff" opacity=".5"/>
-      <circle cx="340" cy="85" r="1" fill="#fff" opacity=".4"/>
-      <!-- LAYLA flying (tilted) -->
-      <g transform="translate(148,148) rotate(-18)">
-        <rect x="-13" y="-30" width="26" height="34" rx="4" fill="#3a6ec8" stroke="#111" stroke-width="1.8"/>
-        <rect x="-5" y="-38" width="10" height="10" fill="#f0b080" stroke="#111" stroke-width="1"/>
-        <ellipse cx="0" cy="-50" rx="17" ry="18" fill="#f0b080" stroke="#111" stroke-width="2"/>
-        <path d="M-18,--43 Q-20,-26 -17,-18 Q0,-13 17,-18 Q20,-26 18,-43 Q9,-52 0,-54 Q-9,-52 -18,-43Z" fill="#c850a0" stroke="#111" stroke-width="2"/>
-        <ellipse cx="0" cy="-43" rx="19" ry="10" fill="#c850a0" stroke="#111" stroke-width="1.8"/>
-        <ellipse cx="-6" cy="-50" rx="4" ry="4.5" fill="white" stroke="#111" stroke-width="1.2"/>
-        <ellipse cx="6" cy="-50" rx="4" ry="4.5" fill="white" stroke="#111" stroke-width="1.2"/>
-        <circle cx="-6" cy="-49" r="2.2" fill="#2a1808"/>
-        <circle cx="6" cy="-49" r="2.2" fill="#2a1808"/>
-        <path d="M-4,-42 Q0,-39 4,-42" fill="none" stroke="#111" stroke-width="1.5"/>
-        <line x1="-13" y1="-20" x2="-24" y2="-10" stroke="#3a6ec8" stroke-width="9" stroke-linecap="round"/>
-        <line x1="13" y1="-20" x2="24" y2="-10" stroke="#3a6ec8" stroke-width="9" stroke-linecap="round"/>
-      </g>
-      <!-- ZAK flying -->
-      <g transform="translate(298,148) rotate(14)">
-        <rect x="-13" y="-30" width="26" height="34" rx="4" fill="#8a4020" stroke="#111" stroke-width="1.8"/>
-        <rect x="-5" y="-38" width="10" height="10" fill="#d08060" stroke="#111" stroke-width="1"/>
-        <ellipse cx="0" cy="-50" rx="17" ry="18" fill="#d08060" stroke="#111" stroke-width="2"/>
-        <ellipse cx="0" cy="-63" rx="21" ry="9" fill="#9a8060" stroke="#111" stroke-width="1.8"/>
-        <rect x="-21" y="-67" width="42" height="10" rx="5" fill="#8a7050" stroke="#111" stroke-width="1.8"/>
-        <ellipse cx="-6" cy="-50" rx="4" ry="4.5" fill="white" stroke="#111" stroke-width="1.2"/>
-        <ellipse cx="6" cy="-50" rx="4" ry="4.5" fill="white" stroke="#111" stroke-width="1.2"/>
-        <circle cx="-6" cy="-49" r="2.2" fill="#2a1808"/>
-        <circle cx="6" cy="-49" r="2.2" fill="#2a1808"/>
-        <ellipse cx="0" cy="-42" rx="4" ry="3.5" fill="#c06060" stroke="#111" stroke-width="1.5"/>
-        <line x1="-13" y1="-20" x2="-26" y2="-12" stroke="#8a4020" stroke-width="9" stroke-linecap="round"/>
-        <line x1="13" y1="-20" x2="26" y2="-12" stroke="#8a4020" stroke-width="9" stroke-linecap="round"/>
-      </g>
-      <!-- bubbles -->
-      <g transform="translate(14,56)">
-        <rect x="0" y="0" width="160" height="44" rx="11" fill="white" stroke="#111" stroke-width="2.5"/>
-        <polygon points="120,44 108,58 138,44" fill="#111"/>
-        <polygon points="122,42 110,56 136,42" fill="white"/>
-        <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
-          <tspan x="148" y="20" text-anchor="end" direction="rtl">أنا خائفة يا زاك!</tspan>
-          <tspan x="148" y="38" text-anchor="end" direction="rtl">أين نحن؟!</tspan>
-        </text></g>
-        <g class="en-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="600">
-          <tspan x="10" y="20">I'm scared, Zak!</tspan>
-          <tspan x="10" y="38">Where are we?!</tspan>
-        </text></g>
-        <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
-          <tspan x="148" y="20" text-anchor="end" direction="rtl">وېرېږم زاکه!</tspan>
-          <tspan x="148" y="38" text-anchor="end" direction="rtl">چیرته یو؟!</tspan>
-        </text></g>
-      </g>
-      <g transform="translate(266,56)">
-        <rect x="0" y="0" width="175" height="44" rx="11" fill="white" stroke="#111" stroke-width="2.5"/>
-        <polygon points="50,44 36,58 68,44" fill="#111"/>
-        <polygon points="52,42 38,56 66,42" fill="white"/>
-        <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
-          <tspan x="163" y="20" text-anchor="end" direction="rtl">لا تخافي! الخريطة</tspan>
-          <tspan x="163" y="38" text-anchor="end" direction="rtl">تأخذنا للعام ١٦٠٠!</tspan>
-        </text></g>
-        <g class="en-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="600">
-          <tspan x="10" y="20">Don't be scared! The</tspan>
-          <tspan x="10" y="38">map goes to 1600!</tspan>
-        </text></g>
-        <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
-          <tspan x="163" y="20" text-anchor="end" direction="rtl">مه وېرېږه! نقشه</tspan>
-          <tspan x="163" y="38" text-anchor="end" direction="rtl">موږ ۱۶۰۰ ته وړي!</tspan>
-        </text></g>
-      </g>
-      <!-- caption -->
-      <rect x="0" y="290" width="456" height="20" fill="#111"/>
-      <g class="ar-svg"><text x="444" y="304" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">الخريطة تحملهما عبر الزمن... ٤٠٠ سنة إلى الوراء</text></g>
-      <g class="en-svg"><text x="12" y="304" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">The map carries them through time... 400 years back</text></g>
-      <g class="ps-svg"><text x="444" y="304" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">نقشه دوی وخت کې وړي... ۴۰۰ کاله شاته</text></g>
-    </svg>
-    </div>
-    </div>
+    <!-- ═══ ZAK (large, center-right) ═══ -->
+    <rect x="544" y="336" width="22" height="124" rx="10" fill="#5A3818" stroke="#111" stroke-width="2.5"/>
+    <rect x="574" y="336" width="22" height="124" rx="10" fill="#5A3818" stroke="#111" stroke-width="2.5"/>
+    <ellipse cx="555" cy="462" rx="22" ry="9" fill="#301808" stroke="#111" stroke-width="2"/>
+    <ellipse cx="585" cy="462" rx="22" ry="9" fill="#301808" stroke="#111" stroke-width="2"/>
+    <path d="M527,224 Q525,278 530,338 L610,338 Q616,278 616,224 Q605,206 568,202 Q532,206 527,224Z" fill="#963020" stroke="#111" stroke-width="3"/>
+    <!-- Arms raised shock -->
+    <path d="M527,236 Q500,207 482,180 Q477,167 488,162 Q499,158 505,172 Q522,198 535,228Z" fill="#963020" stroke="#111" stroke-width="2.5"/>
+    <ellipse cx="479" cy="160" rx="17" ry="15" fill="#CC7A50" stroke="#111" stroke-width="3"/>
+    <path d="M616,236 Q643,207 661,180 Q666,167 655,162 Q644,158 638,172 Q621,198 608,228Z" fill="#963020" stroke="#111" stroke-width="2.5"/>
+    <ellipse cx="664" cy="160" rx="17" ry="15" fill="#CC7A50" stroke="#111" stroke-width="3"/>
+    <path d="M548,202 Q548,184 558,180 Q568,176 572,184 Q576,194 574,202Z" fill="#CC7A50" stroke="#111" stroke-width="2.5"/>
+    <!-- HEAD -->
+    <ellipse cx="568" cy="136" rx="86" ry="92" fill="#CC7A50" stroke="#111" stroke-width="4"/>
+    <!-- PAKOL HAT -->
+    <ellipse cx="568" cy="48" rx="92" ry="34" fill="#A08040" stroke="#111" stroke-width="4"/>
+    <rect x="478" y="42" width="180" height="46" rx="10" fill="#907030" stroke="#111" stroke-width="4"/>
+    <line x1="481" y1="57" x2="655" y2="57" stroke="#706020" stroke-width="2" opacity=".6"/>
+    <line x1="481" y1="71" x2="655" y2="71" stroke="#706020" stroke-width="2" opacity=".6"/>
+    <!-- ZAK L EYE huge shocked -->
+    <ellipse cx="536" cy="130" rx="29" ry="32" fill="white" stroke="#111" stroke-width="3.5"/>
+    <circle cx="536" cy="130" r="19" fill="#8B5010"/>
+    <circle cx="536" cy="130" r="11" fill="#111"/>
+    <circle cx="543" cy="121" r="5.5" fill="white"/>
+    <circle cx="527" cy="140" r="2.5" fill="white" opacity=".7"/>
+    <!-- ZAK R EYE huge shocked -->
+    <ellipse cx="600" cy="130" rx="29" ry="32" fill="white" stroke="#111" stroke-width="3.5"/>
+    <circle cx="600" cy="130" r="19" fill="#8B5010"/>
+    <circle cx="600" cy="130" r="11" fill="#111"/>
+    <circle cx="607" cy="121" r="5.5" fill="white"/>
+    <!-- BROWS way up -->
+    <path d="M504,90 Q524,68 550,80" fill="none" stroke="#3A1808" stroke-width="7" stroke-linecap="round"/>
+    <path d="M588,80 Q614,68 634,90" fill="none" stroke="#3A1808" stroke-width="7" stroke-linecap="round"/>
+    <!-- sweat drops -->
+    <path d="M497,84 Q491,68 497,58 Q500,70 497,84Z" fill="#A0D8FF" stroke="#111" stroke-width="1.5"/>
+    <path d="M638,78 Q644,62 638,52 Q635,64 638,78Z" fill="#A0D8FF" stroke="#111" stroke-width="1.5"/>
+    <!-- NOSE -->
+    <path d="M559,162 Q568,178 578,162" fill="none" stroke="#A05828" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- SHOCKED MOUTH -->
+    <path d="M529,196 Q531,232 568,239 Q605,232 607,196 Q603,183 568,180 Q534,183 529,196Z" fill="#C04040" stroke="#111" stroke-width="4"/>
+    <path d="M537,194 L535,208 L554,208 L554,194Z" fill="white"/>
+    <path d="M554,194 L554,208 L570,208 L570,194Z" fill="white"/>
+    <path d="M570,194 L570,208 L587,208 L589,196Z" fill="white"/>
+    <ellipse cx="568" cy="225" rx="22" ry="11" fill="#E05050"/>
+    <!-- shock blush lines -->
+    <line x1="472" y1="154" x2="500" y2="150" stroke="#F08060" stroke-width="3.5" opacity=".6" stroke-linecap="round"/>
+    <line x1="470" y1="164" x2="498" y2="162" stroke="#F08060" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+    <line x1="637" y1="150" x2="665" y2="154" stroke="#F08060" stroke-width="3.5" opacity=".6" stroke-linecap="round"/>
+    <line x1="639" y1="162" x2="667" y2="164" stroke="#F08060" stroke-width="3" opacity=".5" stroke-linecap="round"/>
 
-    <!-- ── ROW 3: Panel 4 full width — ENO RIVER ── -->
-    <div class="panel-row">
-    <div class="panel full">
-    <svg viewBox="0 0 760 370" xmlns="http://www.w3.org/2000/svg">
-      <!-- Dawn sky -->
-      <rect width="760" height="370" fill="#5a8ab8"/>
-      <rect x="0" y="0" width="760" height="220" fill="url(#dawn)"/>
-      <defs>
-        <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1a2a5a"/>
-          <stop offset="45%" stop-color="#4a7ab8"/>
-          <stop offset="100%" stop-color="#87CEEB"/>
-        </linearGradient>
-        <linearGradient id="river-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#5aafdf"/>
-          <stop offset="100%" stop-color="#3a8fc4"/>
-        </linearGradient>
-      </defs>
-      <!-- sun rising -->
-      <circle cx="380" cy="210" r="55" fill="#F5C842" opacity=".2"/>
-      <circle cx="380" cy="212" r="38" fill="#F5C842" opacity=".3"/>
-      <circle cx="380" cy="215" r="24" fill="#F5E870" opacity=".6"/>
-      <!-- ground -->
-      <rect x="0" y="220" width="760" height="150" fill="#4a8a2a"/>
-      <rect x="0" y="235" width="760" height="135" fill="#3a7a1a"/>
-      <!-- ENO RIVER -->
-      <path d="M0,278 Q190,262 380,270 Q570,278 760,262 L760,310 Q570,322 380,316 Q190,322 0,310Z" fill="url(#river-grad)" opacity=".92"/>
-      <path d="M0,285 Q190,270 380,278 Q570,285 760,270" fill="none" stroke="#fff" stroke-width="1.5" opacity=".3"/>
-      <path d="M80,295 Q100,292 120,295" fill="none" stroke="#fff" stroke-width="1" opacity=".3"/>
-      <path d="M580,288 Q600,285 622,288" fill="none" stroke="#fff" stroke-width="1" opacity=".3"/>
-      <!-- Trees left -->
-      <rect x="12" y="115" width="14" height="125" fill="#4a2808"/>
-      <ellipse cx="19" cy="98" rx="44" ry="56" fill="#1a5a10"/>
-      <ellipse cx="10" cy="110" rx="30" ry="42" fill="#2a6a18"/>
-      <rect x="70" y="130" width="12" height="110" fill="#4a2808"/>
-      <ellipse cx="76" cy="114" rx="38" ry="48" fill="#1e5a14"/>
-      <rect x="116" y="140" width="10" height="100" fill="#4a2808"/>
-      <ellipse cx="121" cy="126" rx="30" ry="38" fill="#2a6a18"/>
-      <!-- Trees right -->
-      <rect x="670" y="112" width="14" height="128" fill="#4a2808"/>
-      <ellipse cx="677" cy="95" rx="46" ry="58" fill="#1a5a10"/>
-      <rect x="710" y="128" width="12" height="112" fill="#4a2808"/>
-      <ellipse cx="716" cy="112" rx="40" ry="50" fill="#1e5a14"/>
-      <rect x="738" y="140" width="10" height="100" fill="#4a2808"/>
-      <ellipse cx="743" cy="126" rx="28" ry="36" fill="#2a6a18"/>
-      <!-- Village huts background -->
-      <polygon points="155,240 180,205 205,240" fill="#8a5030"/>
-      <rect x="160" y="240" width="40" height="22" fill="#c4854a"/>
-      <rect x="172" y="246" width="13" height="16" fill="#5a2808"/>
-      <polygon points="540,238 565,200 590,238" fill="#8a5030"/>
-      <rect x="546" y="238" width="40" height="24" fill="#c4854a"/>
-      <rect x="558" y="244" width="13" height="18" fill="#5a2808"/>
-      <!-- Fire -->
-      <ellipse cx="350" cy="255" rx="14" ry="5" fill="#2a1a08"/>
-      <circle cx="350" cy="250" r="9" fill="#e8832a" opacity=".9"/>
-      <circle cx="350" cy="248" r="6" fill="#f5a020" opacity=".9"/>
-      <circle cx="350" cy="246" r="4" fill="#F5E820" opacity=".9"/>
-      <circle cx="350" cy="244" r="14" fill="#e8832a" opacity=".18"/>
-      <!-- ── ANITA - elder (center) ── -->
-      <!-- robe -->
-      <path d="M340,222 L336,262 L356,266 L376,262 L372,222Z" fill="#8a4a20" stroke="#111" stroke-width="2"/>
-      <rect x="344" y="232" width="34" height="4" fill="#F5C842" stroke="#111" stroke-width=".5"/>
-      <rect x="344" y="248" width="34" height="4" fill="#c84020" stroke="#111" stroke-width=".5"/>
-      <!-- moccasins -->
-      <ellipse cx="347" cy="268" rx="12" ry="5" fill="#6a3a18" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="365" cy="268" rx="12" ry="5" fill="#6a3a18" stroke="#111" stroke-width="1.5"/>
-      <!-- neck -->
-      <rect x="351" y="214" width="13" height="10" fill="#9a6030" stroke="#111" stroke-width="1"/>
-      <!-- head -->
-      <ellipse cx="357" cy="200" rx="19" ry="20" fill="#9a6030" stroke="#111" stroke-width="2.5"/>
-      <!-- headdress band -->
-      <rect x="340" y="183" width="38" height="10" rx="3" fill="#8a3010" stroke="#111" stroke-width="2"/>
-      <!-- feathers -->
-      <path d="M350,183 Q344,155 346,140 Q350,158 353,183" fill="#c84020" stroke="#8a2010" stroke-width="1"/>
-      <path d="M357,183 Q355,148 358,132 Q360,150 362,183" fill="#F5C842" stroke="#c8a020" stroke-width="1"/>
-      <path d="M364,183 Q368,155 367,141 Q364,159 362,183" fill="white" stroke="#bbb" stroke-width="1"/>
-      <path d="M343,183 Q338,158 340,146 Q344,162 347,183" fill="#F5C842" stroke="#c8a020" stroke-width="1"/>
-      <!-- eyes (warm, wise) -->
-      <ellipse cx="351" cy="200" rx="4.5" ry="4.5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="363" cy="200" rx="4.5" ry="4.5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <circle cx="351" cy="201" r="2.8" fill="#3a1a08"/>
-      <circle cx="363" cy="201" r="2.8" fill="#3a1a08"/>
-      <circle cx="352" cy="199" r="1" fill="white"/>
-      <circle cx="364" cy="199" r="1" fill="white"/>
-      <!-- eyebrows gentle -->
-      <path d="M347,195 Q351,192 355,195" fill="none" stroke="#3a1a08" stroke-width="1.6"/>
-      <path d="M359,195 Q363,192 367,195" fill="none" stroke="#3a1a08" stroke-width="1.6"/>
-      <!-- nose -->
-      <path d="M355,208 Q357,211 359,208" fill="none" stroke="#7a4820" stroke-width="1.2"/>
-      <!-- warm smile -->
-      <path d="M350,214 Q357,220 364,214" fill="none" stroke="#111" stroke-width="2.2"/>
-      <!-- arms open -->
-      <line x1="340" y1="230" x2="318" y2="218" stroke="#8a4a20" stroke-width="11" stroke-linecap="round"/>
-      <ellipse cx="314" cy="215" rx="7" ry="6" fill="#9a6030" stroke="#111" stroke-width="1.5"/>
-      <line x1="376" y1="230" x2="398" y2="218" stroke="#8a4a20" stroke-width="11" stroke-linecap="round"/>
-      <ellipse cx="402" cy="215" rx="7" ry="6" fill="#9a6030" stroke="#111" stroke-width="1.5"/>
-      <!-- ── LAYLA (left, arriving) ── -->
-      <rect x="180" y="228" width="12" height="28" rx="5" fill="#1a3a7a" stroke="#111" stroke-width="1.5"/>
-      <rect x="194" y="228" width="12" height="28" rx="5" fill="#1a3a7a" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="186" cy="258" rx="10" ry="5" fill="#2a1808" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="200" cy="258" rx="10" ry="5" fill="#2a1808" stroke="#111" stroke-width="1.5"/>
-      <rect x="177" y="192" width="30" height="38" rx="5" fill="#3a6ec8" stroke="#111" stroke-width="2"/>
-      <line x1="177" y1="202" x2="158" y2="188" stroke="#3a6ec8" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="154" cy="185" rx="7" ry="6" fill="#f0b080" stroke="#111" stroke-width="1.5"/>
-      <line x1="207" y1="202" x2="224" y2="218" stroke="#3a6ec8" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="228" cy="221" rx="7" ry="6" fill="#f0b080" stroke="#111" stroke-width="1.5"/>
-      <rect x="185" y="184" width="13" height="10" fill="#f0b080" stroke="#111" stroke-width="1"/>
-      <ellipse cx="192" cy="168" rx="19" ry="20" fill="#f0b080" stroke="#111" stroke-width="2.5"/>
-      <path d="M171,161 Q169,180 172,198 Q192,205 212,198 Q215,180 213,161 Q204,149 192,148 Q180,149 171,161Z" fill="#c850a0" stroke="#111" stroke-width="2.5"/>
-      <ellipse cx="192" cy="158" rx="22" ry="12" fill="#c850a0" stroke="#111" stroke-width="2"/>
-      <ellipse cx="186" cy="168" rx="4.5" ry="5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="198" cy="168" rx="4.5" ry="5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <circle cx="186" cy="169" r="2.8" fill="#2a1808"/>
-      <circle cx="198" cy="169" r="2.8" fill="#2a1808"/>
-      <circle cx="187" cy="167" r="1" fill="white"/>
-      <circle cx="199" cy="167" r="1" fill="white"/>
-      <path d="M181,162 Q186,159 191,162" fill="none" stroke="#2a1808" stroke-width="1.8"/>
-      <path d="M193,162 Q198,159 203,162" fill="none" stroke="#2a1808" stroke-width="1.8"/>
-      <path d="M185,180 Q192,185 199,180" fill="none" stroke="#111" stroke-width="2"/>
-      <!-- ── ZAK (right, arriving) ── -->
-      <rect x="504" y="228" width="12" height="28" rx="5" fill="#5a3a18" stroke="#111" stroke-width="1.5"/>
-      <rect x="518" y="228" width="12" height="28" rx="5" fill="#5a3a18" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="510" cy="258" rx="10" ry="5" fill="#3a2010" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="524" cy="258" rx="10" ry="5" fill="#3a2010" stroke="#111" stroke-width="1.5"/>
-      <rect x="501" y="192" width="30" height="38" rx="5" fill="#8a4020" stroke="#111" stroke-width="2"/>
-      <line x1="531" y1="204" x2="550" y2="190" stroke="#8a4020" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="554" cy="187" rx="7" ry="6" fill="#d08060" stroke="#111" stroke-width="1.5"/>
-      <line x1="501" y1="204" x2="482" y2="218" stroke="#8a4020" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="478" cy="221" rx="7" ry="6" fill="#d08060" stroke="#111" stroke-width="1.5"/>
-      <rect x="509" y="184" width="13" height="10" fill="#d08060" stroke="#111" stroke-width="1"/>
-      <ellipse cx="516" cy="168" rx="19" ry="20" fill="#d08060" stroke="#111" stroke-width="2.5"/>
-      <ellipse cx="516" cy="150" rx="23" ry="10" fill="#9a8060" stroke="#111" stroke-width="2"/>
-      <rect x="495" y="145" width="44" height="10" rx="5" fill="#8a7050" stroke="#111" stroke-width="2"/>
-      <ellipse cx="510" cy="168" rx="5" ry="5.5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="522" cy="168" rx="5" ry="5.5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <circle cx="510" cy="169" r="3" fill="#2a1808"/>
-      <circle cx="522" cy="169" r="3" fill="#2a1808"/>
-      <circle cx="511" cy="167" r="1.2" fill="white"/>
-      <circle cx="523" cy="167" r="1.2" fill="white"/>
-      <path d="M504,161 Q510,157 515,161" fill="none" stroke="#2a1808" stroke-width="2"/>
-      <path d="M517,161 Q522,157 527,161" fill="none" stroke="#2a1808" stroke-width="2"/>
-      <path d="M509,178 Q516,184 523,178" fill="none" stroke="#111" stroke-width="2.2"/>
-      <!-- ── SPEECH BUBBLES ── -->
-      <!-- Anita top center -->
-      <g transform="translate(250,16)">
-        <rect x="0" y="0" width="256" height="72" rx="13" fill="white" stroke="#111" stroke-width="2.5"/>
-        <polygon points="108,72 94,88 128,72" fill="#111"/>
-        <polygon points="110,70 96,86 126,70" fill="white"/>
-        <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
-          <tspan x="244" y="24" text-anchor="end" direction="rtl">أهلاً بكم! أنا أنيتا</tspan>
-          <tspan x="244" y="44" text-anchor="end" direction="rtl">من شعب الأوكاناتشي.</tspan>
-          <tspan x="244" y="64" text-anchor="end" direction="rtl">هذا نهرنا الجميل!</tspan>
-        </text></g>
-        <g class="en-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="600">
-          <tspan x="12" y="24">Welcome! I am Anita of</tspan>
-          <tspan x="12" y="44">the Occaneechi people.</tspan>
-          <tspan x="12" y="64">This is our beautiful river!</tspan>
-        </text></g>
-        <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
-          <tspan x="244" y="24" text-anchor="end" direction="rtl">ښه راغلاست! زه انیتا یم</tspan>
-          <tspan x="244" y="44" text-anchor="end" direction="rtl">د اوکاناچي له خلکو.</tspan>
-          <tspan x="244" y="64" text-anchor="end" direction="rtl">دا زموږ ښکلی سیند دی!</tspan>
-        </text></g>
-      </g>
-      <!-- Layla left -->
-      <g transform="translate(14,130)">
-        <rect x="0" y="0" width="178" height="52" rx="11" fill="white" stroke="#111" stroke-width="2.5"/>
-        <polygon points="138,52 124,66 156,52" fill="#111"/>
-        <polygon points="140,50 126,64 154,50" fill="white"/>
-        <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
-          <tspan x="166" y="22" text-anchor="end" direction="rtl">يا إلهي! قرية</tspan>
-          <tspan x="166" y="42" text-anchor="end" direction="rtl">كاملة هنا!</tspan>
-        </text></g>
-        <g class="en-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="600">
-          <tspan x="12" y="22">Oh my! A whole</tspan>
-          <tspan x="12" y="42">village here!</tspan>
-        </text></g>
-        <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
-          <tspan x="166" y="22" text-anchor="end" direction="rtl">یا خدایه! دلته</tspan>
-          <tspan x="166" y="42" text-anchor="end" direction="rtl">بشپړه کلا!</tspan>
-        </text></g>
-      </g>
-      <!-- Zak right -->
-      <g transform="translate(544,125)">
-        <rect x="0" y="0" width="200" height="52" rx="11" fill="white" stroke="#111" stroke-width="2.5"/>
-        <polygon points="46,52 30,66 62,52" fill="#111"/>
-        <polygon points="48,50 32,64 60,50" fill="white"/>
-        <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
-          <tspan x="188" y="22" text-anchor="end" direction="rtl">هذا النهر رائع!</tspan>
-          <tspan x="188" y="42" text-anchor="end" direction="rtl">هل هذا ١٦٠٠؟!</tspan>
-        </text></g>
-        <g class="en-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="600">
-          <tspan x="12" y="22">This river is amazing!</tspan>
-          <tspan x="12" y="42">Is this really 1600?!</tspan>
-        </text></g>
-        <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
-          <tspan x="188" y="22" text-anchor="end" direction="rtl">دا سیند حیرانوونکی دی!</tspan>
-          <tspan x="188" y="42" text-anchor="end" direction="rtl">ایا دا ۱۶۰۰ دی؟!</tspan>
-        </text></g>
-      </g>
-      <!-- caption -->
-      <rect x="0" y="348" width="760" height="22" fill="#111"/>
-      <g class="ar-svg"><text x="748" y="363" text-anchor="end" font-family="Cairo,sans-serif" font-size="11.5" fill="#ddd">ضفاف نهر إينو، كارولينا الشمالية — القرن السابع عشر</text></g>
-      <g class="en-svg"><text x="12" y="363" font-family="Cairo,sans-serif" font-size="11.5" fill="#ddd">Banks of the Eno River, North Carolina — 17th Century</text></g>
-      <g class="ps-svg"><text x="748" y="363" text-anchor="end" font-family="Cairo,sans-serif" font-size="11.5" fill="#ddd">د اینو سیند غاړې، شمالي کارولاینا — ۱۷مه پیړۍ</text></g>
-    </svg>
-    </div>
-    </div>
+    <!-- SPEECH: Layla -->
+    <g transform="translate(20,8)">
+      <rect x="0" y="0" width="256" height="100" rx="16" fill="white" stroke="#111" stroke-width="4"/>
+      <polygon points="190,100 170,125 215,100" fill="#111"/>
+      <polygon points="192,97 172,122 213,97" fill="white"/>
+      <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="14" fill="#111" font-weight="700">
+        <tspan x="244" y="30" text-anchor="end" direction="rtl">يا زاك! وجدت هذه</tspan>
+        <tspan x="244" y="52" text-anchor="end" direction="rtl">الخريطة القديمة في</tspan>
+        <tspan x="244" y="74" text-anchor="end" direction="rtl">صندوق — إنها تضيء!!</tspan>
+        <tspan x="244" y="94" text-anchor="end" direction="rtl" font-size="18">✨</tspan>
+      </text></g>
+      <g class="en-svg"><text font-family="'Comic Neue',Cairo,sans-serif" font-size="13.5" fill="#111" font-weight="700">
+        <tspan x="14" y="30">Zak! I found this OLD</tspan>
+        <tspan x="14" y="52">map in a box in our</tspan>
+        <tspan x="14" y="74">new house! It's</tspan>
+        <tspan x="14" y="94">GLOWING!! ✨</tspan>
+      </text></g>
+      <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="13.5" fill="#111" font-weight="700">
+        <tspan x="244" y="30" text-anchor="end" direction="rtl">زاکه! دا پخوانۍ نقشه</tspan>
+        <tspan x="244" y="52" text-anchor="end" direction="rtl">مې صندوق کې وموندله —</tspan>
+        <tspan x="244" y="74" text-anchor="end" direction="rtl">رڼا کوي!! ✨</tspan>
+      </text></g>
+    </g>
+    <!-- SPEECH: Zak -->
+    <g transform="translate(506,8)">
+      <rect x="0" y="0" width="268" height="82" rx="16" fill="white" stroke="#111" stroke-width="4"/>
+      <polygon points="48,82 26,108 66,82" fill="#111"/>
+      <polygon points="50,79 28,105 64,79" fill="white"/>
+      <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="14" fill="#111" font-weight="700">
+        <tspan x="256" y="30" text-anchor="end" direction="rtl">مـاذا؟؟ كيف</tspan>
+        <tspan x="256" y="54" text-anchor="end" direction="rtl">تضيء هكذا؟!</tspan>
+        <tspan x="256" y="76" text-anchor="end" direction="rtl" font-size="11.5">هذا مستحيل تمامًا!!</tspan>
+      </text></g>
+      <g class="en-svg"><text font-family="'Comic Neue',Cairo,sans-serif" font-size="14" fill="#111" font-weight="700">
+        <tspan x="14" y="30">Wh—WHAT?!</tspan>
+        <tspan x="14" y="54">How is it GLOWING</tspan>
+        <tspan x="14" y="76" font-size="12">like that?! IMPOSSIBLE!!</tspan>
+      </text></g>
+      <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="14" fill="#111" font-weight="700">
+        <tspan x="256" y="30" text-anchor="end" direction="rtl">چ—چه؟!</tspan>
+        <tspan x="256" y="54" text-anchor="end" direction="rtl">ولې داسې رڼا کوي؟!</tspan>
+        <tspan x="256" y="76" text-anchor="end" direction="rtl" font-size="11.5">دا ناشونې ده!!</tspan>
+      </text></g>
+    </g>
+    <!-- CAPTION -->
+    <rect x="0" y="438" width="800" height="22" fill="#111"/>
+    <g class="ar-svg"><text x="786" y="453" text-anchor="end" font-family="Cairo,sans-serif" font-size="12" fill="#CCC">كاري، كارولينا الشمالية — في بيتهم الجديد</text></g>
+    <g class="en-svg"><text x="14" y="453" font-family="'Comic Neue',Cairo,sans-serif" font-size="12" fill="#CCC">Cary, North Carolina — Their new home</text></g>
+    <g class="ps-svg"><text x="786" y="453" text-anchor="end" font-family="Cairo,sans-serif" font-size="12" fill="#CCC">کاري، شمالي کارولاینا — د دوی نوی کور</text></g>
+  </svg>
+  </div></div>
 
-    <!-- ── ROW 4: Panel 5 (58%) + Panel 6 (42%) ── -->
-    <div class="panel-row">
+  <!-- ROW 2: map glow + vortex -->
+  <div class="panel-row">
+  <!-- Panel 2: Map -->
+  <div class="panel w38">
+  <svg viewBox="0 0 304 320" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="p2g" cx="50%" cy="55%"><stop offset="0%" stop-color="#FFE860"/><stop offset="60%" stop-color="#FF9000" stop-opacity=".4"/><stop offset="100%" stop-color="#111" stop-opacity="0"/></radialGradient></defs>
+    <rect width="304" height="320" fill="#080416"/>
+    <circle cx="22" cy="18" r="1.5" fill="white" opacity=".8"/><circle cx="80" cy="8" r="1" fill="white" opacity=".6"/>
+    <circle cx="260" cy="22" r="1.5" fill="white" opacity=".7"/><circle cx="14" cy="100" r="1.5" fill="white" opacity=".6"/>
+    <circle cx="295" cy="140" r="2" fill="white" opacity=".7"/><circle cx="270" cy="300" r="1.5" fill="white" opacity=".6"/>
+    <ellipse cx="152" cy="175" rx="130" ry="120" fill="url(#p2g)"/>
+    <rect x="40" y="70" width="224" height="176" rx="14" fill="#FFD030" stroke="#111" stroke-width="4"/>
+    <rect x="50" y="80" width="204" height="156" rx="8" fill="#FFF8B0"/>
+    <path d="M68,118 Q152,102 236,118 Q244,142 236,166 Q152,182 68,166 Q60,142 68,118" fill="none" stroke="#8A5010" stroke-width="2.5" opacity=".7"/>
+    <path d="M88,142 Q152,132 216,142" fill="none" stroke="#4A90C0" stroke-width="3.5" opacity=".7"/>
+    <circle cx="152" cy="142" r="15" fill="#C83020"/>
+    <circle cx="152" cy="142" r="9" fill="#FF6040"/>
+    <circle cx="152" cy="142" r="4" fill="white"/>
+    <text x="152" y="224" text-anchor="middle" font-family="'Bangers',cursive" font-size="34" fill="#FFD030" filter="url(#glo)">1600s</text>
+    <text x="37" y="74" font-size="18" fill="#FFD030" opacity=".9">✦</text>
+    <text x="258" y="74" font-size="16" fill="#FFD030" opacity=".8">✦</text>
+    <text x="260" y="248" font-size="18" fill="#FFD030" opacity=".9">✦</text>
+    <text x="35" y="248" font-size="14" fill="#FFD030" opacity=".7">✦</text>
+    <circle cx="218" cy="26" r="4" fill="white" stroke="#111" stroke-width="2"/>
+    <circle cx="232" cy="16" r="6" fill="white" stroke="#111" stroke-width="2"/>
+    <rect x="126" y="-4" width="162" height="44" rx="12" fill="white" stroke="#111" stroke-width="2.5"/>
+    <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="13" fill="#111" font-weight="700">
+      <tspan x="276" y="15" text-anchor="end" direction="rtl">إلى أين ستأخذنا</tspan>
+      <tspan x="276" y="35" text-anchor="end" direction="rtl">يا خريطة؟!</tspan>
+    </text></g>
+    <g class="en-svg"><text font-family="'Comic Neue',Cairo,sans-serif" font-size="13" fill="#111" font-weight="700">
+      <tspan x="136" y="15">Where will you</tspan>
+      <tspan x="136" y="35">take us, map?!</tspan>
+    </text></g>
+    <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="13" fill="#111" font-weight="700">
+      <tspan x="276" y="15" text-anchor="end" direction="rtl">چیرته به موږ</tspan>
+      <tspan x="276" y="35" text-anchor="end" direction="rtl">وړې نقشه؟!</tspan>
+    </text></g>
+    <rect x="0" y="300" width="304" height="20" fill="#111"/>
+    <g class="ar-svg"><text x="292" y="314" text-anchor="end" font-family="Cairo,sans-serif" font-size="10.5" fill="#CCC">خريطة سحرية غامضة...</text></g>
+    <g class="en-svg"><text x="12" y="314" font-family="'Comic Neue',Cairo,sans-serif" font-size="10.5" fill="#CCC">A mysterious magic map...</text></g>
+    <g class="ps-svg"><text x="292" y="314" text-anchor="end" font-family="Cairo,sans-serif" font-size="10.5" fill="#CCC">رازناکه جادویي نقشه...</text></g>
+  </svg>
+  </div>
 
-    <!-- PANEL 5: Anita teaches by the river -->
-    <div class="panel w55">
-    <svg viewBox="0 0 436 340" xmlns="http://www.w3.org/2000/svg">
-      <!-- afternoon sky -->
-      <rect width="436" height="340" fill="#87CEEB"/>
-      <!-- ground -->
-      <rect x="0" y="220" width="436" height="120" fill="#4a8a2a"/>
-      <rect x="0" y="235" width="436" height="105" fill="#3a7a1a"/>
-      <!-- river strip -->
-      <path d="M0,268 Q218,256 436,262 L436,300 Q218,308 0,300Z" fill="#4a9fd4" opacity=".85"/>
-      <path d="M0,274 Q218,263 436,268" fill="none" stroke="#fff" stroke-width="1.2" opacity=".35"/>
-      <!-- trees -->
-      <rect x="8" y="120" width="10" height="115" fill="#4a2808"/>
-      <ellipse cx="13" cy="105" rx="36" ry="46" fill="#1a5a10"/>
-      <rect x="390" y="125" width="10" height="110" fill="#4a2808"/>
-      <ellipse cx="395" cy="109" rx="34" ry="44" fill="#1e5a14"/>
-      <!-- Corn / garden behind -->
-      <rect x="290" y="200" width="8" height="30" fill="#5a8020"/>
-      <ellipse cx="294" cy="196" rx="8" ry="12" fill="#78a820"/>
-      <rect x="305" y="198" width="8" height="32" fill="#5a8020"/>
-      <ellipse cx="309" cy="193" rx="8" ry="13" fill="#6aa018"/>
-      <rect x="320" y="200" width="8" height="30" fill="#5a8020"/>
-      <ellipse cx="324" cy="195" rx="7" ry="11" fill="#78a820"/>
-      <!-- canoe on river -->
-      <path d="M60,276 Q110,268 160,274 Q110,284 60,276Z" fill="#6a3a18" stroke="#4a2808" stroke-width="2"/>
-      <!-- fisherman in canoe -->
-      <circle cx="110" cy="268" r="8" fill="#9a6030" stroke="#111" stroke-width="1.5"/>
-      <rect x="104" y="268" width="12" height="14" rx="3" fill="#8a4a20" stroke="#111" stroke-width="1"/>
-      <!-- fishing pole -->
-      <line x1="116" y1="265" x2="140" y2="250" stroke="#5a3010" stroke-width="2"/>
-      <line x1="140" y1="250" x2="145" y2="272" stroke="#aaa" stroke-width="1" opacity=".6"/>
-      <!-- ── ANITA (left-center) gesturing toward river ── -->
-      <path d="M158,222 L154,258 L172,262 L190,258 L186,222Z" fill="#8a4a20" stroke="#111" stroke-width="2"/>
-      <rect x="162" y="228" width="30" height="4" fill="#F5C842" stroke="#111" stroke-width=".5"/>
-      <rect x="162" y="246" width="30" height="4" fill="#c84020" stroke="#111" stroke-width=".5"/>
-      <ellipse cx="163" cy="264" rx="11" ry="5" fill="#6a3a18" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="179" cy="264" rx="11" ry="5" fill="#6a3a18" stroke="#111" stroke-width="1.5"/>
-      <rect x="165" y="214" width="13" height="10" fill="#9a6030" stroke="#111" stroke-width="1"/>
-      <ellipse cx="171" cy="200" rx="19" ry="20" fill="#9a6030" stroke="#111" stroke-width="2.5"/>
-      <rect x="154" y="183" width="36" height="10" rx="3" fill="#8a3010" stroke="#111" stroke-width="2"/>
-      <path d="M163,183 Q157,156 159,142 Q163,160 166,183" fill="#c84020" stroke="#8a2010" stroke-width="1"/>
-      <path d="M171,183 Q169,149 172,134 Q174,152 176,183" fill="#F5C842" stroke="#c8a020" stroke-width="1"/>
-      <path d="M179,183 Q183,157 182,143 Q179,161 177,183" fill="white" stroke="#bbb" stroke-width="1"/>
-      <ellipse cx="165" cy="200" rx="4.5" ry="4.5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="177" cy="200" rx="4.5" ry="4.5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <circle cx="165" cy="201" r="2.8" fill="#3a1a08"/>
-      <circle cx="177" cy="201" r="2.8" fill="#3a1a08"/>
-      <circle cx="166" cy="199" r="1" fill="white"/>
-      <circle cx="178" cy="199" r="1" fill="white"/>
-      <path d="M161,195 Q165,192 169,195" fill="none" stroke="#3a1a08" stroke-width="1.5"/>
-      <path d="M173,195 Q177,192 181,195" fill="none" stroke="#3a1a08" stroke-width="1.5"/>
-      <path d="M164,214 Q171,220 178,214" fill="none" stroke="#111" stroke-width="2"/>
-      <!-- arm pointing at river -->
-      <line x1="186" y1="230" x2="220" y2="256" stroke="#8a4a20" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="224" cy="259" rx="7" ry="6" fill="#9a6030" stroke="#111" stroke-width="1.5"/>
-      <!-- other arm -->
-      <line x1="154" y1="230" x2="130" y2="218" stroke="#8a4a20" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="126" cy="215" rx="7" ry="6" fill="#9a6030" stroke="#111" stroke-width="1.5"/>
-      <!-- ── LAYLA (right, listening) ── -->
-      <rect x="282" y="226" width="12" height="28" rx="5" fill="#1a3a7a" stroke="#111" stroke-width="1.5"/>
-      <rect x="297" y="226" width="12" height="28" rx="5" fill="#1a3a7a" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="288" cy="256" rx="10" ry="5" fill="#2a1808" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="303" cy="256" rx="10" ry="5" fill="#2a1808" stroke="#111" stroke-width="1.5"/>
-      <rect x="279" y="190" width="30" height="38" rx="5" fill="#3a6ec8" stroke="#111" stroke-width="2"/>
-      <line x1="279" y1="200" x2="258" y2="214" stroke="#3a6ec8" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="254" cy="217" rx="7" ry="6" fill="#f0b080" stroke="#111" stroke-width="1.5"/>
-      <line x1="309" y1="200" x2="326" y2="214" stroke="#3a6ec8" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="330" cy="217" rx="7" ry="6" fill="#f0b080" stroke="#111" stroke-width="1.5"/>
-      <rect x="287" y="182" width="13" height="10" fill="#f0b080" stroke="#111" stroke-width="1"/>
-      <ellipse cx="294" cy="166" rx="19" ry="20" fill="#f0b080" stroke="#111" stroke-width="2.5"/>
-      <path d="M273,159 Q271,178 274,196 Q294,203 314,196 Q317,178 315,159 Q306,147 294,145 Q282,147 273,159Z" fill="#c850a0" stroke="#111" stroke-width="2.5"/>
-      <ellipse cx="294" cy="156" rx="22" ry="12" fill="#c850a0" stroke="#111" stroke-width="2"/>
-      <ellipse cx="288" cy="166" rx="4.5" ry="5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="300" cy="166" rx="4.5" ry="5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <circle cx="288" cy="167" r="2.8" fill="#2a1808"/>
-      <circle cx="300" cy="167" r="2.8" fill="#2a1808"/>
-      <circle cx="289" cy="165" r="1" fill="white"/>
-      <circle cx="301" cy="165" r="1" fill="white"/>
-      <path d="M283,160 Q288,157 293,160" fill="none" stroke="#2a1808" stroke-width="1.8"/>
-      <path d="M295,160 Q300,157 305,160" fill="none" stroke="#2a1808" stroke-width="1.8"/>
-      <path d="M287,177 Q294,181 301,177" fill="none" stroke="#111" stroke-width="2"/>
-      <!-- ── SPEECH BUBBLES ── -->
-      <g transform="translate(10,12)">
-        <rect x="0" y="0" width="280" height="88" rx="13" fill="white" stroke="#111" stroke-width="2.5"/>
-        <polygon points="135,88 121,104 155,88" fill="#111"/>
-        <polygon points="137,86 123,102 153,86" fill="white"/>
-        <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
-          <tspan x="268" y="24" text-anchor="end" direction="rtl">نهرنا يمنحنا كل شيء:</tspan>
-          <tspan x="268" y="44" text-anchor="end" direction="rtl">الأسماك، والماء، والطريق</tspan>
-          <tspan x="268" y="64" text-anchor="end" direction="rtl">للتجارة مع القبائل الأخرى.</tspan>
-          <tspan x="268" y="84" text-anchor="end" direction="rtl">لقد عشنا هنا ١٠٠٠٠ سنة!</tspan>
-        </text></g>
-        <g class="en-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="600">
-          <tspan x="12" y="24">Our river gives us everything:</tspan>
-          <tspan x="12" y="44">fish, water, and the path to</tspan>
-          <tspan x="12" y="64">trade with other peoples.</tspan>
-          <tspan x="12" y="84">We have lived here 10,000 years!</tspan>
-        </text></g>
-        <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
-          <tspan x="268" y="24" text-anchor="end" direction="rtl">زموږ سیند موږ ته هرڅه راکوي:</tspan>
-          <tspan x="268" y="46" text-anchor="end" direction="rtl">کب، اوبه، او د سوداګرۍ لار.</tspan>
-          <tspan x="268" y="68" text-anchor="end" direction="rtl">موږ دلته ۱۰۰۰۰ کاله ژوند کړی!</tspan>
-        </text></g>
-      </g>
-      <!-- Layla bubble -->
-      <g transform="translate(240,118)">
-        <rect x="0" y="0" width="185" height="52" rx="11" fill="#fffbe8" stroke="#111" stroke-width="2.5"/>
-        <polygon points="30,0 18,-14 50,0" fill="#111"/>
-        <polygon points="32,-1 20,-13 48,-1" fill="#fffbe8"/>
-        <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
-          <tspan x="173" y="22" text-anchor="end" direction="rtl">مثل نهر النيل في</tspan>
-          <tspan x="173" y="42" text-anchor="end" direction="rtl">بلادنا يا أنيتا!</tspan>
-        </text></g>
-        <g class="en-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="600">
-          <tspan x="12" y="22">Just like the Nile</tspan>
-          <tspan x="12" y="42">back home, Anita!</tspan>
-        </text></g>
-        <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
-          <tspan x="173" y="22" text-anchor="end" direction="rtl">لکه د نیل سیند</tspan>
-          <tspan x="173" y="42" text-anchor="end" direction="rtl">زموږ هیواد کې، انیتا!</tspan>
-        </text></g>
-      </g>
-      <!-- caption -->
-      <rect x="0" y="320" width="436" height="20" fill="#111"/>
-      <g class="ar-svg"><text x="424" y="334" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">أنيتا تعلّم ليلى وزاك عن حياة شعبها</text></g>
-      <g class="en-svg"><text x="12" y="334" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">Anita teaches Layla and Zak about her people's life</text></g>
-      <g class="ps-svg"><text x="424" y="334" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">انیتا لیلا او زاک ته د خپلو خلکو ژوند زده کوي</text></g>
-    </svg>
-    </div>
+  <!-- Panel 3: Vortex -->
+  <div class="panel w62">
+  <svg viewBox="0 0 494 320" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="vbg" cx="50%" cy="55%"><stop offset="0%" stop-color="#6020E0"/><stop offset="50%" stop-color="#1A0880"/><stop offset="100%" stop-color="#050218"/></radialGradient></defs>
+    <rect width="494" height="320" fill="url(#vbg)"/>
+    <!-- Speed lines -->
+    <g opacity=".25">
+    <line x1="247" y1="165" x2="0" y2="0" stroke="white" stroke-width="1.5"/>
+    <line x1="247" y1="165" x2="100" y2="0" stroke="white" stroke-width="1"/>
+    <line x1="247" y1="165" x2="200" y2="0" stroke="white" stroke-width="1.5"/>
+    <line x1="247" y1="165" x2="300" y2="0" stroke="white" stroke-width="1"/>
+    <line x1="247" y1="165" x2="400" y2="0" stroke="white" stroke-width="1.5"/>
+    <line x1="247" y1="165" x2="494" y2="0" stroke="white" stroke-width="1"/>
+    <line x1="247" y1="165" x2="494" y2="80" stroke="white" stroke-width="1.5"/>
+    <line x1="247" y1="165" x2="494" y2="200" stroke="white" stroke-width="1"/>
+    <line x1="247" y1="165" x2="494" y2="320" stroke="white" stroke-width="1.5"/>
+    <line x1="247" y1="165" x2="350" y2="320" stroke="white" stroke-width="1"/>
+    <line x1="247" y1="165" x2="247" y2="320" stroke="white" stroke-width="1.5"/>
+    <line x1="247" y1="165" x2="150" y2="320" stroke="white" stroke-width="1"/>
+    <line x1="247" y1="165" x2="50" y2="320" stroke="white" stroke-width="1.5"/>
+    <line x1="247" y1="165" x2="0" y2="220" stroke="white" stroke-width="1"/>
+    <line x1="247" y1="165" x2="0" y2="110" stroke="white" stroke-width="1.5"/>
+    </g>
+    <!-- Rings -->
+    <ellipse cx="247" cy="165" rx="220" ry="148" fill="none" stroke="#8040FF" stroke-width="2" opacity=".35" stroke-dasharray="14 8"/>
+    <ellipse cx="247" cy="165" rx="180" ry="120" fill="none" stroke="#4080FF" stroke-width="2" opacity=".4" stroke-dasharray="10 6"/>
+    <ellipse cx="247" cy="165" rx="140" ry="92" fill="none" stroke="#40C0FF" stroke-width="2.5" opacity=".45" stroke-dasharray="8 5"/>
+    <ellipse cx="247" cy="165" rx="100" ry="65" fill="none" stroke="#FFD030" stroke-width="3" opacity=".6" stroke-dasharray="6 4"/>
+    <ellipse cx="247" cy="165" rx="60" ry="38" fill="none" stroke="#FFD030" stroke-width="3.5" opacity=".8"/>
+    <circle cx="247" cy="165" r="22" fill="#FFD030" opacity=".3"/>
+    <circle cx="247" cy="165" r="12" fill="#FFD030" opacity=".5"/>
+    <circle cx="30" cy="30" r="2.5" fill="white" opacity=".8"/><circle cx="460" cy="20" r="2" fill="white" opacity=".7"/>
+    <circle cx="18" cy="200" r="2" fill="#A0D0FF" opacity=".8"/><circle cx="478" cy="240" r="2.5" fill="#A0D0FF" opacity=".7"/>
+    <!-- Layla flying -->
+    <g transform="translate(136,122) rotate(-22)">
+      <rect x="-14" y="-26" width="28" height="36" rx="5" fill="#2B5EC8" stroke="#111" stroke-width="2.5"/>
+      <ellipse cx="0" cy="-42" rx="20" ry="22" fill="#F4AE78" stroke="#111" stroke-width="2.5"/>
+      <path d="M-22,-52 Q-24,-30 -20,-14 Q0,-8 20,-14 Q24,-30 22,-52 Q12,-62 0,-64 Q-12,-62 -22,-52Z" fill="#E03AA8" stroke="#111" stroke-width="2.5"/>
+      <ellipse cx="-7" cy="-44" rx="5" ry="5.5" fill="white" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="7" cy="-44" rx="5" ry="5.5" fill="white" stroke="#111" stroke-width="1.5"/>
+      <circle cx="-7" cy="-43" r="3" fill="#111"/><circle cx="7" cy="-43" r="3" fill="#111"/>
+      <circle cx="-5" cy="-46" r="1.2" fill="white"/><circle cx="9" cy="-46" r="1.2" fill="white"/>
+      <path d="M-6,-34 Q0,-29 6,-34" fill="none" stroke="#111" stroke-width="2"/>
+      <line x1="-14" y1="-18" x2="-30" y2="-8" stroke="#2B5EC8" stroke-width="10" stroke-linecap="round"/>
+      <line x1="14" y1="-18" x2="30" y2="-8" stroke="#2B5EC8" stroke-width="10" stroke-linecap="round"/>
+      <line x1="-6" y1="10" x2="-10" y2="26" stroke="#1A3888" stroke-width="9" stroke-linecap="round"/>
+      <line x1="6" y1="10" x2="10" y2="26" stroke="#1A3888" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <!-- Zak flying -->
+    <g transform="translate(354,118) rotate(18)">
+      <rect x="-14" y="-26" width="28" height="36" rx="5" fill="#963020" stroke="#111" stroke-width="2.5"/>
+      <ellipse cx="0" cy="-42" rx="20" ry="22" fill="#CC7A50" stroke="#111" stroke-width="2.5"/>
+      <ellipse cx="0" cy="-62" rx="24" ry="10" fill="#A08040" stroke="#111" stroke-width="2"/>
+      <rect x="-22" y="-66" width="44" height="12" rx="5" fill="#907030" stroke="#111" stroke-width="2"/>
+      <ellipse cx="-7" cy="-44" rx="5.5" ry="6" fill="white" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="7" cy="-44" rx="5.5" ry="6" fill="white" stroke="#111" stroke-width="1.5"/>
+      <circle cx="-7" cy="-43" r="3.2" fill="#111"/><circle cx="7" cy="-43" r="3.2" fill="#111"/>
+      <circle cx="-5" cy="-46" r="1.2" fill="white"/><circle cx="9" cy="-46" r="1.2" fill="white"/>
+      <ellipse cx="0" cy="-34" rx="5" ry="4" fill="#C04040" stroke="#111" stroke-width="1.5"/>
+      <line x1="-14" y1="-18" x2="-32" y2="-32" stroke="#963020" stroke-width="10" stroke-linecap="round"/>
+      <line x1="14" y1="-18" x2="32" y2="-32" stroke="#963020" stroke-width="10" stroke-linecap="round"/>
+      <line x1="-6" y1="10" x2="-10" y2="26" stroke="#7A2810" stroke-width="9" stroke-linecap="round"/>
+      <line x1="6" y1="10" x2="10" y2="26" stroke="#7A2810" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <!-- BIG SFX -->
+    <text x="247" y="56" text-anchor="middle" font-family="'Bangers',cursive" font-size="56" fill="#FFD030" stroke="#111" stroke-width="4" paint-order="stroke" letter-spacing="3">WHOOOOSH!</text>
+    <!-- Bubbles -->
+    <g transform="translate(8,72)">
+      <rect x="0" y="0" width="148" height="50" rx="10" fill="white" stroke="#111" stroke-width="2.5"/>
+      <polygon points="114,50 100,64 128,50" fill="#111"/>
+      <polygon points="116,48 102,62 126,48" fill="white"/>
+      <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
+        <tspan x="136" y="20" text-anchor="end" direction="rtl">يا إلهي!</tspan>
+        <tspan x="136" y="40" text-anchor="end" direction="rtl">أين نحن؟!</tspan>
+      </text></g>
+      <g class="en-svg"><text font-family="'Comic Neue',Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
+        <tspan x="12" y="20">Oh no!!</tspan>
+        <tspan x="12" y="40">Where are we?!</tspan>
+      </text></g>
+      <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
+        <tspan x="136" y="20" text-anchor="end" direction="rtl">یا الله!</tspan>
+        <tspan x="136" y="40" text-anchor="end" direction="rtl">چیرته یو؟!</tspan>
+      </text></g>
+    </g>
+    <g transform="translate(334,72)">
+      <rect x="0" y="0" width="152" height="50" rx="10" fill="white" stroke="#111" stroke-width="2.5"/>
+      <polygon points="32,50 18,64 46,50" fill="#111"/>
+      <polygon points="34,48 20,62 44,48" fill="white"/>
+      <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
+        <tspan x="140" y="20" text-anchor="end" direction="rtl">الخريطة تأخذنا</tspan>
+        <tspan x="140" y="40" text-anchor="end" direction="rtl">للعام ١٦٠٠!</tspan>
+      </text></g>
+      <g class="en-svg"><text font-family="'Comic Neue',Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
+        <tspan x="12" y="20">The map goes</tspan>
+        <tspan x="12" y="40">to year 1600!</tspan>
+      </text></g>
+      <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
+        <tspan x="140" y="20" text-anchor="end" direction="rtl">نقشه موږ</tspan>
+        <tspan x="140" y="40" text-anchor="end" direction="rtl">۱۶۰۰ ته وړي!</tspan>
+      </text></g>
+    </g>
+    <rect x="0" y="300" width="494" height="20" fill="#111"/>
+    <g class="ar-svg"><text x="480" y="314" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#CCC">الخريطة تحملهما عبر الزمن... ٤٠٠ سنة للوراء!</text></g>
+    <g class="en-svg"><text x="12" y="314" font-family="'Comic Neue',Cairo,sans-serif" font-size="11" fill="#CCC">The map pulls them 400 years back in time!</text></g>
+    <g class="ps-svg"><text x="480" y="314" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#CCC">نقشه دوی ۴۰۰ کاله شاته وخت کې وړي!</text></g>
+  </svg>
+  </div></div>
 
-    <!-- PANEL 6: Farewell / return -->
-    <div class="panel w45">
-    <svg viewBox="0 0 324 340" xmlns="http://www.w3.org/2000/svg">
-      <!-- warm sunset bg -->
-      <rect width="324" height="340" fill="#f0c070"/>
-      <rect x="0" y="0" width="324" height="200" fill="url(#sunset)"/>
-      <defs>
-        <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#e07030"/>
-          <stop offset="50%" stop-color="#f0a850"/>
-          <stop offset="100%" stop-color="#f8d890"/>
-        </linearGradient>
-      </defs>
-      <!-- sun -->
-      <circle cx="162" cy="195" r="42" fill="#F5C842" opacity=".4"/>
-      <circle cx="162" cy="198" r="28" fill="#F5C842" opacity=".5"/>
-      <!-- ground -->
-      <rect x="0" y="205" width="324" height="135" fill="#3a7a1a"/>
-      <!-- trees silhouette -->
-      <rect x="8" y="120" width="8" height="98" fill="#2a1808"/>
-      <ellipse cx="12" cy="108" rx="26" ry="36" fill="#1a4a10"/>
-      <rect x="298" y="115" width="8" height="103" fill="#2a1808"/>
-      <ellipse cx="302" cy="103" rx="28" ry="38" fill="#1a4a10"/>
-      <!-- river strip -->
-      <path d="M0,252 Q162,242 324,250 L324,275 Q162,283 0,275Z" fill="#4a9fd4" opacity=".75"/>
-      <!-- ── LAYLA (left, waving) ── -->
-      <rect x="68" y="224" width="11" height="26" rx="5" fill="#1a3a7a" stroke="#111" stroke-width="1.5"/>
-      <rect x="81" y="224" width="11" height="26" rx="5" fill="#1a3a7a" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="73" cy="252" rx="9" ry="4" fill="#2a1808" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="86" cy="252" rx="9" ry="4" fill="#2a1808" stroke="#111" stroke-width="1.5"/>
-      <rect x="65" y="190" width="29" height="36" rx="5" fill="#3a6ec8" stroke="#111" stroke-width="2"/>
-      <!-- arm waving high -->
-      <line x1="65" y1="199" x2="46" y2="178" stroke="#3a6ec8" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="43" cy="174" rx="7" ry="6" fill="#f0b080" stroke="#111" stroke-width="1.5"/>
-      <!-- other arm holding map -->
-      <line x1="94" y1="199" x2="112" y2="210" stroke="#3a6ec8" stroke-width="10" stroke-linecap="round"/>
-      <!-- map glowing -->
-      <ellipse cx="124" cy="216" rx="28" ry="20" fill="#F5C842" opacity=".3"/>
-      <rect x="108" y="207" width="44" height="32" rx="4" fill="#F5C842" stroke="#8a5020" stroke-width="2"/>
-      <rect x="111" y="210" width="38" height="26" rx="2" fill="#fef0a0"/>
-      <circle cx="130" cy="223" r="5" fill="#c84020" opacity=".8"/>
-      <circle cx="108" cy="207" r="3" fill="#F5C842" opacity=".9"/>
-      <circle cx="152" cy="209" r="2.5" fill="#F5C842" opacity=".8"/>
-      <circle cx="152" cy="239" r="3" fill="#F5C842" opacity=".7"/>
-      <rect x="73" y="182" width="12" height="10" fill="#f0b080" stroke="#111" stroke-width="1"/>
-      <ellipse cx="79" cy="167" rx="18" ry="19" fill="#f0b080" stroke="#111" stroke-width="2.5"/>
-      <path d="M59,160 Q57,178 60,195 Q79,202 98,195 Q101,178 99,160 Q91,149 79,147 Q67,149 59,160Z" fill="#c850a0" stroke="#111" stroke-width="2.5"/>
-      <ellipse cx="79" cy="157" rx="21" ry="11" fill="#c850a0" stroke="#111" stroke-width="2"/>
-      <ellipse cx="73" cy="167" rx="4.5" ry="5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="85" cy="167" rx="4.5" ry="5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <circle cx="73" cy="168" r="2.8" fill="#2a1808"/>
-      <circle cx="85" cy="168" r="2.8" fill="#2a1808"/>
-      <circle cx="74" cy="166" r="1" fill="white"/>
-      <circle cx="86" cy="166" r="1" fill="white"/>
-      <path d="M68,161 Q73,158 78,161" fill="none" stroke="#2a1808" stroke-width="1.8"/>
-      <path d="M80,161 Q85,158 90,161" fill="none" stroke="#2a1808" stroke-width="1.8"/>
-      <!-- happy closed eyes (squinting smile) -->
-      <path d="M69,167 Q73,163 77,167" fill="none" stroke="#2a1808" stroke-width="2"/>
-      <path d="M81,167 Q85,163 89,167" fill="none" stroke="#2a1808" stroke-width="2"/>
-      <path d="M72,175 Q79,181 86,175" fill="none" stroke="#111" stroke-width="2.2"/>
-      <!-- ── ANITA (right, warm farewell) ── -->
-      <path d="M206,222 L202,256 L220,260 L238,256 L234,222Z" fill="#8a4a20" stroke="#111" stroke-width="2"/>
-      <rect x="209" y="228" width="28" height="4" fill="#F5C842"/>
-      <rect x="209" y="245" width="28" height="4" fill="#c84020"/>
-      <ellipse cx="208" cy="262" rx="11" ry="5" fill="#6a3a18" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="224" cy="262" rx="11" ry="5" fill="#6a3a18" stroke="#111" stroke-width="1.5"/>
-      <rect x="213" y="214" width="12" height="10" fill="#9a6030" stroke="#111" stroke-width="1"/>
-      <ellipse cx="219" cy="200" rx="19" ry="19" fill="#9a6030" stroke="#111" stroke-width="2.5"/>
-      <rect x="202" y="183" width="36" height="10" rx="3" fill="#8a3010" stroke="#111" stroke-width="2"/>
-      <path d="M211,183 Q205,157 207,143 Q211,161 214,183" fill="#c84020" stroke="#8a2010" stroke-width="1"/>
-      <path d="M219,183 Q217,150 220,135 Q222,153 225,183" fill="#F5C842" stroke="#c8a020" stroke-width="1"/>
-      <path d="M227,183 Q231,158 230,144 Q227,162 225,183" fill="white" stroke="#bbb" stroke-width="1"/>
-      <ellipse cx="213" cy="200" rx="4.5" ry="4.5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <ellipse cx="225" cy="200" rx="4.5" ry="4.5" fill="white" stroke="#111" stroke-width="1.5"/>
-      <circle cx="213" cy="201" r="2.8" fill="#3a1a08"/>
-      <circle cx="225" cy="201" r="2.8" fill="#3a1a08"/>
-      <!-- squinting smile for Anita too -->
-      <path d="M209,196 Q213,193 217,196" fill="none" stroke="#3a1a08" stroke-width="2"/>
-      <path d="M221,196 Q225,193 229,196" fill="none" stroke="#3a1a08" stroke-width="2"/>
-      <path d="M212,213 Q219,219 226,213" fill="none" stroke="#111" stroke-width="2.2"/>
-      <!-- arm touching Layla's shoulder -->
-      <line x1="202" y1="228" x2="168" y2="210" stroke="#8a4a20" stroke-width="10" stroke-linecap="round"/>
-      <ellipse cx="164" cy="207" rx="7" ry="6" fill="#9a6030" stroke="#111" stroke-width="1.5"/>
-      <line x1="238" y1="228" x2="258" y2="240" stroke="#8a4a20" stroke-width="10" stroke-linecap="round"/>
-      <!-- bubble - Anita farewell -->
-      <g transform="translate(8,12)">
-        <rect x="0" y="0" width="306" height="88" rx="12" fill="white" stroke="#111" stroke-width="2.5"/>
-        <polygon points="148,88 134,104 167,88" fill="#111"/>
-        <polygon points="150,86 136,102 165,86" fill="white"/>
-        <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
-          <tspan x="294" y="24" text-anchor="end" direction="rtl">هذه الأرض دائماً رحّبت</tspan>
-          <tspan x="294" y="44" text-anchor="end" direction="rtl">بالقادمين الجدد.</tspan>
-          <tspan x="294" y="64" text-anchor="end" direction="rtl">أنتم الآن جزء من</tspan>
-          <tspan x="294" y="84" text-anchor="end" direction="rtl">تاريخها الطويل! ❤️</tspan>
-        </text></g>
-        <g class="en-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="600">
-          <tspan x="12" y="24">This land has always</tspan>
-          <tspan x="12" y="44">welcomed newcomers.</tspan>
-          <tspan x="12" y="64">You are now part of</tspan>
-          <tspan x="12" y="84">its long history! ❤️</tspan>
-        </text></g>
-        <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
-          <tspan x="294" y="24" text-anchor="end" direction="rtl">دا ځمکه تل نویو راتلونکو</tspan>
-          <tspan x="294" y="46" text-anchor="end" direction="rtl">ته ښه راغلاست ویلي.</tspan>
-          <tspan x="294" y="68" text-anchor="end" direction="rtl">تاسو اوس د اوږد تاریخ</tspan>
-          <tspan x="294" y="88" text-anchor="end" direction="rtl">برخه یاست! ❤️</tspan>
-        </text></g>
-      </g>
-      <!-- caption -->
-      <rect x="0" y="320" width="324" height="20" fill="#111"/>
-      <g class="ar-svg"><text x="312" y="334" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">وداعاً أنيتا! إلى اللقاء...</text></g>
-      <g class="en-svg"><text x="12" y="334" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">Goodbye Anita! Until we meet again...</text></g>
-      <g class="ps-svg"><text x="312" y="334" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#ddd">خداحافظه انیتا! بیا به لیدنه وشي...</text></g>
-    </svg>
-    </div>
-    </div>
+  <!-- PANEL 4: ENO RIVER full width -->
+  <div class="panel-row">
+  <div class="panel full">
+  <svg viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1A2A6A"/><stop offset="40%" stop-color="#5888C8"/>
+        <stop offset="80%" stop-color="#90C8E8"/><stop offset="100%" stop-color="#C8E8F8"/>
+      </linearGradient>
+      <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#58B8E0"/><stop offset="100%" stop-color="#3898C8"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="440" fill="url(#dsky)"/>
+    <!-- Sun -->
+    <circle cx="400" cy="240" r="80" fill="#FFE860" opacity=".15"/>
+    <circle cx="400" cy="244" r="52" fill="#FFE060" opacity=".2"/>
+    <circle cx="400" cy="248" r="32" fill="#FFE060" opacity=".3"/>
+    <!-- Ground -->
+    <rect x="0" y="230" width="800" height="210" fill="#2A6A12"/>
+    <rect x="0" y="248" width="800" height="192" fill="#206010"/>
+    <!-- River -->
+    <path d="M0,296 Q200,278 400,285 Q600,292 800,278 L800,342 Q600,354 400,348 Q200,354 0,342Z" fill="url(#riv)" opacity=".9"/>
+    <line x1="60" y1="315" x2="104" y2="311" stroke="white" stroke-width="1.5" opacity=".5"/>
+    <line x1="320" y1="307" x2="364" y2="304" stroke="white" stroke-width="1.5" opacity=".5"/>
+    <line x1="558" y1="311" x2="596" y2="308" stroke="white" stroke-width="1.5" opacity=".5"/>
+    <!-- Mist -->
+    <ellipse cx="200" cy="268" rx="148" ry="22" fill="white" opacity=".1"/>
+    <ellipse cx="600" cy="260" rx="138" ry="20" fill="white" opacity=".09"/>
+    <!-- Trees L -->
+    <rect x="8" y="100" width="16" height="162" fill="#3A1808"/><ellipse cx="16" cy="84" rx="52" ry="64" fill="#1A5010"/>
+    <ellipse cx="8" cy="96" rx="36" ry="50" fill="#226018"/>
+    <rect x="74" y="112" width="14" height="140" fill="#3A1808"/><ellipse cx="81" cy="96" rx="48" ry="60" fill="#1C5412"/>
+    <rect x="130" y="120" width="12" height="132" fill="#3A1808"/><ellipse cx="136" cy="106" rx="40" ry="52" fill="#206016"/>
+    <!-- Trees R -->
+    <rect x="670" y="100" width="16" height="162" fill="#3A1808"/><ellipse cx="678" cy="84" rx="54" ry="66" fill="#1A5010"/>
+    <rect x="730" y="108" width="14" height="154" fill="#3A1808"/><ellipse cx="737" cy="92" rx="50" ry="62" fill="#1C5412"/>
+    <rect x="770" y="118" width="12" height="144" fill="#3A1808"/><ellipse cx="776" cy="104" rx="40" ry="52" fill="#1E5814"/>
+    <!-- Huts -->
+    <polygon points="168,262 195,224 222,262" fill="#6A3818"/>
+    <rect x="172" y="262" width="46" height="26" fill="#B06030" stroke="#111" stroke-width="2"/>
+    <rect x="186" y="266" width="14" height="22" fill="#3A1808" stroke="#111" stroke-width="1.5"/>
+    <polygon points="578,260 604,222 630,260" fill="#6A3818"/>
+    <rect x="582" y="260" width="44" height="26" fill="#B06030" stroke="#111" stroke-width="2"/>
+    <rect x="596" y="264" width="14" height="22" fill="#3A1808" stroke="#111" stroke-width="1.5"/>
+    <!-- Fire -->
+    <ellipse cx="398" cy="278" rx="18" ry="6" fill="#2A1808"/>
+    <circle cx="398" cy="269" r="12" fill="#E08020" opacity=".9"/>
+    <circle cx="398" cy="266" r="8" fill="#F5A020"/>
+    <circle cx="398" cy="264" r="5" fill="#FFE020"/>
+    <ellipse cx="398" cy="265" rx="18" ry="14" fill="#FF8020" opacity=".15"/>
 
-  </div><!-- .spread -->
-</div><!-- .comic-page -->
-</div><!-- #ep1 -->
+    <!-- ANITA center large -->
+    <path d="M340,262 L332,340 L360,347 L400,350 L440,347 L468,340 L460,262 Q438,248 400,244 Q362,248 340,262Z" fill="#7A3810" stroke="#111" stroke-width="3.5"/>
+    <rect x="346" y="278" width="108" height="8" fill="#FFD030" stroke="#111" stroke-width="1"/>
+    <rect x="346" y="304" width="108" height="8" fill="#C82010" stroke="#111" stroke-width="1"/>
+    <ellipse cx="360" cy="350" rx="20" ry="8" fill="#5A2E10" stroke="#111" stroke-width="2.5"/>
+    <ellipse cx="440" cy="350" rx="20" ry="8" fill="#5A2E10" stroke="#111" stroke-width="2.5"/>
+    <path d="M388,244 Q388,228 398,224 Q408,220 410,228 Q412,238 410,244Z" fill="#8A5020" stroke="#111" stroke-width="2.5"/>
+    <ellipse cx="400" cy="188" rx="76" ry="82" fill="#8A5020" stroke="#111" stroke-width="4"/>
+    <rect x="326" y="170" width="148" height="14" rx="5" fill="#7A2808" stroke="#111" stroke-width="3"/>
+    <path d="M358,170 Q350,130 354,108 Q360,128 364,170" fill="#C82010" stroke="#8A2000" stroke-width="1.5"/>
+    <path d="M372,170 Q367,120 372,96 Q376,118 380,170" fill="#FFD030" stroke="#C8A000" stroke-width="1.5"/>
+    <path d="M386,170 Q382,110 386,84 Q390,108 394,170" fill="white" stroke="#AAA" stroke-width="1.5"/>
+    <path d="M400,170 Q396,112 400,86 Q404,110 408,170" fill="#FFD030" stroke="#C8A000" stroke-width="1.5"/>
+    <path d="M414,170 Q418,110 414,84 Q410,108 406,170" fill="white" stroke="#AAA" stroke-width="1.5"/>
+    <path d="M428,170 Q432,120 427,96 Q423,118 420,170" fill="#FFD030" stroke="#C8A000" stroke-width="1.5"/>
+    <path d="M442,170 Q448,130 444,108 Q438,128 436,170" fill="#C82010" stroke="#8A2000" stroke-width="1.5"/>
+    <ellipse cx="356" cy="108" rx="5" ry="8" fill="#111"/><ellipse cx="374" cy="96" rx="5" ry="8" fill="#111"/>
+    <ellipse cx="388" cy="84" rx="5" ry="8" fill="#111"/><ellipse cx="400" cy="86" rx="5" ry="8" fill="#111"/>
+    <ellipse cx="412" cy="84" rx="5" ry="8" fill="#111"/><ellipse cx="426" cy="96" rx="5" ry="8" fill="#111"/>
+    <ellipse cx="444" cy="108" rx="5" ry="8" fill="#111"/>
+    <circle cx="376" cy="228" r="4" fill="#E88020"/><circle cx="388" cy="232" r="4" fill="#C82010"/>
+    <circle cx="400" cy="234" r="4" fill="#2A80C0"/><circle cx="412" cy="232" r="4" fill="#C82010"/>
+    <circle cx="424" cy="228" r="4" fill="#E88020"/>
+    <!-- Anita eyes -->
+    <path d="M364,182 Q372,166 386,164 Q402,164 408,180 Q404,198 382,200 Q362,198 364,182Z" fill="white" stroke="#111" stroke-width="2.5"/>
+    <circle cx="386" cy="181" r="11" fill="#5A2808"/><circle cx="386" cy="181" r="6" fill="#111"/>
+    <circle cx="391" cy="176" r="3" fill="white"/>
+    <path d="M392,178 Q404,164 412,180 Q408,198 394,200 Q378,198 392,178Z" fill="white" stroke="#111" stroke-width="2.5"/>
+    <circle cx="404" cy="181" r="11" fill="#5A2808"/><circle cx="404" cy="181" r="6" fill="#111"/>
+    <circle cx="409" cy="176" r="3" fill="white"/>
+    <path d="M360,168 Q374,158 388,164" fill="none" stroke="#2A1008" stroke-width="4" stroke-linecap="round"/>
+    <path d="M402,164 Q416,158 428,168" fill="none" stroke="#2A1008" stroke-width="4" stroke-linecap="round"/>
+    <path d="M392,200 Q400,212 408,200" fill="none" stroke="#6A3010" stroke-width="3" stroke-linecap="round"/>
+    <path d="M370,220 Q388,238 400,240 Q412,238 430,220" fill="#E0A080" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M376,228 Q400,240 424,228 L424,234 Q400,244 376,234Z" fill="white"/>
+    <!-- Arms wide open -->
+    <path d="M340,268 Q308,250 278,238 Q268,234 266,244 Q268,254 280,256 Q308,264 340,280Z" fill="#7A3810" stroke="#111" stroke-width="3"/>
+    <ellipse cx="264" cy="246" rx="16" ry="14" fill="#8A5020" stroke="#111" stroke-width="3"/>
+    <path d="M460,268 Q492,250 522,238 Q532,234 534,244 Q532,254 520,256 Q492,264 460,280Z" fill="#7A3810" stroke="#111" stroke-width="3"/>
+    <ellipse cx="536" cy="246" rx="16" ry="14" fill="#8A5020" stroke="#111" stroke-width="3"/>
 
-<!-- EPISODE 2 PLACEHOLDER -->
+    <!-- Layla landing left -->
+    <g transform="translate(178,230)">
+      <rect x="-10" y="48" width="14" height="38" rx="5" fill="#1A3888" stroke="#111" stroke-width="2"/>
+      <rect x="6" y="48" width="14" height="38" rx="5" fill="#1A3888" stroke="#111" stroke-width="2"/>
+      <path d="M-18,16 Q-20,40 -18,50 L28,50 Q30,40 28,16 Q20,6 5,4 Q-10,6 -18,16Z" fill="#2B5EC8" stroke="#111" stroke-width="2.5"/>
+      <line x1="-18" y1="24" x2="-35" y2="36" stroke="#2B5EC8" stroke-width="9" stroke-linecap="round"/>
+      <line x1="28" y1="24" x2="44" y2="36" stroke="#2B5EC8" stroke-width="9" stroke-linecap="round"/>
+      <rect x="-3" y="6" width="11" height="10" fill="#F4AE78" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="3" cy="-10" rx="18" ry="20" fill="#F4AE78" stroke="#111" stroke-width="2.5"/>
+      <path d="M-20,-16 Q-22,4 -18,18 Q3,25 24,18 Q28,4 26,-16 Q18,-28 3,-30 Q-12,-28 -20,-16Z" fill="#E03AA8" stroke="#111" stroke-width="2.5"/>
+      <ellipse cx="3" cy="-18" rx="22" ry="10" fill="#B02888" stroke="#111" stroke-width="2"/>
+      <ellipse cx="-4" cy="-11" rx="5" ry="5.5" fill="white" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="10" cy="-11" rx="5" ry="5.5" fill="white" stroke="#111" stroke-width="1.5"/>
+      <circle cx="-4" cy="-10" r="3" fill="#111"/><circle cx="10" cy="-10" r="3" fill="#111"/>
+      <circle cx="-2" cy="-13" r="1.3" fill="white"/><circle cx="12" cy="-13" r="1.3" fill="white"/>
+      <path d="M-9,-20 Q-2,-26 5,-20" fill="none" stroke="#5A1808" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M7,-20 Q14,-26 20,-20" fill="none" stroke="#5A1808" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-6,0 Q3,6 12,0" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Zak landing right -->
+    <g transform="translate(614,230)">
+      <rect x="-10" y="48" width="14" height="38" rx="5" fill="#5A3818" stroke="#111" stroke-width="2"/>
+      <rect x="6" y="48" width="14" height="38" rx="5" fill="#5A3818" stroke="#111" stroke-width="2"/>
+      <path d="M-18,16 Q-20,40 -18,50 L28,50 Q30,40 28,16 Q20,6 5,4 Q-10,6 -18,16Z" fill="#963020" stroke="#111" stroke-width="2.5"/>
+      <line x1="22" y1="22" x2="40" y2="6" stroke="#963020" stroke-width="9" stroke-linecap="round"/>
+      <line x1="-18" y1="22" x2="-36" y2="10" stroke="#963020" stroke-width="9" stroke-linecap="round"/>
+      <rect x="-3" y="6" width="11" height="10" fill="#CC7A50" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="3" cy="-10" rx="18" ry="20" fill="#CC7A50" stroke="#111" stroke-width="2.5"/>
+      <ellipse cx="3" cy="-29" rx="22" ry="9" fill="#A08040" stroke="#111" stroke-width="2.5"/>
+      <rect x="-20" y="-33" width="46" height="12" rx="5" fill="#907030" stroke="#111" stroke-width="2.5"/>
+      <ellipse cx="-4" cy="-11" rx="5" ry="5.5" fill="white" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="10" cy="-11" rx="5" ry="5.5" fill="white" stroke="#111" stroke-width="1.5"/>
+      <circle cx="-4" cy="-10" r="3" fill="#111"/><circle cx="10" cy="-10" r="3" fill="#111"/>
+      <circle cx="-2" cy="-13" r="1.3" fill="white"/><circle cx="12" cy="-13" r="1.3" fill="white"/>
+      <path d="M-9,-18 Q-2,-14 5,-18" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-4,-2 Q3,4 10,-2" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Anita welcome bubble -->
+    <g transform="translate(222,8)">
+      <rect x="0" y="0" width="356" height="86" rx="16" fill="white" stroke="#111" stroke-width="4"/>
+      <polygon points="178,86 162,108 202,86" fill="#111"/>
+      <polygon points="180,83 164,105 200,83" fill="white"/>
+      <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="13.5" fill="#111" font-weight="700">
+        <tspan x="342" y="28" text-anchor="end" direction="rtl">أهلاً بكم! أنا أنيتا من شعب الأوكاناتشي.</tspan>
+        <tspan x="342" y="50" text-anchor="end" direction="rtl">عشنا هنا آلاف السنين!</tspan>
+        <tspan x="342" y="72" text-anchor="end" direction="rtl">هذا نهر إينو، قلب حياتنا! 💙</tspan>
+      </text></g>
+      <g class="en-svg"><text font-family="'Comic Neue',Cairo,sans-serif" font-size="13.5" fill="#111" font-weight="700">
+        <tspan x="14" y="28">Welcome! I am Anita of the Occaneechi</tspan>
+        <tspan x="14" y="50">people. We have lived here thousands</tspan>
+        <tspan x="14" y="72">of years! This is our Eno River! 💙</tspan>
+      </text></g>
+      <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="13.5" fill="#111" font-weight="700">
+        <tspan x="342" y="28" text-anchor="end" direction="rtl">ښه راغلاست! زه انیتا یم د اوکاناچي.</tspan>
+        <tspan x="342" y="50" text-anchor="end" direction="rtl">موږ دلته زرګونو کلونو ژوند کوو!</tspan>
+        <tspan x="342" y="72" text-anchor="end" direction="rtl">دا زموږ د اینو سیند دی! 💙</tspan>
+      </text></g>
+    </g>
+    <g transform="translate(18,172)">
+      <rect x="0" y="0" width="196" height="56" rx="12" fill="white" stroke="#111" stroke-width="3"/>
+      <polygon points="154,56 140,72 170,56" fill="#111"/>
+      <polygon points="156,53 142,69 168,53" fill="white"/>
+      <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="184" y="24" text-anchor="end" direction="rtl">يا إلهي...</tspan>
+        <tspan x="184" y="46" text-anchor="end" direction="rtl">قرية كاملة هنا!</tspan>
+      </text></g>
+      <g class="en-svg"><text font-family="'Comic Neue',Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="12" y="24">Oh my... a whole</tspan>
+        <tspan x="12" y="46">village here!</tspan>
+      </text></g>
+      <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="184" y="24" text-anchor="end" direction="rtl">یا الله...</tspan>
+        <tspan x="184" y="46" text-anchor="end" direction="rtl">دلته بشپړه کلا!</tspan>
+      </text></g>
+    </g>
+    <g transform="translate(576,168)">
+      <rect x="0" y="0" width="206" height="56" rx="12" fill="white" stroke="#111" stroke-width="3"/>
+      <polygon points="38,56 22,72 52,56" fill="#111"/>
+      <polygon points="40,53 24,69 50,53" fill="white"/>
+      <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="194" y="24" text-anchor="end" direction="rtl">النهر رائع!</tspan>
+        <tspan x="194" y="46" text-anchor="end" direction="rtl">نحن في عام ١٦٠٠!</tspan>
+      </text></g>
+      <g class="en-svg"><text font-family="'Comic Neue',Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="12" y="24">This river is amazing!</tspan>
+        <tspan x="12" y="46">We're really in 1600!</tspan>
+      </text></g>
+      <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="194" y="24" text-anchor="end" direction="rtl">سیند حیرانوونکی!</tspan>
+        <tspan x="194" y="46" text-anchor="end" direction="rtl">موږ ریښتیا ۱۶۰۰ کې یو!</tspan>
+      </text></g>
+    </g>
+    <rect x="0" y="418" width="800" height="22" fill="#111"/>
+    <g class="ar-svg"><text x="786" y="433" text-anchor="end" font-family="Cairo,sans-serif" font-size="12" fill="#CCC">ضفاف نهر إينو، كارولينا الشمالية — القرن السابع عشر</text></g>
+    <g class="en-svg"><text x="14" y="433" font-family="'Comic Neue',Cairo,sans-serif" font-size="12" fill="#CCC">Banks of the Eno River, North Carolina — 17th Century</text></g>
+    <g class="ps-svg"><text x="786" y="433" text-anchor="end" font-family="Cairo,sans-serif" font-size="12" fill="#CCC">د اینو سیند غاړې، شمالي کارولاینا — ۱۷مه پیړۍ</text></g>
+  </svg>
+  </div></div>
+
+  <!-- ROW 4: Teaching + Farewell -->
+  <div class="panel-row">
+  <!-- Panel 5: Teaching -->
+  <div class="panel w55">
+  <svg viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="p5s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#68B8E8"/><stop offset="100%" stop-color="#A8D8F0"/></linearGradient></defs>
+    <rect width="440" height="360" fill="url(#p5s)"/>
+    <rect x="0" y="218" width="440" height="142" fill="#2A6010"/>
+    <rect x="0" y="232" width="440" height="128" fill="#206008"/>
+    <path d="M0,270 Q220,255 440,262 L440,305 Q220,316 0,308Z" fill="#4AA8D8" opacity=".85"/>
+    <line x1="40" y1="284" x2="80" y2="280" stroke="white" stroke-width="1.5" opacity=".4"/>
+    <line x1="320" y1="278" x2="360" y2="275" stroke="white" stroke-width="1.5" opacity=".4"/>
+    <rect x="6" y="110" width="12" height="125" fill="#3A1808"/><ellipse cx="12" cy="96" rx="44" ry="54" fill="#1A5010"/>
+    <rect x="396" y="116" width="12" height="118" fill="#3A1808"/><ellipse cx="402" cy="102" rx="42" ry="52" fill="#1C5412"/>
+    <!-- Canoe + fisherman -->
+    <path d="M38,278 Q90,267 142,275 Q90,287 38,278Z" fill="#5A2E10" stroke="#3A1808" stroke-width="2"/>
+    <ellipse cx="90" cy="268" r="9" fill="#8A5020" stroke="#111" stroke-width="1.5"/>
+    <rect x="84" y="268" width="12" height="14" rx="3" fill="#7A3010" stroke="#111" stroke-width="1.5"/>
+    <line x1="96" y1="265" x2="116" y2="250" stroke="#4A2008" stroke-width="2.5"/>
+    <line x1="116" y1="250" x2="120" y2="273" stroke="#888" stroke-width="1.5" opacity=".6"/>
+    <!-- Corn -->
+    <rect x="328" y="214" width="9" height="34" fill="#5A8018"/>
+    <ellipse cx="332" cy="208" rx="9" ry="14" fill="#78A018"/>
+    <rect x="343" y="212" width="9" height="36" fill="#5A8018"/>
+    <ellipse cx="347" cy="205" rx="9" ry="15" fill="#6A9818"/>
+    <rect x="358" y="216" width="8" height="32" fill="#5A8018"/>
+    <ellipse cx="362" cy="210" rx="8" ry="12" fill="#78A018"/>
+    <!-- Anita medium -->
+    <g transform="translate(140,66)">
+      <path d="M-42,148 L-46,192 L-24,198 L0,200 L24,198 L46,192 L42,148 Q28,136 0,132 Q-28,136 -42,148Z" fill="#7A3810" stroke="#111" stroke-width="3"/>
+      <rect x="-34" y="160" width="68" height="7" fill="#FFD030"/>
+      <rect x="-34" y="180" width="68" height="7" fill="#C82010"/>
+      <ellipse cx="-22" cy="202" rx="14" ry="5.5" fill="#5A2E10" stroke="#111" stroke-width="2"/>
+      <ellipse cx="22" cy="202" rx="14" ry="5.5" fill="#5A2E10" stroke="#111" stroke-width="2"/>
+      <rect x="-7" y="124" width="14" height="12" fill="#8A5020" stroke="#111" stroke-width="2"/>
+      <ellipse cx="0" cy="84" rx="62" ry="68" fill="#8A5020" stroke="#111" stroke-width="3.5"/>
+      <rect x="-66" y="68" width="132" height="12" rx="4" fill="#7A2808" stroke="#111" stroke-width="2.5"/>
+      <path d="M-36,68 Q-42,36 -38,18 Q-34,36 -30,68" fill="#C82010" stroke="#8A2000" stroke-width="1.5"/>
+      <path d="M-20,68 Q-24,28 -20,8 Q-16,28 -12,68" fill="#FFD030" stroke="#C8A000" stroke-width="1.5"/>
+      <path d="M-4,68 Q-6,20 -2,0 Q2,20 6,68" fill="white" stroke="#AAA" stroke-width="1.5"/>
+      <path d="M12,68 Q14,28 16,8 Q18,28 20,68" fill="#FFD030" stroke="#C8A000" stroke-width="1.5"/>
+      <path d="M28,68 Q34,36 30,18 Q26,36 24,68" fill="#C82010" stroke="#8A2000" stroke-width="1.5"/>
+      <path d="M-30,78 Q-22,64 -12,62 Q-2,62 2,76 Q-2,90 -18,92 Q-32,90 -30,78Z" fill="white" stroke="#111" stroke-width="2.5"/>
+      <circle cx="-14" cy="77" r="9" fill="#5A2808"/><circle cx="-14" cy="77" r="5" fill="#111"/>
+      <circle cx="-10" cy="73" r="2.5" fill="white"/>
+      <path d="M-2,76 Q4,62 14,62 Q24,62 28,76 Q24,90 10,92 Q-4,90 -2,76Z" fill="white" stroke="#111" stroke-width="2.5"/>
+      <circle cx="13" cy="77" r="9" fill="#5A2808"/><circle cx="13" cy="77" r="5" fill="#111"/>
+      <circle cx="17" cy="73" r="2.5" fill="white"/>
+      <path d="M-34,64 Q-22,52 -8,58" fill="none" stroke="#2A1008" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M6,58 Q20,52 32,64" fill="none" stroke="#2A1008" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M-6,98 Q0,108 6,98" fill="none" stroke="#6A3010" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-22,114 Q-8,128 0,130 Q8,128 22,114" fill="#C09070" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-16,120 Q0,130 16,120 L16,126 Q0,134 -16,126Z" fill="white"/>
+      <line x1="42" y1="158" x2="80" y2="186" stroke="#7A3810" stroke-width="14" stroke-linecap="round"/>
+      <ellipse cx="87" cy="192" rx="12" ry="10" fill="#8A5020" stroke="#111" stroke-width="2.5"/>
+      <line x1="-42" y1="158" x2="-70" y2="148" stroke="#7A3810" stroke-width="14" stroke-linecap="round"/>
+      <ellipse cx="-77" cy="145" rx="12" ry="10" fill="#8A5020" stroke="#111" stroke-width="2.5"/>
+    </g>
+    <!-- Layla listening -->
+    <g transform="translate(322,110)">
+      <rect x="-10" y="68" width="14" height="46" rx="5" fill="#1A3888" stroke="#111" stroke-width="2"/>
+      <rect x="6" y="68" width="14" height="46" rx="5" fill="#1A3888" stroke="#111" stroke-width="2"/>
+      <path d="M-20,24 Q-22,50 -20,70 L26,70 Q28,50 26,24 Q18,14 3,12 Q-12,14 -20,24Z" fill="#2B5EC8" stroke="#111" stroke-width="2.5"/>
+      <line x1="-20" y1="34" x2="-38" y2="44" stroke="#2B5EC8" stroke-width="9" stroke-linecap="round"/>
+      <line x1="26" y1="34" x2="42" y2="44" stroke="#2B5EC8" stroke-width="9" stroke-linecap="round"/>
+      <rect x="-4" y="12" width="12" height="12" fill="#F4AE78" stroke="#111" stroke-width="1.5"/>
+      <ellipse cx="3" cy="-6" rx="22" ry="24" fill="#F4AE78" stroke="#111" stroke-width="3"/>
+      <path d="M-24,-18 Q-26,2 -22,20 Q3,28 28,20 Q32,2 28,-18 Q18,-32 3,-34 Q-12,-32 -24,-18Z" fill="#E03AA8" stroke="#111" stroke-width="3"/>
+      <ellipse cx="3" cy="-22" rx="26" ry="12" fill="#B02888" stroke="#111" stroke-width="2.5"/>
+      <path d="M-10,-8 Q-4,-18 6,-18 Q16,-18 18,-8 Q14,2 3,4 Q-8,2 -10,-8Z" fill="white" stroke="#111" stroke-width="2"/>
+      <circle cx="4" cy="-7" r="8" fill="#4A7AD4"/><circle cx="4" cy="-7" r="5" fill="#111"/>
+      <circle cx="7" cy="-10" r="2.2" fill="white"/>
+      <path d="M-13,-22 Q-4,-28 7,-22" fill="none" stroke="#5A1808" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-5,-14 Q3,-10 11,-14" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <!-- Bubbles -->
+    <g transform="translate(6,8)">
+      <rect x="0" y="0" width="316" height="96" rx="14" fill="white" stroke="#111" stroke-width="3.5"/>
+      <polygon points="118,96 104,114 138,96" fill="#111"/>
+      <polygon points="120,93 106,111 136,93" fill="white"/>
+      <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="304" y="26" text-anchor="end" direction="rtl">نهرنا يمنحنا كل شيء: الأسماك،</tspan>
+        <tspan x="304" y="48" text-anchor="end" direction="rtl">والماء، والطريق للتجارة.</tspan>
+        <tspan x="304" y="70" text-anchor="end" direction="rtl">عشنا هنا قبل ١٠٠٠٠ سنة</tspan>
+        <tspan x="304" y="90" text-anchor="end" direction="rtl">وسنبقى هنا دائماً!</tspan>
+      </text></g>
+      <g class="en-svg"><text font-family="'Comic Neue',Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="12" y="26">Our river gives us everything:</tspan>
+        <tspan x="12" y="48">fish, water, and the trade route.</tspan>
+        <tspan x="12" y="70">We have been here 10,000 years</tspan>
+        <tspan x="12" y="90">and will always be here!</tspan>
+      </text></g>
+      <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="304" y="26" text-anchor="end" direction="rtl">زموږ سیند موږ ته هرڅه راکوي:</tspan>
+        <tspan x="304" y="48" text-anchor="end" direction="rtl">کب، اوبه، او سوداګرۍ لار.</tspan>
+        <tspan x="304" y="70" text-anchor="end" direction="rtl">موږ دلته ۱۰۰۰۰ کاله وو</tspan>
+        <tspan x="304" y="90" text-anchor="end" direction="rtl">او تل به دلته پاتې وو!</tspan>
+      </text></g>
+    </g>
+    <g transform="translate(270,168)">
+      <rect x="0" y="0" width="162" height="60" rx="12" fill="#FFFBE8" stroke="#111" stroke-width="3"/>
+      <polygon points="24,0 10,-14 40,0" fill="#111"/>
+      <polygon points="26,-1 12,-13 38,-1" fill="#FFFBE8"/>
+      <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
+        <tspan x="150" y="22" text-anchor="end" direction="rtl">مثل نهر النيل</tspan>
+        <tspan x="150" y="44" text-anchor="end" direction="rtl">يا أنيتا!</tspan>
+      </text></g>
+      <g class="en-svg"><text font-family="'Comic Neue',Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
+        <tspan x="12" y="22">Just like the Nile</tspan>
+        <tspan x="12" y="44">back home, Anita!</tspan>
+      </text></g>
+      <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12" fill="#111" font-weight="700">
+        <tspan x="150" y="22" text-anchor="end" direction="rtl">لکه د نیل سیند</tspan>
+        <tspan x="150" y="44" text-anchor="end" direction="rtl">زموږ هیواد کې!</tspan>
+      </text></g>
+    </g>
+    <rect x="0" y="340" width="440" height="20" fill="#111"/>
+    <g class="ar-svg"><text x="428" y="354" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#CCC">أنيتا تعلّمهما عن الحياة على النهر</text></g>
+    <g class="en-svg"><text x="12" y="354" font-family="'Comic Neue',Cairo,sans-serif" font-size="11" fill="#CCC">Anita teaches them about life on the river</text></g>
+    <g class="ps-svg"><text x="428" y="354" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#CCC">انیتا دوی ته د سیند ژوند زده کوي</text></g>
+  </svg>
+  </div>
+
+  <!-- Panel 6: Farewell -->
+  <div class="panel w45">
+  <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C83808"/><stop offset="40%" stop-color="#E86820"/>
+      <stop offset="70%" stop-color="#F8B040"/><stop offset="100%" stop-color="#FCD870"/>
+    </linearGradient></defs>
+    <rect width="360" height="360" fill="url(#ssky)"/>
+    <rect x="0" y="218" width="360" height="142" fill="#226010"/>
+    <rect x="0" y="232" width="360" height="128" fill="#1A5008"/>
+    <path d="M0,268 Q180,254 360,260 L360,296 Q180,308 0,300Z" fill="#E0801A" opacity=".7"/>
+    <circle cx="180" cy="220" r="60" fill="#FFD030" opacity=".35"/>
+    <circle cx="180" cy="222" r="40" fill="#FFD030" opacity=".4"/>
+    <circle cx="180" cy="224" r="24" fill="#FFE060" opacity=".5"/>
+    <rect x="10" y="105" width="12" height="125" fill="#1A0A04"/>
+    <ellipse cx="16" cy="90" rx="40" ry="52" fill="#111" opacity=".65"/>
+    <rect x="330" y="100" width="12" height="130" fill="#1A0A04"/>
+    <ellipse cx="336" cy="84" rx="44" ry="54" fill="#111" opacity=".65"/>
+    <!-- 3 characters silhouetted warm -->
+    <!-- Anita center -->
+    <g transform="translate(180,130)">
+      <path d="M-36,82 L-40,124 L-18,130 L0,132 L18,130 L40,124 L36,82 Q22,72 0,68 Q-22,72 -36,82Z" fill="#4A2008"/>
+      <rect x="-28" y="92" width="56" height="5" fill="#C8A000" opacity=".7"/>
+      <ellipse cx="-14" cy="134" rx="12" ry="5" fill="#3A1808"/>
+      <ellipse cx="14" cy="134" rx="12" ry="5" fill="#3A1808"/>
+      <rect x="-5" y="60" width="10" height="10" fill="#5A3010"/>
+      <ellipse cx="0" cy="36" rx="48" ry="52" fill="#5A3010"/>
+      <path d="M-20,8 Q-26,-22 -22,-36 Q-18,-22 -14,8" fill="#3A1808"/>
+      <path d="M-8,8 Q-12,-28 -8,-42 Q-4,-28 0,8" fill="#4A2808"/>
+      <path d="M6,8 Q4,-30 8,-44 Q12,-30 14,8" fill="#3A1808"/>
+      <line x1="-36" y1="88" x2="-64" y2="62" stroke="#4A2008" stroke-width="13" stroke-linecap="round"/>
+      <ellipse cx="-70" cy="56" rx="12" ry="10" fill="#5A3010"/>
+      <line x1="36" y1="88" x2="62" y2="64" stroke="#4A2008" stroke-width="13" stroke-linecap="round"/>
+      <ellipse cx="68" cy="58" rx="12" ry="10" fill="#5A3010"/>
+    </g>
+    <!-- Layla left -->
+    <g transform="translate(78,176)">
+      <rect x="-8" y="40" width="12" height="38" rx="4" fill="#1A2060"/>
+      <rect x="6" y="40" width="12" height="38" rx="4" fill="#1A2060"/>
+      <path d="M-18,10 Q-20,34 -18,42 L22,42 Q24,34 22,10 Q14,2 2,0 Q-10,2 -18,10Z" fill="#2040A8"/>
+      <line x1="-18" y1="18" x2="-36" y2="2" stroke="#2040A8" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="-40" cy="-1" rx="8" ry="8" fill="#F4AE78"/>
+      <rect x="-4" y="0" width="10" height="10" fill="#F4AE78"/>
+      <ellipse cx="2" cy="-14" rx="18" ry="20" fill="#F4AE78"/>
+      <path d="M-18,-24 Q-20,-4 -16,10 Q2,16 20,10 Q24,-4 22,-24 Q14,-34 2,-36 Q-10,-34 -18,-24Z" fill="#C02890"/>
+      <ellipse cx="2" cy="-26" rx="20" ry="10" fill="#A02070"/>
+      <path d="M-8,-16 Q-2,-22 4,-16" fill="none" stroke="#111" stroke-width="2.5"/>
+      <path d="M6,-16 Q12,-22 16,-16" fill="none" stroke="#111" stroke-width="2.5"/>
+      <path d="M-6,-4 Q2,2 10,-4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <!-- Map glowing in Layla's hand -->
+    <ellipse cx="44" cy="244" rx="32" ry="22" fill="#FFD030" opacity=".4"/>
+    <rect x="24" y="234" width="40" height="28" rx="6" fill="#FFD030" stroke="#111" stroke-width="2"/>
+    <circle cx="44" cy="248" r="6" fill="#C83020"/>
+    <circle cx="24" cy="234" r="3" fill="#FFE060" opacity=".9"/>
+    <circle cx="64" cy="236" r="2.5" fill="#FFE060" opacity=".8"/>
+    <circle cx="65" cy="262" r="3" fill="#FFE060" opacity=".7"/>
+    <!-- Zak right -->
+    <g transform="translate(286,180)">
+      <rect x="-8" y="36" width="12" height="38" rx="4" fill="#3A2010"/>
+      <rect x="6" y="36" width="12" height="38" rx="4" fill="#3A2010"/>
+      <path d="M-18,8 Q-20,30 -18,38 L22,38 Q24,30 22,8 Q14,0 2,-2 Q-10,0 -18,8Z" fill="#7A2010"/>
+      <line x1="22" y1="16" x2="40" y2="0" stroke="#7A2010" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="44" cy="-4" rx="8" ry="8" fill="#AA6030"/>
+      <rect x="-4" y="-2" width="10" height="10" fill="#AA6030"/>
+      <ellipse cx="2" cy="-16" rx="18" ry="20" fill="#AA6030"/>
+      <ellipse cx="2" cy="-34" rx="22" ry="8" fill="#887028"/>
+      <rect x="-20" y="-38" width="44" height="10" rx="4" fill="#786020"/>
+      <path d="M-8,-18 Q-2,-24 4,-18" fill="none" stroke="#111" stroke-width="2.5"/>
+      <path d="M6,-18 Q12,-24 16,-18" fill="none" stroke="#111" stroke-width="2.5"/>
+      <path d="M-6,-6 Q2,0 10,-6" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <!-- Farewell bubble -->
+    <g transform="translate(8,8)">
+      <rect x="0" y="0" width="342" height="108" rx="16" fill="white" stroke="#111" stroke-width="4"/>
+      <polygon points="163,108 148,128 183,108" fill="#111"/>
+      <polygon points="165,105 150,125 181,105" fill="white"/>
+      <g class="ar-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="328" y="28" text-anchor="end" direction="rtl">هذه الأرض رحّبت دائماً</tspan>
+        <tspan x="328" y="50" text-anchor="end" direction="rtl">بالقادمين الجدد — أنتم</tspan>
+        <tspan x="328" y="72" text-anchor="end" direction="rtl">الآن جزء من تاريخها.</tspan>
+        <tspan x="328" y="96" text-anchor="end" direction="rtl" font-size="14">عودوا دائماً! ❤️</tspan>
+      </text></g>
+      <g class="en-svg"><text font-family="'Comic Neue',Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="14" y="28">This land has always welcomed</tspan>
+        <tspan x="14" y="50">newcomers — you are now part</tspan>
+        <tspan x="14" y="72">of its long history.</tspan>
+        <tspan x="14" y="96" font-size="14">Always come back! ❤️</tspan>
+      </text></g>
+      <g class="ps-svg"><text font-family="Cairo,sans-serif" font-size="12.5" fill="#111" font-weight="700">
+        <tspan x="328" y="28" text-anchor="end" direction="rtl">دا ځمکه تل نویو راتلونکو</tspan>
+        <tspan x="328" y="50" text-anchor="end" direction="rtl">ته ښه راغلاست ویلي — تاسو</tspan>
+        <tspan x="328" y="72" text-anchor="end" direction="rtl">اوس د تاریخ برخه یاست.</tspan>
+        <tspan x="328" y="96" text-anchor="end" direction="rtl" font-size="14">تل بیا راشئ! ❤️</tspan>
+      </text></g>
+    </g>
+    <!-- TO BE CONTINUED -->
+    <g transform="translate(90,314) rotate(-7)">
+      <rect x="0" y="0" width="180" height="36" rx="4" fill="none" stroke="#C83020" stroke-width="3"/>
+      <g class="ar-svg"><text x="90" y="24" text-anchor="middle" font-family="'Bangers',cursive" font-size="18" fill="#C83020" letter-spacing="2">يتبع...</text></g>
+      <g class="en-svg"><text x="90" y="24" text-anchor="middle" font-family="'Bangers',cursive" font-size="16" fill="#C83020" letter-spacing="2">TO BE CONTINUED...</text></g>
+      <g class="ps-svg"><text x="90" y="24" text-anchor="middle" font-family="'Bangers',cursive" font-size="18" fill="#C83020" letter-spacing="2">دوام لري...</text></g>
+    </g>
+    <rect x="0" y="340" width="360" height="20" fill="#111"/>
+    <g class="ar-svg"><text x="348" y="354" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#CCC">وداعاً أنيتا... الخريطة تضيء مجدداً</text></g>
+    <g class="en-svg"><text x="12" y="354" font-family="'Comic Neue',Cairo,sans-serif" font-size="11" fill="#CCC">Farewell Anita... the map glows again</text></g>
+    <g class="ps-svg"><text x="348" y="354" text-anchor="end" font-family="Cairo,sans-serif" font-size="11" fill="#CCC">خداحافظه انیتا... نقشه بیا رڼا کوي</text></g>
+  </svg>
+  </div>
+  </div>
+
+  </div>
+</div>
+</div>
+
 <div id="ep2" class="ep-section">
 <div class="comic-page">
-  <div class="coming-soon">
-    <span class="era-badge" style="background:#FBEAF0;color:#993556;font-size:12px;padding:4px 14px;border-radius:99px;display:inline-block;margin-bottom:14px">
-      <span class="ar-t">حقوق الإنسان · دورهام ١٩٦٠</span>
-      <span class="en-t">Civil Rights · Durham 1960</span>
-      <span class="ps-t">مدني حقونه · ۱۹۶۰</span>
-    </span>
-    <h2><span class="ar-t">الغداء الممنوع</span><span class="en-t">The Forbidden Lunch</span><span class="ps-t">منع شوی ډوډۍ</span></h2>
-    <p style="margin-top:10px"><span class="ar-t">🚧 قريباً — الحلقة الثانية قيد الإنشاء</span><span class="en-t">🚧 Coming soon — Episode 2 in production</span><span class="ps-t">🚧 ژر راځي — دویمه برخه جوړیږي</span></p>
-  </div>
+  <div class="coming"><h2><span class="ar-t">الغداء الممنوع</span><span class="en-t">THE FORBIDDEN LUNCH</span><span class="ps-t">منع شوی ډوډۍ</span></h2>
+  <p style="margin-top:12px;font-size:14px"><span class="ar-t">🚧 قريباً — دورهام ١٩٦٠</span><span class="en-t">🚧 Coming soon — Durham 1960</span><span class="ps-t">🚧 ژر راځي — دورهام ۱۹۶۰</span></p></div>
 </div>
 </div>
-
-<!-- EPISODE 3 PLACEHOLDER -->
 <div id="ep3" class="ep-section">
 <div class="comic-page">
-  <div class="coming-soon">
-    <span class="era-badge" style="background:#E1F5EE;color:#0F6E56;font-size:12px;padding:4px 14px;border-radius:99px;display:inline-block;margin-bottom:14px">
-      <span class="ar-t">اليوم · وطننا الجديد</span>
-      <span class="en-t">Today · Our New Home</span>
-      <span class="ps-t">نن · زموږ نوی کور</span>
-    </span>
-    <h2><span class="ar-t">مرحباً بك في المثلث</span><span class="en-t">Welcome to the Triangle</span><span class="ps-t">مثلث ته ښه راغلاست</span></h2>
-    <p style="margin-top:10px"><span class="ar-t">🚧 قريباً — الحلقة الثالثة قيد الإنشاء</span><span class="en-t">🚧 Coming soon — Episode 3 in production</span><span class="ps-t">🚧 ژر راځي — دریمه برخه جوړیږي</span></p>
-  </div>
+  <div class="coming"><h2><span class="ar-t">وطننا الجديد</span><span class="en-t">OUR NEW HOME</span><span class="ps-t">زموږ نوی کور</span></h2>
+  <p style="margin-top:12px;font-size:14px"><span class="ar-t">🚧 قريباً</span><span class="en-t">🚧 Coming soon</span><span class="ps-t">🚧 ژر راځي</span></p></div>
 </div>
 </div>
 
 <script>
-function setLang(lang){
-  document.body.className='lang-'+lang;
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==='en'?'ltr':'rtl';
-  ['en','ar','ps'].forEach(l=>{
-    const b=document.getElementById('btn-'+l);
-    if(b)b.classList.toggle('active',l===lang);
-  });
-  localStorage.setItem('ttm-lang',lang);
+function setLang(l){
+  document.body.className='lang-'+l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='en'?'ltr':'rtl';
+  ['en','ar','ps'].forEach(x=>{var b=document.getElementById('btn-'+x);if(b)b.classList.toggle('active',x===l);});
+  localStorage.setItem('ttm-lang',l);
 }
 function showEp(n,btn){
   document.querySelectorAll('.ep-section').forEach((s,i)=>s.classList.toggle('active',i===n-1));
   document.querySelectorAll('.ep-tab').forEach((t,i)=>t.classList.toggle('active',i===n-1));
 }
-const saved=localStorage.getItem('ttm-lang');
-setLang(saved||'ar');
+setLang(localStorage.getItem('ttm-lang')||'ar');
 </script>
 </body>
 </html>
